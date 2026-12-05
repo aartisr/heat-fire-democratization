@@ -16,6 +16,11 @@ import { Separator } from '@/components/ui/separator';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
@@ -162,17 +167,22 @@ export function LayerLegend({
                     <span className="text-xs font-semibold text-slate-900">
                       Heat Island Layer
                     </span>
-                    <Tooltip>
-                      <TooltipTrigger
-                        aria-label="Heat Island layer source"
-                        className="inline-flex cursor-help items-center text-slate-400 hover:text-slate-700"
+                    <Popover>
+                      <PopoverTrigger
+                        aria-label="Heat Island layer methodology & source origin"
+                        className="inline-flex cursor-pointer items-center text-slate-400 hover:text-slate-700"
                       >
                         <Info className="h-3 w-3" />
-                      </TooltipTrigger>
-                      <TooltipContent side="right">
-                        Landsat-9 surface temperature anomaly across census tracts.
-                      </TooltipContent>
-                    </Tooltip>
+                      </PopoverTrigger>
+                      <PopoverContent side="right" className="w-72 space-y-2">
+                        <div className="font-semibold text-slate-900">
+                          Thermal Data Methodology (Landsat-9 / ACS)
+                        </div>
+                        <p className="text-slate-600 leading-relaxed text-[11px]">
+                          Surface temperature anomalies mapped across census tracts using radiometric calibration of Landsat-9 thermal infrared (TIRS) sensors combined with the American Community Survey (ACS) Heat Vulnerability Index (HVI).
+                        </p>
+                      </PopoverContent>
+                    </Popover>
                   </div>
                   <Switch
                     size="sm"
@@ -233,18 +243,22 @@ export function LayerLegend({
                     <span className="text-xs font-semibold text-slate-900">
                       Tree Canopy Layer
                     </span>
-                    <Tooltip>
-                      <TooltipTrigger
-                        aria-label="Tree Canopy layer source"
-                        className="inline-flex cursor-help items-center text-slate-400 hover:text-slate-700"
+                    <Popover>
+                      <PopoverTrigger
+                        aria-label="Tree Canopy layer methodology & source origin"
+                        className="inline-flex cursor-pointer items-center text-slate-400 hover:text-slate-700"
                       >
                         <Info className="h-3 w-3" />
-                      </TooltipTrigger>
-                      <TooltipContent side="right">
-                        NAIP &amp; LiDAR fractional shade canopy coverage and civic
-                        parkland.
-                      </TooltipContent>
-                    </Tooltip>
+                      </PopoverTrigger>
+                      <PopoverContent side="right" className="w-72 space-y-2">
+                        <div className="font-semibold text-slate-900">
+                          Canopy Shade &amp; Parkland (NAIP / LiDAR)
+                        </div>
+                        <p className="text-slate-600 leading-relaxed text-[11px]">
+                          Derived from USDA National Agriculture Imagery Program (NAIP) high-resolution orthoimagery and airborne LiDAR canopy height models, quantifying fractional vegetative shade and cooling evapotranspiration potential.
+                        </p>
+                      </PopoverContent>
+                    </Popover>
                   </div>
                   <Switch
                     size="sm"
@@ -332,18 +346,22 @@ export function LayerLegend({
                     <span className="text-xs font-semibold text-slate-900">
                       Sensor Network
                     </span>
-                    <Tooltip>
-                      <TooltipTrigger
-                        aria-label="Sensor Network source"
-                        className="inline-flex cursor-help items-center text-slate-400 hover:text-slate-700"
+                    <Popover>
+                      <PopoverTrigger
+                        aria-label="Sensor Network methodology & source origin"
+                        className="inline-flex cursor-pointer items-center text-slate-400 hover:text-slate-700"
                       >
                         <Info className="h-3 w-3" />
-                      </TooltipTrigger>
-                      <TooltipContent side="right">
-                        Community LoRaWAN microclimate sensors and municipal
-                        weather stations.
-                      </TooltipContent>
-                    </Tooltip>
+                      </PopoverTrigger>
+                      <PopoverContent side="right" className="w-72 space-y-2">
+                        <div className="font-semibold text-slate-900">
+                          Sensor Architecture (LoRaWAN / IoT)
+                        </div>
+                        <p className="text-slate-600 leading-relaxed text-[11px]">
+                          Real-time telemetry streamed from community-deployed LoRaWAN microclimate sensor nodes and municipal weather stations, monitoring ambient air temperature, relative humidity, and urban heat island intensity.
+                        </p>
+                      </PopoverContent>
+                    </Popover>
                   </div>
                   <Switch
                     size="sm"
