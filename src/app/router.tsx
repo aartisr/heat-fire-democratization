@@ -1,0 +1,165 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import {
+  createRootRoute,
+  createRoute,
+  createRouter,
+  Link,
+  Outlet,
+  RouterProvider,
+  useRouterState,
+} from '@tanstack/react-router';
+import { AnimatePresence, motion } from 'motion/react';
+import { useEffect } from 'react';
+import { useAtlasStore } from '../entities/city/model/use-atlas-store.ts';
+import { ReportSubmitDialog } from '../features/citizen-reporting/ReportSubmitDialog.tsx';
+import { EquityGridPage } from '../pages/EquityGridPage.tsx';
+import { ExplorerPage } from '../pages/ExplorerPage.tsx';
+import { ReportsPage } from '../pages/ReportsPage.tsx';
+import { SimulatorPage } from '../pages/SimulatorPage.tsx';
+import { TopBar } from '../widgets/header/TopBar.tsx';
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
+
+function MobileNavStrip() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const items = [
+    { to: '/explorer', label: 'Explorer' },
+    { to: '/simulator', label: 'Simulator' },
+    { to: '/equity-grid', label: 'Equity Grid' },
+    { to: '/reports', label: 'Reports' },
+  ] as const;
+
+  return (
+    <nav
+      aria-label="Mobile navigation"
+      className="flex md:hidden items-center justify-around border-b border-slate-200 bg-white px-3 py-2 text-xs font-medium"
+    >
+      {items.map((item) => {
+        const active =
+          pathname === item.to || (pathname === '/' && item.to === '/explorer');
+        return (
+          <Link
+            key={item.to}
+            to={item.to}
+            className={`whitespace-nowrap shrink-0 px-2 py-1 ${
+              active ? 'font-semibold text-blue-700' : 'text-slate-600'
+            }`}
+          >
+            {item.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+function RootLayout() {
+  const toastMessage = useAtlasStore((s) => s.toastMessage);
+  const clearToast = useAtlasStore((s) => s.clearToast);
+
+  useEffect(() => {
+    if (!toastMessage) return;
+    const timer = setTimeout(() => {
+      clearToast();
+    }, 3600);
+    return () => clearTimeout(timer);
+  }, [toastMessage, clearToast]);
+
+  return (
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+      <TopBar />
+      <MobileNavStrip />
+      <div className="flex-1">
+        <Outlet />
+      </div>
+      <ReportSubmitDialog />
+
+      <AnimatePresence>
+        {toastMessage && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.18 }}
+            role="status"
+            className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-md border border-slate-200 bg-slate-900 px-4 py-2.5 text-xs font-medium text-white shadow-lg"
+          >
+            <span>{toastMessage}</span>
+            <button
+              type="button"
+              onClick={clearToast}
+              className="cursor-pointer text-slate-300 hover:text-white"
+            >
+              Dismiss
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+const rootRoute = createRootRoute({
+  component: RootLayout,
+});
+
+const indexRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/',
+  component: ExplorerPage,
+});
+
+const explorerRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/explorer',
+  component: ExplorerPage,
+});
+
+const simulatorRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/simulator',
+  component: SimulatorPage,
+});
+
+const equityGridRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/equity-grid',
+  component: EquityGridPage,
+});
+
+const reportsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/reports',
+  component: ReportsPage,
+});
+
+const routeTree = rootRoute.addChildren([
+  indexRoute,
+  explorerRoute,
+  simulatorRoute,
+  equityGridRoute,
+  reportsRoute,
+]);
+
+export const router = createRouter({ routeTree });
+
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router;
+  }
+}
+
+export function AppProviders() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>
+  );
+}

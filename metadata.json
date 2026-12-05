@@ -1,0 +1,6 @@
+{
+  "name": "Urban Heat Commons",
+  "description": "Multi-city geospatial platform for urban heat island analysis, tree canopy equity, cooling intervention simulation, and community sensor reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

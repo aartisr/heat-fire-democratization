@@ -1,0 +1,758 @@
+import { MapboxOverlay } from '@deck.gl/mapbox';
+import type { FeatureCollection } from 'geojson';
+import {
+  AttributionControl,
+  Map as MapLibreMap,
+  NavigationControl,
+  setWorkerUrl,
+  type GeoJSONSource,
+  type IControl,
+  type MapMouseEvent,
+} from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useAtlasStore } from '../../entities/city/model/use-atlas-store.ts';
+import { InteractiveMapLegend } from '../../features/layer-control/InteractiveMapLegend.tsx';
+import {
+  defaultMapLayerRegistry,
+  type MapHoverPayload,
+} from '../../features/map-layers/plugin-registry.ts';
+import {
+  formatDeltaTemp,
+  formatTemp,
+  severityLabel,
+  surfaceContextLabel,
+  tierLabel,
+} from '../../shared/lib/format.ts';
+import type {
+  CitizenReport,
+  CivicCartographyFeature,
+  CityProfile,
+  NeighborhoodTract,
+  SensorNode,
+} from '../../shared/schemas/heat.ts';
+
+setWorkerUrl(maplibreWorkerUrl);
+
+function buildGridGeoJson(center: [number, number]): FeatureCollection {
+  const [cLng, cLat] = center;
+  const features: FeatureCollection['features'] = [];
+  const step = 0.03;
+  const span = 0.36;
+
+  for (let d = -span; d <= span; d += step) {
+    const lng = Number((cLng + d).toFixed(4));
+    features.push({
+      type: 'Feature',
+      properties: {},
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [lng, cLat - span],
+          [lng, cLat + span],
+        ],
+      },
+    });
+    const lat = Number((cLat + d).toFixed(4));
+    features.push({
+      type: 'Feature',
+      properties: {},
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [cLng - span, lat],
+          [cLng + span, lat],
+        ],
+      },
+    });
+  }
+
+  return { type: 'FeatureCollection', features };
+}
+
+function buildCartographyGeoJson(
+  features: CivicCartographyFeature[],
+  kind: CivicCartographyFeature['kind'],
+): FeatureCollection {
+  return {
+    type: 'FeatureCollection',
+    features: features
+      .filter((f) => f.kind === kind)
+      .map((f) => ({
+        type: 'Feature',
+        properties: { name: f.name },
+        geometry: {
+          type: 'Polygon',
+          coordinates: f.coordinates,
+        },
+      })),
+  };
+}
+
+function getThermalHexColor(delta: number): string {
+  if (delta <= -2.0) return '#0D9488';
+  if (delta <= 0.5) return '#38BDF8';
+  if (delta <= 2.5) return '#F59E0B';
+  if (delta <= 4.3) return '#EA580C';
+  return '#DC2626';
+}
+
+function buildFallbackTractsGeoJson(
+  tracts: NeighborhoodTract[],
+  baselineMeanTempC: number,
+  projectedTempByTractId?: Map<string, number>,
+): FeatureCollection {
+  return {
+    type: 'FeatureCollection',
+    features: tracts.map((t) => {
+      const tempC = projectedTempByTractId?.get(t.id) ?? t.landSurfaceTempC;
+      return {
+        type: 'Feature',
+        properties: {
+          id: t.id,
+          name: t.name,
+          hvi: t.heatVulnerabilityIndex,
+          fillColor: getThermalHexColor(tempC - baselineMeanTempC),
+        },
+        geometry: {
+          type: 'Polygon',
+          coordinates: t.polygon,
+        },
+      };
+    }),
+  };
+}
+
+function buildFallbackSensorsGeoJson(sensors: SensorNode[]): FeatureCollection {
+  return {
+    type: 'FeatureCollection',
+    features: sensors.map((s) => ({
+      type: 'Feature',
+      properties: {
+        id: s.id,
+        color:
+          s.status === 'maintenance'
+            ? '#D97706'
+            : s.sensorType === 'community_iot'
+              ? '#1D4ED8'
+              : '#0F172A',
+      },
+      geometry: {
+        type: 'Point',
+        coordinates: [s.lng, s.lat],
+      },
+    })),
+  };
+}
+
+function buildFallbackReportsGeoJson(reports: CitizenReport[]): FeatureCollection {
+  return {
+    type: 'FeatureCollection',
+    features: reports.map((r) => ({
+      type: 'Feature',
+      properties: {
+        id: r.id,
+        color:
+          r.severity === 'extreme'
+            ? '#B91C1C'
+            : r.severity === 'high'
+              ? '#D97706'
+              : '#0284C7',
+      },
+      geometry: {
+        type: 'Point',
+        coordinates: [r.lng, r.lat],
+      },
+    })),
+  };
+}
+
+export function UrbanHeatMap({
+  city,
+  tracts,
+  sensors,
+  reports,
+  cartography,
+  projectedTempByTractId,
+  visibleOverride,
+  showInteractiveLegend = true,
+}: {
+  city: CityProfile;
+  tracts: NeighborhoodTract[];
+  sensors: SensorNode[];
+  reports: CitizenReport[];
+  cartography: CivicCartographyFeature[];
+  projectedTempByTractId?: Map<string, number>;
+  visibleOverride?: Record<string, boolean>;
+  showInteractiveLegend?: boolean;
+}) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const overlayRef = useRef<MapboxOverlay | null>(null);
+  const lastCityRef = useRef<string | null>(null);
+
+  const [mapReady, setMapReady] = useState(false);
+  const [useNativeFallback, setUseNativeFallback] = useState(false);
+  const [hoverPayload, setHoverPayload] = useState<MapHoverPayload | null>(
+    null,
+  );
+
+  const selectedTractId = useAtlasStore((s) => s.selectedTractId);
+  const hoveredTractId = useAtlasStore((s) => s.hoveredTractId);
+  const visibleLayerIds = useAtlasStore((s) => s.visibleLayerIds);
+  const layerOpacity = useAtlasStore((s) => s.layerOpacity);
+  const minHviFilter = useAtlasStore((s) => s.minHviFilter);
+  const sensorTypeFilter = useAtlasStore((s) => s.sensorTypeFilter);
+  const mapExtrusion3D = useAtlasStore((s) => s.mapExtrusion3D);
+  const temperatureUnit = useAtlasStore((s) => s.temperatureUnit);
+  const pickPinOnMapMode = useAtlasStore((s) => s.pickPinOnMapMode);
+
+  const selectTract = useAtlasStore((s) => s.selectTract);
+  const setHoveredTract = useAtlasStore((s) => s.setHoveredTract);
+  const setDraftPinCoords = useAtlasStore((s) => s.setDraftPinCoords);
+  const setPickPinOnMapMode = useAtlasStore((s) => s.setPickPinOnMapMode);
+
+  const effectiveVisibility = visibleOverride ?? visibleLayerIds;
+
+  // Initialize MapLibre GL + deck.gl MapboxOverlay once
+  useEffect(() => {
+    if (!containerRef.current || mapRef.current) return;
+
+    const map = new MapLibreMap({
+      container: containerRef.current,
+      style: {
+        version: 8,
+        name: 'Civic Light Cartography',
+        sources: {
+          'carto-positron': {
+            type: 'raster',
+            tiles: [
+              'https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+              'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+              'https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+            ],
+            tileSize: 256,
+            maxzoom: 19,
+            attribution: '© OpenStreetMap · CARTO',
+          },
+          'civic-grid': {
+            type: 'geojson',
+            data: buildGridGeoJson(city.center),
+          },
+          'civic-water': {
+            type: 'geojson',
+            data: buildCartographyGeoJson(cartography, 'water'),
+          },
+          'civic-parks': {
+            type: 'geojson',
+            data: buildCartographyGeoJson(cartography, 'park'),
+          },
+          'civic-corridors': {
+            type: 'geojson',
+            data: buildCartographyGeoJson(cartography, 'corridor'),
+          },
+          'fallback-tracts': {
+            type: 'geojson',
+            data: buildFallbackTractsGeoJson(
+              tracts,
+              city.baselineMeanTempC,
+              projectedTempByTractId,
+            ),
+          },
+          'fallback-sensors': {
+            type: 'geojson',
+            data: buildFallbackSensorsGeoJson(sensors),
+          },
+          'fallback-reports': {
+            type: 'geojson',
+            data: buildFallbackReportsGeoJson(reports),
+          },
+        },
+        layers: [
+          {
+            id: 'background',
+            type: 'background',
+            paint: { 'background-color': '#F1F5F9' },
+          },
+          {
+            id: 'civic-grid-lines',
+            type: 'line',
+            source: 'civic-grid',
+            paint: {
+              'line-color': '#E2E8F0',
+              'line-width': 1,
+            },
+          },
+          {
+            id: 'civic-water-fill',
+            type: 'fill',
+            source: 'civic-water',
+            paint: {
+              'fill-color': '#DBEAFE',
+              'fill-outline-color': '#93C5FD',
+            },
+          },
+          {
+            id: 'civic-parks-fill',
+            type: 'fill',
+            source: 'civic-parks',
+            paint: {
+              'fill-color': '#DCFCE7',
+              'fill-outline-color': '#86EFAC',
+            },
+          },
+          {
+            id: 'civic-corridors-fill',
+            type: 'fill',
+            source: 'civic-corridors',
+            paint: {
+              'fill-color': '#CBD5E1',
+            },
+          },
+          {
+            id: 'carto-positron-tiles',
+            type: 'raster',
+            source: 'carto-positron',
+            paint: {
+              'raster-opacity': 0.88,
+              'raster-saturation': -0.2,
+            },
+          },
+          {
+            id: 'fallback-tracts-fill',
+            type: 'fill',
+            source: 'fallback-tracts',
+            layout: { visibility: 'none' },
+            paint: {
+              'fill-color': ['get', 'fillColor'],
+              'fill-opacity': 0.72,
+              'fill-outline-color': '#FFFFFF',
+            },
+          },
+          {
+            id: 'fallback-sensors-circle',
+            type: 'circle',
+            source: 'fallback-sensors',
+            layout: { visibility: 'none' },
+            paint: {
+              'circle-radius': 5.5,
+              'circle-color': ['get', 'color'],
+              'circle-stroke-color': '#FFFFFF',
+              'circle-stroke-width': 1.5,
+            },
+          },
+          {
+            id: 'fallback-reports-circle',
+            type: 'circle',
+            source: 'fallback-reports',
+            layout: { visibility: 'none' },
+            paint: {
+              'circle-radius': 6.5,
+              'circle-color': ['get', 'color'],
+              'circle-stroke-color': '#FFFFFF',
+              'circle-stroke-width': 1.5,
+            },
+          },
+        ],
+      },
+      center: city.center,
+      zoom: city.zoom,
+      pitch: mapExtrusion3D ? city.pitch : 0,
+      bearing: mapExtrusion3D ? city.bearing : 0,
+      attributionControl: false,
+    });
+
+    map.addControl(new NavigationControl({ showCompass: true }), 'top-right');
+    map.addControl(
+      new AttributionControl({
+        compact: true,
+        customAttribution: 'Civic GeoJSON · Landsat-9 · ACS',
+      }),
+      'bottom-right',
+    );
+
+    const overlay = new MapboxOverlay({
+      interleaved: false,
+      layers: [],
+      onError: () => {
+        setUseNativeFallback(true);
+      },
+    });
+
+    let attached = false;
+    const attachOverlay = () => {
+      if (attached) return;
+      attached = true;
+      try {
+        map.addControl(overlay as unknown as IControl);
+        overlayRef.current = overlay;
+      } catch {
+        setUseNativeFallback(true);
+      }
+      setMapReady(true);
+    };
+
+    map.on('error', () => {
+      // Suppress transient external tile network errors while still unlocking style controls
+      if (map.isStyleLoaded() && !attached) {
+        attachOverlay();
+      }
+    });
+
+    map.once('style.load', attachOverlay);
+    map.once('load', attachOverlay);
+    if (map.isStyleLoaded()) {
+      attachOverlay();
+    }
+
+    lastCityRef.current = city.id;
+    mapRef.current = map;
+
+    return () => {
+      setMapReady(false);
+      overlayRef.current = null;
+      map.remove();
+      mapRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Update civic basemap & fallback GeoJSON layers + fly camera when city changes
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+
+    const gridSrc = map.getSource('civic-grid') as GeoJSONSource | undefined;
+    const waterSrc = map.getSource('civic-water') as GeoJSONSource | undefined;
+    const parksSrc = map.getSource('civic-parks') as GeoJSONSource | undefined;
+    const corridorSrc = map.getSource('civic-corridors') as
+      | GeoJSONSource
+      | undefined;
+
+    gridSrc?.setData(buildGridGeoJson(city.center));
+    waterSrc?.setData(buildCartographyGeoJson(cartography, 'water'));
+    parksSrc?.setData(buildCartographyGeoJson(cartography, 'park'));
+    corridorSrc?.setData(buildCartographyGeoJson(cartography, 'corridor'));
+
+    const fallbackTractsSrc = map.getSource('fallback-tracts') as
+      | GeoJSONSource
+      | undefined;
+    const fallbackSensorsSrc = map.getSource('fallback-sensors') as
+      | GeoJSONSource
+      | undefined;
+    const fallbackReportsSrc = map.getSource('fallback-reports') as
+      | GeoJSONSource
+      | undefined;
+
+    fallbackTractsSrc?.setData(
+      buildFallbackTractsGeoJson(
+        tracts,
+        city.baselineMeanTempC,
+        projectedTempByTractId,
+      ),
+    );
+    fallbackSensorsSrc?.setData(buildFallbackSensorsGeoJson(sensors));
+    fallbackReportsSrc?.setData(buildFallbackReportsGeoJson(reports));
+
+    if (lastCityRef.current !== city.id) {
+      lastCityRef.current = city.id;
+      map.flyTo({
+        center: city.center,
+        zoom: city.zoom,
+        pitch: mapExtrusion3D ? city.pitch : 0,
+        bearing: mapExtrusion3D ? city.bearing : 0,
+        duration: 700,
+      });
+    }
+  }, [
+    mapReady,
+    city,
+    cartography,
+    tracts,
+    sensors,
+    reports,
+    projectedTempByTractId,
+    mapExtrusion3D,
+  ]);
+
+  // Synchronize fallback MapLibre layers visibility if deck.gl fails
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+
+    const vis = (enabled: boolean) =>
+      useNativeFallback && enabled ? 'visible' : 'none';
+
+    if (map.getLayer('fallback-tracts-fill')) {
+      map.setLayoutProperty(
+        'fallback-tracts-fill',
+        'visibility',
+        vis(effectiveVisibility['thermal-polygons'] ?? true),
+      );
+      map.setPaintProperty(
+        'fallback-tracts-fill',
+        'fill-opacity',
+        layerOpacity,
+      );
+    }
+    if (map.getLayer('fallback-sensors-circle')) {
+      map.setLayoutProperty(
+        'fallback-sensors-circle',
+        'visibility',
+        vis(effectiveVisibility['sensor-grid'] ?? true),
+      );
+    }
+    if (map.getLayer('fallback-reports-circle')) {
+      map.setLayoutProperty(
+        'fallback-reports-circle',
+        'visibility',
+        vis(effectiveVisibility['citizen-reports'] ?? true),
+      );
+    }
+  }, [mapReady, useNativeFallback, effectiveVisibility, layerOpacity]);
+
+  // Adjust pitch smoothly when toggling 3D/2D
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    map.easeTo({
+      pitch: mapExtrusion3D ? city.pitch : 0,
+      bearing: mapExtrusion3D ? city.bearing : 0,
+      duration: 300,
+    });
+  }, [mapReady, mapExtrusion3D, city.pitch, city.bearing]);
+
+  // Fly to selected tract if chosen from grid, sidebar list, or map
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady || !selectedTractId) return;
+    const tract = tracts.find((t) => t.id === selectedTractId);
+    if (!tract) return;
+    map.flyTo({
+      center: tract.centroid,
+      zoom: Math.max(map.getZoom(), 12.1),
+      duration: 500,
+    });
+  }, [mapReady, selectedTractId, tracts]);
+
+  // Handle pick-pin-on-map click or fallback tract click
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+
+    const handleClick = (e: MapMouseEvent) => {
+      if (pickPinOnMapMode) {
+        setDraftPinCoords([e.lngLat.lng, e.lngLat.lat]);
+        setPickPinOnMapMode(false);
+        return;
+      }
+
+      if (useNativeFallback && map.getLayer('fallback-tracts-fill')) {
+        const hit = map.queryRenderedFeatures(e.point, {
+          layers: ['fallback-tracts-fill'],
+        });
+        const id = hit[0]?.properties?.id;
+        if (typeof id === 'string') {
+          selectTract(id);
+        }
+      }
+    };
+
+    map.on('click', handleClick);
+    map.getCanvas().style.cursor = pickPinOnMapMode ? 'crosshair' : '';
+
+    return () => {
+      map.off('click', handleClick);
+      map.getCanvas().style.cursor = '';
+    };
+  }, [
+    mapReady,
+    pickPinOnMapMode,
+    useNativeFallback,
+    selectTract,
+    setDraftPinCoords,
+    setPickPinOnMapMode,
+  ]);
+
+  // Build and push active deck.gl layers
+  const deckLayers = useMemo(() => {
+    return defaultMapLayerRegistry.buildActiveLayers(effectiveVisibility, {
+      city,
+      tracts,
+      sensors,
+      reports,
+      selectedTractId,
+      hoveredTractId,
+      extrude3D: mapExtrusion3D,
+      layerOpacity,
+      minHviFilter,
+      sensorTypeFilter,
+      projectedTempByTractId,
+      onSelectTract: (id) => {
+        if (!pickPinOnMapMode) {
+          selectTract(id);
+        }
+      },
+      onHoverChange: (payload) => {
+        setHoverPayload(payload);
+        setHoveredTract(payload?.kind === 'tract' ? payload.data.id : null);
+      },
+    });
+  }, [
+    effectiveVisibility,
+    city,
+    tracts,
+    sensors,
+    reports,
+    selectedTractId,
+    hoveredTractId,
+    mapExtrusion3D,
+    layerOpacity,
+    minHviFilter,
+    sensorTypeFilter,
+    projectedTempByTractId,
+    pickPinOnMapMode,
+    selectTract,
+    setHoveredTract,
+  ]);
+
+  useEffect(() => {
+    if (!mapReady || !overlayRef.current || useNativeFallback) return;
+    try {
+      overlayRef.current.setProps({ layers: deckLayers });
+    } catch {
+      setUseNativeFallback(true);
+    }
+  }, [mapReady, deckLayers, useNativeFallback]);
+
+  const maxHoverLeft = Math.max(
+    16,
+    (containerRef.current?.clientWidth ?? 800) - 280,
+  );
+
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-slate-100">
+      <div ref={containerRef} className="h-full w-full" />
+
+      {showInteractiveLegend && !pickPinOnMapMode && (
+        <div className="absolute bottom-4 left-4 z-10">
+          <InteractiveMapLegend
+            city={city}
+            tracts={tracts}
+            sensors={sensors}
+            reports={reports}
+          />
+        </div>
+      )}
+
+      {pickPinOnMapMode && (
+        <div className="absolute left-1/2 top-4 z-20 flex -translate-x-1/2 items-center gap-3 rounded-lg border border-blue-200 bg-white px-4 py-2.5 shadow-md">
+          <span className="text-xs font-medium text-slate-800">
+            Click anywhere on the map to set telemetry coordinates
+          </span>
+          <button
+            type="button"
+            onClick={() => setPickPinOnMapMode(false)}
+            className="cursor-pointer whitespace-nowrap shrink-0 rounded border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Cancel
+          </button>
+        </div>
+      )}
+
+      {hoverPayload && !pickPinOnMapMode && (
+        <div
+          className="pointer-events-none absolute z-20 max-w-xs rounded-md border border-slate-200 bg-white/95 px-3 py-2.5 shadow-md backdrop-blur-xs"
+          style={{
+            left: Math.min(hoverPayload.x + 14, maxHoverLeft),
+            top: Math.max(12, hoverPayload.y - 12),
+          }}
+        >
+          {hoverPayload.kind === 'tract' && (
+            <div>
+              <div className="text-xs font-semibold text-slate-900">
+                {hoverPayload.data.name}
+              </div>
+              <div className="text-[11px] text-slate-500">
+                {hoverPayload.data.district} ·{' '}
+                {tierLabel(hoverPayload.data.equityPriorityTier)}
+              </div>
+              <div className="mt-1.5 grid grid-cols-3 gap-3 border-t border-slate-100 pt-1.5 text-[11px]">
+                <div>
+                  <div className="text-slate-500">Surface</div>
+                  <div className="font-mono tabular-nums font-semibold text-slate-900">
+                    {formatTemp(
+                      projectedTempByTractId?.get(hoverPayload.data.id) ??
+                        hoverPayload.data.landSurfaceTempC,
+                      temperatureUnit,
+                    )}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-slate-500">Canopy</div>
+                  <div className="font-mono tabular-nums font-semibold text-teal-700">
+                    {hoverPayload.data.treeCanopyPct.toFixed(1)}%
+                  </div>
+                </div>
+                <div>
+                  <div className="text-slate-500">HVI</div>
+                  <div className="font-mono tabular-nums font-semibold text-slate-900">
+                    {hoverPayload.data.heatVulnerabilityIndex.toFixed(1)}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {hoverPayload.kind === 'sensor' && (
+            <div>
+              <div className="text-xs font-semibold text-slate-900">
+                {hoverPayload.data.label}
+              </div>
+              <div className="text-[11px] text-slate-500">
+                {hoverPayload.data.installedBy} ·{' '}
+                {hoverPayload.data.status === 'active'
+                  ? 'Active Node'
+                  : 'Maintenance'}
+              </div>
+              <div className="mt-1 flex items-center gap-3 text-[11px] font-mono tabular-nums text-slate-800">
+                <span>
+                  {formatTemp(hoverPayload.data.currentTempC, temperatureUnit)}
+                </span>
+                <span>{hoverPayload.data.humidityPct}% RH</span>
+              </div>
+            </div>
+          )}
+
+          {hoverPayload.kind === 'report' && (
+            <div>
+              <div className="text-xs font-semibold text-slate-900">
+                {hoverPayload.data.neighborhood}
+              </div>
+              <div className="text-[11px] text-slate-500">
+                {severityLabel(hoverPayload.data.severity)} ·{' '}
+                {surfaceContextLabel(hoverPayload.data.surfaceContext)}
+              </div>
+              <p className="mt-1 line-clamp-2 text-[11px] text-slate-700">
+                {hoverPayload.data.description}
+              </p>
+              <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-600">
+                Est.{' '}
+                {formatTemp(
+                  hoverPayload.data.ambientEstimateC,
+                  temperatureUnit,
+                )}{' '}
+                (
+                {formatDeltaTemp(
+                  hoverPayload.data.ambientEstimateC - city.baselineMeanTempC,
+                  temperatureUnit,
+                )}
+                )
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
