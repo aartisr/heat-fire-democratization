@@ -59,7 +59,16 @@ const DEFAULT_SIMULATION_PARAMS: SimulationParamsState = {
 };
 
 export const useAtlasStore = create<AtlasStoreState>((set) => ({
-  activeCityId: 'phoenix',
+  activeCityId: (() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const city = params.get('city');
+      if (city === 'phoenix' || city === 'nyc' || city === 'la') {
+        return city;
+      }
+    }
+    return 'phoenix';
+  })(),
   selectedTractId: null,
   hoveredTractId: null,
   visibleLayerIds: {
