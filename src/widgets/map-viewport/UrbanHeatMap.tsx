@@ -13,6 +13,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAtlasStore } from '../../entities/city/model/use-atlas-store.ts';
 import { InteractiveMapLegend } from '../../features/layer-control/InteractiveMapLegend.tsx';
+import { MapOrientationControl } from '../../components/map/MapControl.tsx';
 import {
   defaultMapLayerRegistry,
   type MapHoverPayload,
@@ -224,16 +225,22 @@ export function UrbanHeatMap({
         version: 8,
         name: 'Civic Light Cartography',
         sources: {
-          'carto-positron': {
+          'esri-light-gray-base': {
             type: 'raster',
             tiles: [
-              'https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
-              'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
-              'https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+              'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
             ],
             tileSize: 256,
-            maxzoom: 19,
-            attribution: '© OpenStreetMap · CARTO',
+            maxzoom: 16,
+            attribution: '© Esri, OpenStreetMap contributors',
+          },
+          'esri-light-gray-ref': {
+            type: 'raster',
+            tiles: [
+              'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+            ],
+            tileSize: 256,
+            maxzoom: 16,
           },
           'civic-grid': {
             type: 'geojson',
@@ -310,12 +317,19 @@ export function UrbanHeatMap({
             },
           },
           {
-            id: 'carto-positron-tiles',
+            id: 'esri-light-gray-base-tiles',
             type: 'raster',
-            source: 'carto-positron',
+            source: 'esri-light-gray-base',
             paint: {
-              'raster-opacity': 0.88,
-              'raster-saturation': -0.2,
+              'raster-opacity': 0.92,
+            },
+          },
+          {
+            id: 'esri-light-gray-ref-tiles',
+            type: 'raster',
+            source: 'esri-light-gray-ref',
+            paint: {
+              'raster-opacity': 0.78,
             },
           },
           {
@@ -362,7 +376,10 @@ export function UrbanHeatMap({
       attributionControl: false,
     });
 
-    map.addControl(new NavigationControl({ showCompass: true }), 'top-right');
+    map.addControl(
+      new MapOrientationControl({ defaultPitch: city.pitch }) as unknown as IControl,
+      'top-right',
+    );
     map.addControl(
       new AttributionControl({
         compact: true,
@@ -408,7 +425,18 @@ export function UrbanHeatMap({
     lastCityRef.current = city.id;
     mapRef.current = map;
 
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' && containerRef.current
+        ? new ResizeObserver(() => {
+            map.resize();
+          })
+        : null;
+    if (resizeObserver && containerRef.current) {
+      resizeObserver.observe(containerRef.current);
+    }
+
     return () => {
+      resizeObserver?.disconnect();
       setMapReady(false);
       overlayRef.current = null;
       map.remove();
@@ -456,12 +484,12 @@ export function UrbanHeatMap({
 
     if (lastCityRef.current !== city.id) {
       lastCityRef.current = city.id;
-      map.flyTo({
+      map.stop();
+      map.jumpTo({
         center: city.center,
         zoom: city.zoom,
         pitch: mapExtrusion3D ? city.pitch : 0,
         bearing: mapExtrusion3D ? city.bearing : 0,
-        duration: 700,
       });
     }
   }, [
@@ -511,15 +539,19 @@ export function UrbanHeatMap({
     }
   }, [mapReady, useNativeFallback, effectiveVisibility, layerOpacity]);
 
-  // Adjust pitch smoothly when toggling 3D/2D
+  // Adjust pitch smoothly ONLY when toggling 3D/2D extrusion mode (do not interrupt city flyTo)
+  const prevExtrusionRef = useRef(mapExtrusion3D);
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
-    map.easeTo({
-      pitch: mapExtrusion3D ? city.pitch : 0,
-      bearing: mapExtrusion3D ? city.bearing : 0,
-      duration: 300,
-    });
+    if (prevExtrusionRef.current !== mapExtrusion3D) {
+      prevExtrusionRef.current = mapExtrusion3D;
+      map.easeTo({
+        pitch: mapExtrusion3D ? city.pitch : 0,
+        bearing: mapExtrusion3D ? city.bearing : 0,
+        duration: 300,
+      });
+    }
   }, [mapReady, mapExtrusion3D, city.pitch, city.bearing]);
 
   // Fly to selected tract if chosen from grid, sidebar list, or map
@@ -635,7 +667,7 @@ export function UrbanHeatMap({
       <div ref={containerRef} className="h-full w-full" />
 
       {showInteractiveLegend && !pickPinOnMapMode && (
-        <div className="absolute bottom-4 left-4 z-10">
+        <div className="absolute bottom-4 left-4 z-10 max-h-[calc(100%-2rem)] overflow-y-auto rounded-lg">
           <InteractiveMapLegend
             city={city}
             tracts={tracts}

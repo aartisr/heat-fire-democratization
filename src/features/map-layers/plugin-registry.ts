@@ -59,6 +59,20 @@ function getThermalColorRgba(
   return [220, 38, 38, alpha];
 }
 
+function getTractElevationMeters(
+  tract: NeighborhoodTract,
+  extrude3D: boolean,
+  selectedTractId: string | null,
+  minHviFilter: number,
+): number {
+  if (!extrude3D) return 0;
+  const dimmed = tract.heatVulnerabilityIndex < minHviFilter;
+  const baseElev = dimmed
+    ? 15
+    : Math.max(40, tract.heatVulnerabilityIndex * 9);
+  return tract.id === selectedTractId ? baseElev + 240 : baseElev;
+}
+
 class ThermalPolygonLayerPlugin implements MapLayerPlugin {
   readonly id = 'thermal-polygons';
   readonly label = 'Surface Heat & Vulnerability';
@@ -90,12 +104,8 @@ class ThermalPolygonLayerPlugin implements MapLayerPlugin {
       wireframe: false,
       lineWidthMinPixels: 1.5,
       getPolygon: (d) => d.polygon,
-      getElevation: (d) => {
-        if (!extrude3D) return 0;
-        const dimmed = d.heatVulnerabilityIndex < minHviFilter;
-        const baseElev = dimmed ? 15 : Math.max(40, d.heatVulnerabilityIndex * 9);
-        return d.id === selectedTractId ? baseElev + 240 : baseElev;
-      },
+      getElevation: (d) =>
+        getTractElevationMeters(d, extrude3D, selectedTractId, minHviFilter),
       getFillColor: (d) => {
         const effectiveTemp =
           projectedTempByTractId?.get(d.id) ?? d.landSurfaceTempC;
@@ -208,10 +218,18 @@ class CanopyColumnLayerPlugin implements MapLayerPlugin {
       radius: 260,
       extruded: true,
       pickable: true,
-      elevationScale: 24,
+      elevationScale: 1,
       opacity: ctx.layerOpacity ?? 0.85,
       getPosition: (d) => d.centroid,
-      getElevation: (d) => d.treeCanopyPct,
+      getElevation: (d) => {
+        const roofElev = getTractElevationMeters(
+          d,
+          ctx.extrude3D,
+          ctx.selectedTractId,
+          minHvi,
+        );
+        return roofElev + Math.max(90, d.treeCanopyPct * 18);
+      },
       getFillColor: (d) =>
         d.treeCanopyPct >= 22
           ? [13, 148, 136, 220]
@@ -219,6 +237,9 @@ class CanopyColumnLayerPlugin implements MapLayerPlugin {
             ? [20, 184, 166, 200]
             : [148, 163, 184, 175],
       getLineColor: [255, 255, 255, 200],
+      updateTriggers: {
+        getElevation: [ctx.extrude3D, ctx.selectedTractId, minHvi],
+      },
       onClick: (info: PickingInfo<NeighborhoodTract>) => {
         if (info.object) {
           ctx.onSelectTract(info.object.id);
@@ -249,6 +270,13 @@ class SensorGridLayerPlugin implements MapLayerPlugin {
 
   createLayer(ctx: MapLayerContext): Layer {
     const sensorTypeFilter = ctx.sensorTypeFilter ?? 'all';
+    const minHvi = ctx.minHviFilter ?? 0;
+    const elevByTract = new Map(
+      ctx.tracts.map((t) => [
+        t.id,
+        getTractElevationMeters(t, ctx.extrude3D, ctx.selectedTractId, minHvi),
+      ]),
+    );
     const filteredSensors =
       sensorTypeFilter === 'all'
         ? ctx.sensors
@@ -261,7 +289,11 @@ class SensorGridLayerPlugin implements MapLayerPlugin {
       stroked: true,
       filled: true,
       radiusUnits: 'pixels',
-      getPosition: (d) => [d.lng, d.lat],
+      getPosition: (d) => [
+        d.lng,
+        d.lat,
+        ctx.extrude3D ? (elevByTract.get(d.tractId) ?? 400) + 45 : 0,
+      ],
       getRadius: (d) => (d.sensorType === 'municipal_station' ? 7 : 6),
       getFillColor: (d) =>
         d.status === 'maintenance'
@@ -271,6 +303,9 @@ class SensorGridLayerPlugin implements MapLayerPlugin {
             : [15, 23, 42, 240],
       getLineColor: [255, 255, 255, 255],
       lineWidthMinPixels: 2,
+      updateTriggers: {
+        getPosition: [ctx.extrude3D, ctx.selectedTractId, minHvi],
+      },
       onHover: (info: PickingInfo<SensorNode>) => {
         if (info.object) {
           ctx.onHoverChange({
@@ -295,6 +330,13 @@ class CitizenReportLayerPlugin implements MapLayerPlugin {
   readonly legendSummary = 'Crimson = Extreme · Amber = High · Sky = Moderate';
 
   createLayer(ctx: MapLayerContext): Layer {
+    const minHvi = ctx.minHviFilter ?? 0;
+    const elevByTract = new Map(
+      ctx.tracts.map((t) => [
+        t.id,
+        getTractElevationMeters(t, ctx.extrude3D, ctx.selectedTractId, minHvi),
+      ]),
+    );
     return new ScatterplotLayer<CitizenReport>({
       id: 'citizen-reports-layer',
       data: ctx.reports,
@@ -302,7 +344,11 @@ class CitizenReportLayerPlugin implements MapLayerPlugin {
       stroked: true,
       filled: true,
       radiusUnits: 'pixels',
-      getPosition: (d) => [d.lng, d.lat],
+      getPosition: (d) => [
+        d.lng,
+        d.lat,
+        ctx.extrude3D ? (elevByTract.get(d.tractId) ?? 400) + 60 : 0,
+      ],
       getRadius: (d) =>
         d.severity === 'extreme' ? 8 : d.severity === 'high' ? 7 : 5.5,
       getFillColor: (d) => {
@@ -312,6 +358,9 @@ class CitizenReportLayerPlugin implements MapLayerPlugin {
       },
       getLineColor: [255, 255, 255, 255],
       lineWidthMinPixels: 2,
+      updateTriggers: {
+        getPosition: [ctx.extrude3D, ctx.selectedTractId, minHvi],
+      },
       onHover: (info: PickingInfo<CitizenReport>) => {
         if (info.object) {
           ctx.onHoverChange({

@@ -381,12 +381,50 @@ export class DuckDBSpatialRepository implements SpatialRepositoryPort {
     const reportRows = (await reportRes.getRowObjects()) as DuckRow[];
 
     const corrRes = await conn.run(
-      'SELECT median_income_usd, land_surface_temp_c FROM tracts WHERE city_id = $1',
+      `SELECT
+        id,
+        name,
+        centroid_json,
+        median_income_usd,
+        land_surface_temp_c,
+        heat_vulnerability_index
+      FROM tracts
+      WHERE city_id = $1
+      ORDER BY land_surface_temp_c DESC`,
       [cityId],
     );
     const corrRows = (await corrRes.getRowObjects()) as DuckRow[];
     const incomes = corrRows.map((r) => Number(r.median_income_usd));
     const temps = corrRows.map((r) => Number(r.land_surface_temp_c));
+
+    const minTemp = Number(agg.min_surface_temp_c ?? 0);
+    const maxTemp = Number(agg.max_surface_temp_c ?? 0);
+    const tempSpan = Math.max(1, maxTemp - minTemp);
+
+    const thermalHotspots = corrRows.map((r) => {
+      const [lng, lat] = JSON.parse(String(r.centroid_json)) as [
+        number,
+        number,
+      ];
+      const surfaceTempC = Number(r.land_surface_temp_c);
+      const heatVulnerabilityIndex = Number(r.heat_vulnerability_index);
+      const normalizedTemp = (surfaceTempC - minTemp) / tempSpan;
+      const intensityWeight = Number(
+        Math.max(
+          0.15,
+          normalizedTemp * 0.72 + (heatVulnerabilityIndex / 100) * 0.28,
+        ).toFixed(3),
+      );
+      return {
+        tractId: String(r.id),
+        name: String(r.name),
+        lng,
+        lat,
+        surfaceTempC,
+        heatVulnerabilityIndex,
+        intensityWeight,
+      };
+    });
 
     return {
       cityId,
@@ -401,6 +439,7 @@ export class DuckDBSpatialRepository implements SpatialRepositoryPort {
       activeSensorCount: Number(sensorRows[0]?.active_count ?? 0),
       citizenReportCount: Number(reportRows[0]?.report_count ?? 0),
       incomeTempCorrelation: computePearsonCorrelation(incomes, temps),
+      thermalHotspots,
     };
   }
 

@@ -1,4 +1,5 @@
-import { Layers, Box } from 'lucide-react';
+import { Box, Layers } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useAtlasStore } from '../../entities/city/model/use-atlas-store.ts';
 import type { CityId, CityProfile } from '../../shared/schemas/heat.ts';
 
@@ -11,9 +12,11 @@ const CITY_OPTIONS: { id: CityId; shortLabel: string }[] = [
 export function CityToolbar({
   cities,
   showExtrusionToggle = true,
+  rightActions,
 }: {
   cities?: CityProfile[];
   showExtrusionToggle?: boolean;
+  rightActions?: ReactNode;
 }) {
   const activeCityId = useAtlasStore((s) => s.activeCityId);
   const setActiveCity = useAtlasStore((s) => s.setActiveCity);
@@ -62,7 +65,8 @@ export function CityToolbar({
         )}
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
+        {rightActions}
         {showExtrusionToggle && (
           <button
             type="button"

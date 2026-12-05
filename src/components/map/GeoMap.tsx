@@ -1,3 +1,5 @@
+import { HeatmapLayer } from '@deck.gl/aggregation-layers';
+import { MapboxOverlay } from '@deck.gl/mapbox';
 import type { FeatureCollection, GeoJsonProperties, Geometry } from 'geojson';
 import {
   AttributionControl,
@@ -5,19 +7,28 @@ import {
   NavigationControl,
   setWorkerUrl,
   type GeoJSONSource,
+  type IControl,
   type MapLayerMouseEvent,
   type MapMouseEvent,
   type StyleSpecification,
 } from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   CitizenReport,
+  CityAnalyticsSummary,
   CivicCartographyFeature,
   CityId,
   NeighborhoodTract,
   SensorNode,
+  ThermalHotspotPoint,
 } from '../../shared/schemas/heat.ts';
+import {
+  DEFAULT_GEO_LAYER_CONTROLS,
+  type GeoLayerControls,
+  LayerLegend,
+} from './LayerLegend.tsx';
+import { MapOrientationControl } from './MapControl.tsx';
 
 setWorkerUrl(maplibreWorkerUrl);
 
@@ -34,17 +45,92 @@ export interface GeoMapProps {
   pitch?: number;
   bearing?: number;
   cityId?: CityId;
+  analytics?: CityAnalyticsSummary;
   cartography?: CivicCartographyFeature[];
   tractsGeoJson?: FeatureCollection<Geometry, GeoJsonProperties>;
+  canopyGeoJson?: FeatureCollection<Geometry, GeoJsonProperties>;
   sensorsGeoJson?: FeatureCollection<Geometry, GeoJsonProperties>;
   reportsGeoJson?: FeatureCollection<Geometry, GeoJsonProperties>;
   interactiveGeoJsonLayers?: boolean;
+  enableDeckHeatmap?: boolean;
+  showLayerLegend?: boolean;
+  legendPosition?: 'bottom-left' | 'top-left' | 'bottom-right' | 'top-right';
+  layerControls?: GeoLayerControls;
+  onLayerControlsChange?: (controls: GeoLayerControls) => void;
   className?: string;
   onMapReady?: (map: MapLibreMap) => void;
   onMapError?: (error: Error) => void;
   onMapClick?: (event: MapMouseEvent) => void;
   onSelectTract?: (tractId: string) => void;
   children?: ReactNode;
+}
+
+export function extractHotspotsFromTractsGeoJson(
+  tractsGeoJson?: FeatureCollection<Geometry, GeoJsonProperties>,
+): ThermalHotspotPoint[] {
+  if (!tractsGeoJson?.features?.length) return [];
+
+  const points: Array<
+    Omit<ThermalHotspotPoint, 'intensityWeight'>
+  > = [];
+
+  for (const feature of tractsGeoJson.features) {
+    const props = feature.properties ?? {};
+    let lng = 0;
+    let lat = 0;
+    let hasCoord = false;
+
+    if (feature.geometry.type === 'Point') {
+      [lng, lat] = feature.geometry.coordinates;
+      hasCoord = true;
+    } else if (
+      feature.geometry.type === 'Polygon' &&
+      feature.geometry.coordinates[0]?.length
+    ) {
+      const ring = feature.geometry.coordinates[0];
+      const count = ring.length > 1 ? ring.length - 1 : ring.length;
+      let sumLng = 0;
+      let sumLat = 0;
+      for (let i = 0; i < count; i++) {
+        sumLng += ring[i][0];
+        sumLat += ring[i][1];
+      }
+      lng = sumLng / count;
+      lat = sumLat / count;
+      hasCoord = true;
+    }
+
+    if (!hasCoord) continue;
+
+    const surfaceTempC = Number(props.landSurfaceTempC ?? 38);
+    const heatVulnerabilityIndex = Number(props.heatVulnerabilityIndex ?? 50);
+
+    points.push({
+      tractId: String(props.id ?? `tract-${points.length}`),
+      name: String(props.name ?? 'Census Tract'),
+      lng,
+      lat,
+      surfaceTempC,
+      heatVulnerabilityIndex,
+    });
+  }
+
+  if (points.length === 0) return [];
+
+  const minTemp = Math.min(...points.map((p) => p.surfaceTempC));
+  const maxTemp = Math.max(...points.map((p) => p.surfaceTempC));
+  const tempSpan = Math.max(0.5, maxTemp - minTemp);
+
+  return points.map((p) => {
+    const normalizedTemp = (p.surfaceTempC - minTemp) / tempSpan;
+    const hviFactor = 0.65 + (p.heatVulnerabilityIndex / 100) * 0.35;
+    return {
+      ...p,
+      intensityWeight: Number(
+        Math.max(0.15, Math.min(1, (0.2 + normalizedTemp * 0.8) * hviFactor)).toFixed(3),
+      ),
+    };
+  });
 }
 
 export function buildCivicGridGeoJson(
@@ -145,6 +231,38 @@ export function tractsToGeoJson(
   };
 }
 
+export function tractsToCanopyGeoJson(
+  tracts: NeighborhoodTract[],
+): FeatureCollection {
+  return {
+    type: 'FeatureCollection',
+    features: tracts.map((tract) => {
+      const color =
+        tract.treeCanopyPct >= 22
+          ? '#0D9488'
+          : tract.treeCanopyPct >= 13
+            ? '#14B8A6'
+            : '#94A3B8';
+      const radius = Math.max(6, Math.min(18, Math.round(tract.treeCanopyPct * 0.55)));
+
+      return {
+        type: 'Feature',
+        properties: {
+          id: tract.id,
+          name: tract.name,
+          treeCanopyPct: tract.treeCanopyPct,
+          color,
+          radius,
+        },
+        geometry: {
+          type: 'Point',
+          coordinates: tract.centroid,
+        },
+      };
+    }),
+  };
+}
+
 export function sensorsToGeoJson(sensors: SensorNode[]): FeatureCollection {
   return {
     type: 'FeatureCollection',
@@ -203,6 +321,7 @@ export function createLightCivicCartographyStyle(options?: {
   center?: [number, number];
   cartography?: CivicCartographyFeature[];
   tractsGeoJson?: FeatureCollection;
+  canopyGeoJson?: FeatureCollection;
   sensorsGeoJson?: FeatureCollection;
   reportsGeoJson?: FeatureCollection;
   showGeoJsonLayers?: boolean;
@@ -216,16 +335,22 @@ export function createLightCivicCartographyStyle(options?: {
     version: 8,
     name: LIGHT_CIVIC_STYLE_NAME,
     sources: {
-      'carto-positron': {
+      'esri-light-gray-base': {
         type: 'raster',
         tiles: [
-          'https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
-          'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
-          'https://c.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+          'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
         ],
         tileSize: 256,
-        maxzoom: 19,
-        attribution: '© OpenStreetMap · CARTO',
+        maxzoom: 16,
+        attribution: '© Esri, OpenStreetMap contributors',
+      },
+      'esri-light-gray-ref': {
+        type: 'raster',
+        tiles: [
+          'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+        ],
+        tileSize: 256,
+        maxzoom: 16,
       },
       'civic-grid': {
         type: 'geojson',
@@ -246,6 +371,10 @@ export function createLightCivicCartographyStyle(options?: {
       'api-tracts': {
         type: 'geojson',
         data: options?.tractsGeoJson ?? EMPTY_FEATURE_COLLECTION,
+      },
+      'api-canopy': {
+        type: 'geojson',
+        data: options?.canopyGeoJson ?? EMPTY_FEATURE_COLLECTION,
       },
       'api-sensors': {
         type: 'geojson',
@@ -300,12 +429,19 @@ export function createLightCivicCartographyStyle(options?: {
         },
       },
       {
-        id: 'carto-positron-tiles',
+        id: 'esri-light-gray-base-tiles',
         type: 'raster',
-        source: 'carto-positron',
+        source: 'esri-light-gray-base',
         paint: {
-          'raster-opacity': 0.88,
-          'raster-saturation': -0.2,
+          'raster-opacity': 0.92,
+        },
+      },
+      {
+        id: 'esri-light-gray-ref-tiles',
+        type: 'raster',
+        source: 'esri-light-gray-ref',
+        paint: {
+          'raster-opacity': 0.78,
         },
       },
       {
@@ -330,6 +466,23 @@ export function createLightCivicCartographyStyle(options?: {
         paint: {
           'line-color': '#FFFFFF',
           'line-width': 1.5,
+          'line-opacity': 0.85,
+        },
+      },
+      {
+        id: 'api-canopy-circle',
+        type: 'circle',
+        source: 'api-canopy',
+        layout: {
+          visibility: layerVisibility,
+        },
+        paint: {
+          'circle-radius': ['coalesce', ['get', 'radius'], 9],
+          'circle-color': ['coalesce', ['get', 'color'], '#0D9488'],
+          'circle-opacity': 0.8,
+          'circle-stroke-color': '#FFFFFF',
+          'circle-stroke-width': 1.5,
+          'circle-stroke-opacity': 0.85,
         },
       },
       {
@@ -342,8 +495,10 @@ export function createLightCivicCartographyStyle(options?: {
         paint: {
           'circle-radius': 5.5,
           'circle-color': ['coalesce', ['get', 'color'], '#1D4ED8'],
+          'circle-opacity': 0.92,
           'circle-stroke-color': '#FFFFFF',
           'circle-stroke-width': 1.5,
+          'circle-stroke-opacity': 0.92,
         },
       },
       {
@@ -364,17 +519,34 @@ export function createLightCivicCartographyStyle(options?: {
   };
 }
 
+const LEGEND_POSITION_CLASS: Record<
+  NonNullable<GeoMapProps['legendPosition']>,
+  string
+> = {
+  'bottom-left': 'bottom-4 left-4',
+  'top-left': 'top-4 left-4',
+  'bottom-right': 'bottom-10 right-4',
+  'top-right': 'top-4 right-14',
+};
+
 export function GeoMap({
   center = [-112.074, 33.448],
   zoom = 11.1,
   pitch = 38,
   bearing = -10,
   cityId,
+  analytics,
   cartography,
   tractsGeoJson,
+  canopyGeoJson,
   sensorsGeoJson,
   reportsGeoJson,
   interactiveGeoJsonLayers = true,
+  enableDeckHeatmap = true,
+  showLayerLegend = true,
+  legendPosition = 'bottom-left',
+  layerControls: controlledLayerControls,
+  onLayerControlsChange,
   className = 'relative h-full w-full overflow-hidden bg-slate-100',
   onMapReady,
   onMapError,
@@ -384,7 +556,23 @@ export function GeoMap({
 }: GeoMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
+  const overlayRef = useRef<MapboxOverlay | null>(null);
   const [mapReady, setMapReady] = useState(false);
+  const [heatmapError, setHeatmapError] = useState(false);
+  const [fetchedAnalytics, setFetchedAnalytics] =
+    useState<CityAnalyticsSummary | null>(null);
+  const [internalLayerControls, setInternalLayerControls] =
+    useState<GeoLayerControls>(DEFAULT_GEO_LAYER_CONTROLS);
+
+  const activeLayerControls = controlledLayerControls ?? internalLayerControls;
+  const effectiveAnalytics = analytics ?? fetchedAnalytics;
+
+  const handleLayerControlsChange = (nextControls: GeoLayerControls) => {
+    if (!controlledLayerControls) {
+      setInternalLayerControls(nextControls);
+    }
+    onLayerControlsChange?.(nextControls);
+  };
 
   const onMapReadyRef = useRef(onMapReady);
   onMapReadyRef.current = onMapReady;
@@ -398,7 +586,7 @@ export function GeoMap({
   const onSelectTractRef = useRef(onSelectTract);
   onSelectTractRef.current = onSelectTract;
 
-  // Initialize MapLibre GL JS instance once with the light civic cartography style
+  // Initialize MapLibre GL JS instance and deck.gl MapboxOverlay once with the light civic cartography style
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
@@ -408,6 +596,7 @@ export function GeoMap({
         center,
         cartography,
         tractsGeoJson,
+        canopyGeoJson,
         sensorsGeoJson,
         reportsGeoJson,
         showGeoJsonLayers: interactiveGeoJsonLayers,
@@ -419,7 +608,21 @@ export function GeoMap({
       attributionControl: false,
     });
 
-    map.addControl(new NavigationControl({ showCompass: true }), 'top-right');
+    const overlay = new MapboxOverlay({
+      interleaved: false,
+      layers: [],
+      onError: (err) => {
+        if (!err.message.includes('maxTextureDimension2D')) {
+          setHeatmapError(true);
+        }
+      },
+    });
+    overlayRef.current = overlay;
+
+    map.addControl(
+      new MapOrientationControl({ defaultPitch: pitch }) as unknown as IControl,
+      'top-right',
+    );
     map.addControl(
       new AttributionControl({
         compact: true,
@@ -429,7 +632,12 @@ export function GeoMap({
     );
 
     let readyNotified = false;
+    let overlayAttached = false;
     const markReady = () => {
+      if (!overlayAttached) {
+        map.addControl(overlay as unknown as IControl);
+        overlayAttached = true;
+      }
       if (readyNotified) return;
       readyNotified = true;
       setMapReady(true);
@@ -455,11 +663,46 @@ export function GeoMap({
 
     return () => {
       setMapReady(false);
+      overlayRef.current = null;
       map.remove();
       mapRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Hydrate city analytics from /api/cities/:cityId/analytics for the dynamic deck.gl HeatmapLayer
+  useEffect(() => {
+    if (!cityId || analytics) {
+      if (!cityId) {
+        setFetchedAnalytics(null);
+      }
+      return;
+    }
+
+    let cancelled = false;
+    const loadAnalytics = async () => {
+      try {
+        const res = await fetch(`/api/cities/${cityId}/analytics`);
+        if (!res.ok || cancelled) return;
+        const json = (await res.json()) as {
+          summary: CityAnalyticsSummary;
+        };
+        if (!cancelled && json.summary) {
+          setFetchedAnalytics(json.summary);
+        }
+      } catch (err) {
+        if (!cancelled && err instanceof Error) {
+          onMapErrorRef.current?.(err);
+        }
+      }
+    };
+
+    void loadAnalytics();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [cityId, analytics]);
 
   // Optional built-in API endpoint hydration when cityId is provided without explicit GeoJSON props
   useEffect(() => {
@@ -508,6 +751,11 @@ export function GeoMap({
           (map.getSource('api-tracts') as GeoJSONSource | undefined)?.setData(
             tractsToGeoJson(tractsJson.tracts, baseline),
           );
+          if (!canopyGeoJson) {
+            (map.getSource('api-canopy') as GeoJSONSource | undefined)?.setData(
+              tractsToCanopyGeoJson(tractsJson.tracts),
+            );
+          }
         }
 
         if (sensorsRes.ok && !sensorsGeoJson) {
@@ -539,7 +787,15 @@ export function GeoMap({
     return () => {
       cancelled = true;
     };
-  }, [mapReady, cityId, cartography, tractsGeoJson, sensorsGeoJson, reportsGeoJson]);
+  }, [
+    mapReady,
+    cityId,
+    cartography,
+    tractsGeoJson,
+    canopyGeoJson,
+    sensorsGeoJson,
+    reportsGeoJson,
+  ]);
 
   // Push caller-provided GeoJSON sources into MapLibre whenever props change
   useEffect(() => {
@@ -567,6 +823,11 @@ export function GeoMap({
         tractsGeoJson,
       );
     }
+    if (canopyGeoJson) {
+      (map.getSource('api-canopy') as GeoJSONSource | undefined)?.setData(
+        canopyGeoJson,
+      );
+    }
     if (sensorsGeoJson) {
       (map.getSource('api-sensors') as GeoJSONSource | undefined)?.setData(
         sensorsGeoJson,
@@ -582,26 +843,106 @@ export function GeoMap({
     center,
     cartography,
     tractsGeoJson,
+    canopyGeoJson,
     sensorsGeoJson,
     reportsGeoJson,
   ]);
 
-  // Synchronize GeoJSON layer visibility
+  // Synchronize GeoJSON layer visibility and opacity from LayerLegend controls
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
-    const visibility = interactiveGeoJsonLayers ? 'visible' : 'none';
-    for (const layerId of [
-      'api-tracts-fill',
-      'api-tracts-outline',
-      'api-sensors-circle',
-      'api-reports-circle',
-    ]) {
-      if (map.getLayer(layerId)) {
-        map.setLayoutProperty(layerId, 'visibility', visibility);
-      }
+
+    const heatVisible =
+      interactiveGeoJsonLayers && activeLayerControls.heatIsland.visible;
+    const canopyVisible =
+      interactiveGeoJsonLayers && activeLayerControls.treeCanopy.visible;
+    const sensorsVisible =
+      interactiveGeoJsonLayers && activeLayerControls.sensors.visible;
+
+    if (map.getLayer('api-tracts-fill')) {
+      map.setLayoutProperty(
+        'api-tracts-fill',
+        'visibility',
+        heatVisible ? 'visible' : 'none',
+      );
+      map.setPaintProperty(
+        'api-tracts-fill',
+        'fill-opacity',
+        activeLayerControls.heatIsland.opacity,
+      );
     }
-  }, [mapReady, interactiveGeoJsonLayers]);
+
+    if (map.getLayer('api-tracts-outline')) {
+      map.setLayoutProperty(
+        'api-tracts-outline',
+        'visibility',
+        heatVisible ? 'visible' : 'none',
+      );
+      map.setPaintProperty(
+        'api-tracts-outline',
+        'line-opacity',
+        Math.min(1, activeLayerControls.heatIsland.opacity + 0.15),
+      );
+    }
+
+    if (map.getLayer('api-canopy-circle')) {
+      map.setLayoutProperty(
+        'api-canopy-circle',
+        'visibility',
+        canopyVisible ? 'visible' : 'none',
+      );
+      map.setPaintProperty(
+        'api-canopy-circle',
+        'circle-opacity',
+        activeLayerControls.treeCanopy.opacity,
+      );
+      map.setPaintProperty(
+        'api-canopy-circle',
+        'circle-stroke-opacity',
+        activeLayerControls.treeCanopy.opacity,
+      );
+    }
+
+    if (map.getLayer('civic-parks-fill')) {
+      map.setLayoutProperty(
+        'civic-parks-fill',
+        'visibility',
+        activeLayerControls.treeCanopy.visible ? 'visible' : 'none',
+      );
+      map.setPaintProperty(
+        'civic-parks-fill',
+        'fill-opacity',
+        activeLayerControls.treeCanopy.opacity,
+      );
+    }
+
+    if (map.getLayer('api-sensors-circle')) {
+      map.setLayoutProperty(
+        'api-sensors-circle',
+        'visibility',
+        sensorsVisible ? 'visible' : 'none',
+      );
+      map.setPaintProperty(
+        'api-sensors-circle',
+        'circle-opacity',
+        activeLayerControls.sensors.opacity,
+      );
+      map.setPaintProperty(
+        'api-sensors-circle',
+        'circle-stroke-opacity',
+        activeLayerControls.sensors.opacity,
+      );
+    }
+
+    if (map.getLayer('api-reports-circle')) {
+      map.setLayoutProperty(
+        'api-reports-circle',
+        'visibility',
+        interactiveGeoJsonLayers ? 'visible' : 'none',
+      );
+    }
+  }, [mapReady, interactiveGeoJsonLayers, activeLayerControls]);
 
   // Smooth camera updates when viewport props change
   useEffect(() => {
@@ -654,9 +995,93 @@ export function GeoMap({
     };
   }, [mapReady]);
 
+  const heatmapPoints = useMemo<ThermalHotspotPoint[]>(() => {
+    if (effectiveAnalytics?.thermalHotspots?.length) {
+      return effectiveAnalytics.thermalHotspots;
+    }
+    return extractHotspotsFromTractsGeoJson(tractsGeoJson);
+  }, [effectiveAnalytics?.thermalHotspots, tractsGeoJson]);
+
+  const heatmapVisible =
+    interactiveGeoJsonLayers &&
+    activeLayerControls.heatIsland.visible &&
+    enableDeckHeatmap &&
+    !heatmapError &&
+    heatmapPoints.length > 0;
+
+  const heatmapLayer = useMemo(() => {
+    if (!heatmapVisible) return null;
+
+    return new HeatmapLayer<ThermalHotspotPoint>({
+      id: 'heat-island-heatmap-layer',
+      data: heatmapPoints,
+      visible: true,
+      opacity: activeLayerControls.heatIsland.opacity,
+      getPosition: (d) => [d.lng, d.lat],
+      getWeight: (d) => d.intensityWeight,
+      radiusPixels: 78,
+      intensity: 1.35,
+      threshold: 0.05,
+      colorRange: [
+        [13, 148, 136, 90],
+        [56, 189, 248, 135],
+        [245, 158, 11, 175],
+        [234, 88, 12, 205],
+        [220, 38, 38, 225],
+        [153, 27, 27, 245],
+      ],
+      updateTriggers: {
+        getPosition: [effectiveAnalytics?.cityId, heatmapPoints.length],
+        getWeight: [
+          effectiveAnalytics?.cityId,
+          effectiveAnalytics?.minSurfaceTempC,
+          effectiveAnalytics?.maxSurfaceTempC,
+        ],
+      },
+    });
+  }, [
+    heatmapVisible,
+    heatmapPoints,
+    activeLayerControls.heatIsland.opacity,
+    effectiveAnalytics?.cityId,
+    effectiveAnalytics?.minSurfaceTempC,
+    effectiveAnalytics?.maxSurfaceTempC,
+  ]);
+
+  // Synchronize deck.gl HeatmapLayer props onto MapboxOverlay
+  useEffect(() => {
+    const overlay = overlayRef.current;
+    if (!overlay || !mapReady) return;
+    overlay.setProps({
+      layers: heatmapLayer ? [heatmapLayer] : [],
+    });
+  }, [mapReady, heatmapLayer]);
+
+  const heatRangeLabels = effectiveAnalytics
+    ? {
+        cool: `${effectiveAnalytics.minSurfaceTempC.toFixed(1)}°C`,
+        base: `Mean ${effectiveAnalytics.meanSurfaceTempC.toFixed(1)}°C`,
+        severe: `${effectiveAnalytics.maxSurfaceTempC.toFixed(1)}°C`,
+      }
+    : undefined;
+
+  const legendSubtitle = effectiveAnalytics
+    ? `${effectiveAnalytics.tractCount} tracts · ${effectiveAnalytics.activeSensorCount} sensors`
+    : undefined;
+
   return (
     <div className={className}>
       <div ref={containerRef} className="h-full w-full" />
+      {showLayerLegend && (
+        <div className={`absolute z-10 ${LEGEND_POSITION_CLASS[legendPosition]}`}>
+          <LayerLegend
+            controls={activeLayerControls}
+            onChange={handleLayerControlsChange}
+            subtitle={legendSubtitle}
+            heatRangeLabels={heatRangeLabels}
+          />
+        </div>
+      )}
       {children}
     </div>
   );

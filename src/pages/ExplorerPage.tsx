@@ -1,5 +1,6 @@
+import { Columns2, Map as MapIcon, Table2 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useAtlasStore } from '../entities/city/model/use-atlas-store.ts';
 import {
   useAnalyticsQuery,
@@ -12,13 +13,19 @@ import {
 import { CityToolbar } from '../features/city-switcher/CityToolbar.tsx';
 import { LayerRegistryPanel } from '../features/layer-control/LayerRegistryPanel.tsx';
 import { formatTemp } from '../shared/lib/format.ts';
+import { VulnerabilityDataGrid } from '../widgets/equity-grid/VulnerabilityDataGrid.tsx';
 import { UrbanHeatMap } from '../widgets/map-viewport/UrbanHeatMap.tsx';
 import { TractInspectorPanel } from '../widgets/tract-inspector/TractInspectorPanel.tsx';
+
+type DashboardViewMode = 'split' | 'map' | 'grid';
 
 export function ExplorerPage() {
   const activeCityId = useAtlasStore((s) => s.activeCityId);
   const selectedTractId = useAtlasStore((s) => s.selectedTractId);
+  const selectTract = useAtlasStore((s) => s.selectTract);
+  const setHoveredTract = useAtlasStore((s) => s.setHoveredTract);
   const temperatureUnit = useAtlasStore((s) => s.temperatureUnit);
+  const [viewMode, setViewMode] = useState<DashboardViewMode>('split');
 
   const {
     data: cities = [],
@@ -46,12 +53,49 @@ export function ExplorerPage() {
     [tracts, selectedTractId],
   );
 
+  const workspaceSwitcher = (
+    <div
+      role="group"
+      aria-label="Dashboard workspace layout"
+      className="inline-flex items-center gap-0.5 rounded-md border border-slate-200 bg-slate-100 p-0.5"
+    >
+      {(
+        [
+          { id: 'split', label: 'Map + Grid', Icon: Columns2 },
+          { id: 'map', label: 'Map Only', Icon: MapIcon },
+          { id: 'grid', label: 'Data Grid', Icon: Table2 },
+        ] as const
+      ).map(({ id, label, Icon }) => {
+        const active = viewMode === id;
+        return (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setViewMode(id)}
+            className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 rounded px-2.5 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${
+              active
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Icon className="h-3.5 w-3.5" />
+            <span>{label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+
   return (
     <div className="flex h-[calc(100vh-3.5rem)] flex-col overflow-hidden">
-      <CityToolbar cities={cities} />
+      <CityToolbar
+        cities={cities}
+        showExtrusionToggle={viewMode !== 'grid'}
+        rightActions={workspaceSwitcher}
+      />
 
-      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-        <aside className="w-full shrink-0 overflow-y-auto border-b border-slate-200 bg-white p-5 lg:w-[372px] lg:border-b-0 lg:border-r">
+      <div className="flex min-h-0 flex-1 flex-col md:flex-row">
+        <aside className="w-full shrink-0 max-h-[36vh] overflow-y-auto border-b border-slate-200 bg-white p-4 sm:p-5 md:max-h-none md:w-[320px] lg:w-[360px] md:border-b-0 md:border-r">
           {analytics ? (
             <motion.div
               key={activeCityId}
@@ -105,35 +149,67 @@ export function ExplorerPage() {
           </div>
         </aside>
 
-        <main className="relative min-h-[380px] flex-1">
-          {citiesError || tractsError ? (
-            <div className="flex h-full flex-col items-center justify-center gap-3 bg-slate-100 p-6 text-center">
-              <p className="text-sm font-medium text-slate-900">
-                Unable to load geospatial telemetry
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  void refetchCities();
-                  void refetchTracts();
-                }}
-                className="cursor-pointer rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50"
-              >
-                Retry Connection
-              </button>
+        <main className="flex min-h-0 flex-1 flex-col overflow-hidden bg-slate-100">
+          {viewMode !== 'grid' && (
+            <div
+              className={`relative min-h-[320px] flex-1 ${
+                viewMode === 'split' ? 'border-b border-slate-200' : ''
+              }`}
+            >
+              {citiesError || tractsError ? (
+                <div className="flex h-full flex-col items-center justify-center gap-3 bg-slate-100 p-6 text-center">
+                  <p className="text-sm font-medium text-slate-900">
+                    Unable to load geospatial telemetry
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void refetchCities();
+                      void refetchTracts();
+                    }}
+                    className="cursor-pointer rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50"
+                  >
+                    Retry Connection
+                  </button>
+                </div>
+              ) : activeCity && !tractsLoading ? (
+                <UrbanHeatMap
+                  city={activeCity}
+                  tracts={tracts}
+                  sensors={sensors}
+                  reports={reports}
+                  cartography={cartography}
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center bg-slate-100 text-sm text-slate-500">
+                  Loading geospatial thermal canvas...
+                </div>
+              )}
             </div>
-          ) : activeCity && !tractsLoading ? (
-            <UrbanHeatMap
-              city={activeCity}
-              tracts={tracts}
-              sensors={sensors}
-              reports={reports}
-              cartography={cartography}
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center bg-slate-100 text-sm text-slate-500">
-              Loading geospatial thermal canvas...
-            </div>
+          )}
+
+          {viewMode !== 'map' && (
+            <section
+              aria-label="Neighborhood Vulnerability Data Grid"
+              className={`min-h-0 bg-white ${
+                viewMode === 'grid' ? 'flex flex-1 flex-col' : 'shrink-0'
+              }`}
+            >
+              <VulnerabilityDataGrid
+                city={activeCity}
+                tracts={tracts}
+                isLoading={tractsLoading}
+                selectedTractId={selectedTractId}
+                onSelectTract={(tractId) => selectTract(tractId)}
+                onHoverTract={setHoveredTract}
+                heightClassName={
+                  viewMode === 'grid'
+                    ? 'h-[calc(100vh-12.5rem)]'
+                    : 'h-[216px]'
+                }
+                className="border-0"
+              />
+            </section>
           )}
         </main>
       </div>

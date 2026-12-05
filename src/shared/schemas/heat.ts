@@ -187,6 +187,17 @@ export const SimulationResultSchema = z.object({
 });
 export type SimulationResult = z.infer<typeof SimulationResultSchema>;
 
+export const ThermalHotspotPointSchema = z.object({
+  tractId: z.string(),
+  name: z.string(),
+  lng: z.number(),
+  lat: z.number(),
+  surfaceTempC: z.number(),
+  heatVulnerabilityIndex: z.number(),
+  intensityWeight: z.number(),
+});
+export type ThermalHotspotPoint = z.infer<typeof ThermalHotspotPointSchema>;
+
 export const CityAnalyticsSummarySchema = z.object({
   cityId: CityIdSchema,
   tractCount: z.number().int(),
@@ -200,6 +211,7 @@ export const CityAnalyticsSummarySchema = z.object({
   activeSensorCount: z.number().int(),
   citizenReportCount: z.number().int(),
   incomeTempCorrelation: z.number(),
+  thermalHotspots: z.array(ThermalHotspotPointSchema),
 });
 export type CityAnalyticsSummary = z.infer<typeof CityAnalyticsSummarySchema>;
 

@@ -128,6 +128,12 @@ const simulatorRoute = createRoute({
   component: SimulatorPage,
 });
 
+const coolingDashboardRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/cooling-dashboard',
+  component: SimulatorPage,
+});
+
 const equityGridRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/equity-grid',
@@ -144,6 +150,7 @@ const routeTree = rootRoute.addChildren([
   indexRoute,
   explorerRoute,
   simulatorRoute,
+  coolingDashboardRoute,
   equityGridRoute,
   reportsRoute,
 ]);

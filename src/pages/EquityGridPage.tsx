@@ -12,6 +12,7 @@ import { VulnerabilityDataGrid } from '../widgets/equity-grid/VulnerabilityDataG
 
 export function EquityGridPage() {
   const activeCityId = useAtlasStore((s) => s.activeCityId);
+  const selectedTractId = useAtlasStore((s) => s.selectedTractId);
   const temperatureUnit = useAtlasStore((s) => s.temperatureUnit);
 
   const { data: cities = [] } = useCitiesQuery();
@@ -80,6 +81,8 @@ export function EquityGridPage() {
           city={activeCity}
           tracts={tracts}
           isLoading={isLoading}
+          selectedTractId={selectedTractId}
+          className="rounded-lg"
         />
 
         <div className="rounded-lg border border-slate-200 bg-white p-5">

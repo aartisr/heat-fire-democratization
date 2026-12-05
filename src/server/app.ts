@@ -1,5 +1,6 @@
 import { zValidator } from '@hono/zod-validator';
 import { Hono } from 'hono';
+import { cors } from 'hono/cors';
 import { CoolingInterventionEngine } from '../core/domain/cooling-simulator.ts';
 import type { SpatialRepositoryPort } from '../core/ports/spatial-repository.port.ts';
 import {
@@ -22,6 +23,8 @@ export function createApiApp(
   simulator: CoolingInterventionEngine = new CoolingInterventionEngine(),
 ) {
   const app = new Hono().basePath('/api');
+
+  app.use('*', cors());
 
   const routes = app
     .get('/health', (c) => c.json({ ok: true }))
