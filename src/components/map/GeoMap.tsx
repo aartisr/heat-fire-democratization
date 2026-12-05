@@ -586,6 +586,59 @@ export function GeoMap({
   const onSelectTractRef = useRef(onSelectTract);
   onSelectTractRef.current = onSelectTract;
 
+  // URL state persistence initialization from search params
+  useEffect(() => {
+    if (typeof window === 'undefined' || controlledLayerControls) return;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlLayers = params.get('layers');
+      if (urlLayers) {
+        const parsed = JSON.parse(urlLayers) as Partial<GeoLayerControls>;
+        if (parsed && typeof parsed === 'object') {
+          setInternalLayerControls((prev) => ({
+            heatIsland: parsed.heatIsland ?? prev.heatIsland,
+            treeCanopy: parsed.treeCanopy ?? prev.treeCanopy,
+            sensors: parsed.sensors ?? prev.sensors,
+          }));
+        }
+      }
+    } catch {
+      // Ignore parse errors
+    }
+  }, [controlledLayerControls]);
+
+  // Synchronize map zoom, city, and enabled layers to URL search params in real time
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady || typeof window === 'undefined') return;
+
+    const updateUrlParams = () => {
+      const params = new URLSearchParams(window.location.search);
+      if (cityId) params.set('city', cityId);
+      params.set('zoom', map.getZoom().toFixed(1));
+      params.set(
+        'layers',
+        JSON.stringify({
+          heatIsland: activeLayerControls.heatIsland,
+          treeCanopy: activeLayerControls.treeCanopy,
+          sensors: activeLayerControls.sensors,
+        }),
+      );
+      const query = params.toString();
+      const newUrl = `${window.location.pathname}${query ? `?${query}` : ''}`;
+      window.history.replaceState({}, '', newUrl);
+    };
+
+    map.on('zoomend', updateUrlParams);
+    map.on('moveend', updateUrlParams);
+    updateUrlParams();
+
+    return () => {
+      map.off('zoomend', updateUrlParams);
+      map.off('moveend', updateUrlParams);
+    };
+  }, [mapReady, cityId, activeLayerControls]);
+
   // Initialize MapLibre GL JS instance and deck.gl MapboxOverlay once with the light civic cartography style
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
