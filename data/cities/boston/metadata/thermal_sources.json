@@ -1,0 +1,36 @@
+{
+  "landsat-ecostress-near-date-2024-06": {
+    "source": "Observed Landsat Collection 2 + ECOSTRESS L2T near-date union",
+    "provider": "USGS/NASA Landsat via Microsoft Planetary Computer + NASA ECOSTRESS LP DAAC",
+    "sensor": "Landsat 8/9 OLI/TIRS + ECOSTRESS",
+    "resolution_m": 70,
+    "bounds_wgs84": [-71.46678204876841, 41.43899486654706, -70.08032565637005, 43.34743558525017],
+    "mean_temp_c": 39.21651077270508,
+    "std_temp_c": 4.705577850341797,
+    "min_temp_c": 16.089996337890625,
+    "max_temp_c": 54.50725173950195,
+    "landsat_window": "2024-06-01",
+    "ecostress_window": "2024-06-03",
+    "overlap_difference_mean_c": 2.272318124771118,
+    "overlap_difference_median_c": 2.2060413360595703,
+    "coverage_fraction": 0.9977453626208451,
+    "valid_pixel_count": 29207,
+    "scene_ids": [
+      "LC08_L2SP_012030_20240601_02_T1",
+      "LC08_L2SP_012031_20240601_02_T1",
+      "ECOv002_L2T_LSTE_33510_008_19TCG_20240603T160942_0711_01",
+      "ECOv002_L2T_LSTE_33510_008_19TCH_20240603T160942_0711_01"
+    ],
+    "truthStatus": "observed_derived_union",
+    "file": "data/cities/boston/thermal/processed/near_date_union_candidate/boston_observed_thermal_union_lst_celsius.npy",
+    "displayFile": "data/cities/boston/thermal/processed/near_date_union_candidate/boston_observed_thermal_union_lst_celsius.npy",
+    "metadataFile": "data/cities/boston/thermal/processed/near_date_union_candidate/boston_observed_thermal_union_metadata.json",
+    "sourceManifestId": "boston-near-date-thermal-union-candidate",
+    "limitations": [
+      "Observed land-surface temperature union, not near-surface air temperature or personal exposure.",
+      "Landsat and ECOSTRESS are different sensors and acquisition times; mean overlap difference is 2.27 C.",
+      "Raw source values are preserved without bias correction; missing pixels remain unavailable.",
+      "Promoted spectral overlays are component-wise and are not citywide continuous fields."
+    ]
+  }
+}

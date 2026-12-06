@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="100%" height="100%">
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font-family: system-ui, -apple-system, sans-serif; font-weight: 700; fill: #173247; font-size: 15px; }
+    .subtitle { font-family: system-ui, -apple-system, sans-serif; fill: #526574; font-size: 12px; }
+    .box-title { font-family: system-ui, -apple-system, sans-serif; font-weight: 700; fill: #173247; font-size: 14px; }
+    .box-desc { font-family: system-ui, -apple-system, sans-serif; fill: #334155; font-size: 12px; }
+    .tag { font-family: system-ui, -apple-system, sans-serif; font-weight: 800; fill: #087f77; font-size: 11px; letter-spacing: 0.08em; }
+  </style>
+  <rect width="800" height="360" class="bg" rx="12"/>
+  <text x="40" y="35" class="title">Four Epistemic Layers of the Urban Heat Atlas</text><text x="40" y="55" class="subtitle">Decoupling geographic boundary, synthetic thermal arrays, Cheeger graph cuts, and least-cost cooling access.</text><rect x="40" y="80" width="720" height="54" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="60" y="103" class="tag">1. BOUNDARY & PLACE</text><text x="240" y="103" class="box-title">Municipal polygon & study extent</text><text x="60" y="122" class="box-desc">Where is the map looking?</text><rect x="40" y="146" width="720" height="54" rx="8" fill="#fde68a" stroke="#cbd5e1" stroke-width="1"/><text x="60" y="169" class="tag">2. THERMAL ARRAYS</text><text x="240" y="169" class="box-title">Landsat (100m) & ECOSTRESS (70m)</text><text x="60" y="188" class="box-desc">Which cells exceed the 85th percentile threshold?</text><rect x="40" y="212" width="720" height="54" rx="8" fill="#fca5a5" stroke="#cbd5e1" stroke-width="1"/><text x="60" y="235" class="tag">3. CHEEGER BOTTLENECK</text><text x="240" y="235" class="box-title">Fiedler vector spectral graph cut (18 features)</text><text x="60" y="254" class="box-desc">Where does the thermal-cooling network have a weak seam?</text><rect x="40" y="278" width="720" height="54" rx="8" fill="#bae6fd" stroke="#cbd5e1" stroke-width="1"/><text x="60" y="301" class="tag">4. COOLING ACCESS</text><text x="240" y="301" class="box-title">Dijkstra least-cost resistance routing (117 cells)</text><text x="60" y="320" class="box-desc">How hard is it to reach inferred cooling sinks?</text>
+</svg>

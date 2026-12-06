@@ -1,0 +1,24 @@
+{
+  "modis-2023-2025-observed-plus-modeled": {
+    "source": "NASA MODIS Terra+Aqua 2023-2025 1 km observed-plus-modeled thermal surface",
+    "provider": "NASA LP DAAC MODIS MOD11A2.061 and MYD11A2.061",
+    "sensor": "MODIS Terra + Aqua",
+    "resolution_m": 1000,
+    "bounds_wgs84": [-95.90974868044084, 29.53713329821071, -95.01642395628241, 30.110355600436367],
+    "truthStatus": "observed_plus_modeled",
+    "file": "data/cities/houston/thermal/processed/modis_modeled_citywide_candidate/modis_houston_2023_2025_1km_modeled_citywide_lst_celsius.npy",
+    "displayFile": "data/cities/houston/thermal/processed/modis_modeled_citywide_candidate/modis_houston_2023_2025_1km_modeled_citywide_lst_celsius.npy",
+    "metadataFile": "data/cities/houston/thermal/processed/modis_modeled_citywide_candidate/modis_houston_2023_2025_1km_modeled_citywide_metadata.json",
+    "modeledMaskPath": "data/cities/houston/thermal/processed/modis_modeled_citywide_candidate/modis_houston_2023_2025_1km_modeled_citywide_modeled_mask.npy",
+    "observedCellCount": 2076,
+    "modeledCellCount": 13,
+    "coverageFraction": 1.0,
+    "validation": {"method": "10_percent_random_holdout_idw", "rmseC": 0.5396740497699902, "maeC": 0.3947763088062515, "p90AbsoluteErrorC": 0.8189897357394637},
+    "promotionException": "The 13 modeled cells are spatial estimates, not observations. They are marked per cell and must not be read as measured temperature.",
+    "limitations": [
+      "Land-surface temperature is not near-surface air temperature or personal exposure.",
+      "Observed MODIS values are retained unchanged; IDW fills only missing municipal cells.",
+      "Citywide graph metrics remain prohibited; graph analysis stays component-wise."
+    ]
+  }
+}

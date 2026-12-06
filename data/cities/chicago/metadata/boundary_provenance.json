@@ -1,0 +1,19 @@
+{
+  "cityId": "chicago",
+  "sourceUrl": "https://data.cityofchicago.org/Facilities-Geographic-Boundaries/Boundaries-City/ewy2-6yfk",
+  "sourceApiUrl": "https://data.cityofchicago.org/resource/qqq8-j68g.geojson?$limit=1",
+  "publisher": "City of Chicago Data Portal",
+  "retrievedAt": "2026-12-03",
+  "sourceArtifact": "data/cities/chicago/sources/chicago_city_boundary.geojson",
+  "promotedArtifact": "data/cities/chicago/boundary/municipal_boundary.geojson",
+  "sha256": "97f4343c483a5c054c554cbd290d64a50c4e10c2262e98664a7ae8ce383a5edb",
+  "crs": "EPSG:4326",
+  "coordinateOrder": "longitude, latitude",
+  "featureSemantics": "One MultiPolygon feature representing the City of Chicago municipal boundary.",
+  "observedBoundsWgs84": [-87.94011408252348, 41.64454312178303, -87.5241371038952, 42.023038586147585],
+  "truthStatus": "observed",
+  "limitations": [
+    "This is a geographic scope input, not a heat measurement or a municipal water mask.",
+    "No dissolve, simplification, or geometry repair was applied to the City Portal geometry."
+  ]
+}

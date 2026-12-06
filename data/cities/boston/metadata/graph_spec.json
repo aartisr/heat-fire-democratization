@@ -1,0 +1,31 @@
+{
+  "cityId": "boston",
+  "specVersion": "0.2-near-date-candidate",
+  "status": "draft_for_technical_and_local_review",
+  "scopeArtifact": "data/cities/boston/boundary/municipal_boundary.geojson",
+  "thermalInputArtifact": "data/cities/boston/thermal/processed/near_date_union_candidate/boston_observed_thermal_union_metadata.json",
+  "componentPolicyArtifact": "data/cities/boston/metadata/componentwise_graph_policy_draft.json",
+  "graphUnit": "valid source-tracked observed thermal raster cells on the June 3 ECOSTRESS target grid; UI display cells are not analytical graph cells",
+  "processingCrs": "EPSG:4326",
+  "adjacency": "rook-4-neighbor or queen-8-neighbor sensitivity; no rule is released yet",
+  "edgeWeight": "documented conductance proxy derived from normalized local thermal contrast; not airflow capacity",
+  "laplacian": "symmetric normalized Laplacian",
+  "fiedlerMethod": "second eigenvector with conductance sweep over sorted threshold sets, only on an approved connected component",
+  "missingInputs": [
+    "Approved projected graph-cell resolution and geographic-to-metric construction review",
+    "Sensitivity runs over adjacency, weights, thresholds, and source-code masks",
+    "Technical and local interpretation review",
+    "Cross-layer visual QA before any overlay promotion"
+  ],
+  "notYetComputed": [
+    "Boston citywide Cheeger bottleneck overlay",
+    "Boston citywide cooling-access overlay",
+    "Boston citywide spectral gap release value"
+  ],
+  "interpretationLimits": [
+    "The selected input is a raw observed Landsat/ECOSTRESS union, not a calibrated simultaneous temperature field.",
+    "The 2.27 C overlap difference is disclosed and is not applied as a correction.",
+    "The graph describes the declared raster and edge-weight model, not physical heat transport or lived exposure.",
+    "No output from this draft specification is release-ready."
+  ]
+}

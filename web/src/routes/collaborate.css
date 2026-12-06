@@ -1,0 +1,922 @@
+/* ==========================================================================
+   Collaborate & Research Leadership Fellowship Styles
+   Urban Heat Democratization
+   ========================================================================== */
+
+.collaborate-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 16px 64px;
+}
+
+/* Hero Section */
+.collaborate-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.8fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(32px, 5vw, 64px);
+  border: 1px solid rgba(102, 227, 203, 0.28);
+  border-radius: 28px;
+  color: #ecfeff;
+  background:
+    radial-gradient(circle at 90% 12%, rgba(110, 231, 183, 0.24), transparent 30%),
+    radial-gradient(circle at 10% 90%, rgba(56, 189, 248, 0.22), transparent 36%),
+    linear-gradient(135deg, #062033 0%, #08434f 52%, #07473f 100%);
+  box-shadow: 0 24px 60px rgba(5, 33, 43, 0.28);
+}
+
+.collaborate-hero h1 {
+  margin: 10px 0 16px;
+  color: #f2fffd;
+  font-size: clamp(34px, 4.4vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.collaborate-hero h1 em {
+  color: #8cf3d7;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.collaborate-hero-copy {
+  max-width: 700px;
+  color: #d1f4ed;
+  font-size: clamp(16px, 1.5vw, 18.5px);
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.collaborate-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.collaborate-signal-card {
+  padding: 28px;
+  border: 1px solid rgba(220, 255, 248, 0.22);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.collaborate-signal-card h3 {
+  margin: 0;
+  font-size: 22px;
+  color: #ffffff;
+}
+
+.collaborate-signal-card p {
+  margin: 0;
+  color: #cbeef0;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* Precision Telemetry KPI Strip */
+.collaborate-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.collaborate-kpi-card {
+  padding: 16px 20px;
+  border: 1px solid #c7ded9;
+  border-radius: 16px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.collaborate-kpi-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #405866;
+}
+
+.collaborate-kpi-val {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0b625b;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.collaborate-kpi-sub {
+  font-size: 11.5px;
+  color: #55707f;
+}
+
+.collaborate-desk-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #bdd8d3;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .84);
+}
+
+.collaborate-desk-nav button {
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #365563;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.collaborate-desk-nav button:hover { background: #edf8f5; }
+.collaborate-desk-nav button.is-active { border-color: #0b625b; color: #fff; background: #0b625b; }
+.collaborate-section[hidden] { display: none !important; }
+.collaborate-show-all { justify-self: center; }
+
+/* Section Shells */
+.collaborate-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(24px, 3.5vw, 36px);
+  border: 1px solid #c7ded9;
+  border-radius: 24px;
+  background: #ffffff;
+}
+
+.collaborate-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  border-bottom: 1px solid #e5efed;
+  padding-bottom: 18px;
+}
+
+.collaborate-section-title-group h2 {
+  margin: 4px 0 6px;
+  font-size: clamp(22px, 2.4vw, 30px);
+  color: #102033;
+  letter-spacing: -0.015em;
+}
+
+.collaborate-section-title-group p {
+  margin: 0;
+  color: #405866;
+  font-size: 14px;
+  max-width: 72ch;
+  line-height: 1.5;
+}
+
+/* Cadre Controls & Filters */
+.cadre-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid #d4e5e1;
+  border-radius: 16px;
+  background: #f8fcfb;
+}
+
+.cadre-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+}
+
+.cadre-search-input {
+  width: 100%;
+  padding: 8px 14px;
+  border: 1px solid #bcd5d0;
+  border-radius: 10px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  color: #102033;
+}
+
+.cadre-search-input:focus {
+  outline: 2px solid #0b625b;
+  border-color: transparent;
+}
+
+.cadre-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cadre-filter-btn {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cadre-filter-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.cadre-filter-btn.is-active {
+  background: #0b625b;
+  border-color: #0b625b;
+  color: #ffffff;
+}
+
+/* Cadre Grid */
+.cadre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.cadre-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid #dbe7e4;
+  border-radius: 20px;
+  background: #fcfefe;
+  box-shadow: 0 4px 16px rgba(16, 32, 51, 0.03);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cadre-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(16, 32, 51, 0.08);
+  border-color: #bcd5d0;
+}
+
+.cadre-card.is-founding {
+  border-color: rgba(181, 118, 39, 0.38);
+  background: linear-gradient(160deg, #fffcf7 0%, #ffffff 60%);
+}
+
+.cadre-card.is-custom {
+  border-color: rgba(13, 148, 136, 0.35);
+  background: linear-gradient(160deg, #f2faf8 0%, #ffffff 60%);
+}
+
+.cadre-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.cadre-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 16px;
+  background: #e8f5f2;
+  color: #0b625b;
+  border: 1px solid #cce4df;
+  flex-shrink: 0;
+}
+
+.cadre-card.is-founding .cadre-avatar {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.cadre-card-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.cadre-card-meta h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #102033;
+}
+
+.cadre-card-title {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #405866;
+  line-height: 1.4;
+}
+
+.cadre-card-org {
+  margin: 2px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0b625b;
+}
+
+.cadre-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.cadre-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+}
+
+.cadre-badge.badge-founding {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.cadre-badge.badge-custom {
+  background: #ccfbf1;
+  color: #0f766e;
+  border-color: #99f6e4;
+}
+
+.cadre-focus-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #075985;
+  background: #f0f9ff;
+  border: 1px solid #e0f2fe;
+  padding: 5px 8px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.cadre-bio {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.cadre-impact-box {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.cadre-impact-box strong {
+  color: #1e293b;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.cadre-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #eef3f2;
+}
+
+.cadre-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0b625b;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cadre-link:hover {
+  text-decoration: underline;
+}
+
+.cadre-delete-btn {
+  background: transparent;
+  border: 0;
+  color: #dc2626;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.cadre-delete-btn:hover {
+  text-decoration: underline;
+}
+
+/* Modal / Drawer for Adding Mentor */
+.cadre-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.cadre-modal-dialog {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #c7ded9;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.cadre-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5efed;
+}
+
+.cadre-modal-header h3 {
+  margin: 0;
+  font-size: 22px;
+  color: #102033;
+}
+
+.cadre-modal-header p {
+  margin: 4px 0 0;
+  color: #405866;
+  font-size: 13px;
+}
+
+.cadre-close-btn {
+  background: transparent;
+  border: 0;
+  font-size: 22px;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.cadre-close-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.cadre-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cadre-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cadre-form-group.col-span-2 {
+  grid-column: span 2;
+}
+
+.cadre-form-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.cadre-form-input,
+.cadre-form-select,
+.cadre-form-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  color: #102033;
+}
+
+.cadre-form-input:focus,
+.cadre-form-select:focus,
+.cadre-form-textarea:focus {
+  outline: 2px solid #0b625b;
+  border-color: transparent;
+}
+
+.cadre-form-textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.cadre-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e5efed;
+}
+
+/* Moral Cornerstone Monument Card */
+.gratitude-monument-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 44px);
+  border: 1px solid rgba(181, 118, 39, 0.35);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 90% 12%, rgba(255, 213, 135, 0.6) 0 1.6%, transparent 1.8%),
+    radial-gradient(circle at 93% 16%, rgba(255, 213, 135, 0.4) 0 0.8%, transparent 1.1%),
+    linear-gradient(145deg, #fffdfa 0%, #fff6e4 55%, #f4fbf1 100%);
+  box-shadow: 0 16px 40px rgba(120, 77, 16, 0.08);
+}
+
+.gratitude-monument-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.gratitude-seal-gold {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 91, 22, 0.5);
+  background: rgba(255, 252, 241, 0.9);
+  color: #845016;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 4px rgba(255, 217, 150, 0.3);
+}
+
+.gratitude-monument-quote {
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-style: italic;
+  color: #442e12;
+  line-height: 1.45;
+  max-width: 48ch;
+  margin: 0 0 24px;
+}
+
+.gratitude-honorees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.gratitude-honoree-box {
+  padding: 22px;
+  border: 1px solid rgba(180, 114, 33, 0.22);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+.gratitude-honoree-badge {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #8a5518;
+  margin-bottom: 6px;
+}
+
+.gratitude-honoree-box h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  color: #2b1d0c;
+}
+
+.gratitude-honoree-role {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #634318;
+  margin: 0 0 2px;
+}
+
+.gratitude-honoree-org {
+  font-size: 11.5px;
+  color: #78531e;
+  margin: 0 0 10px;
+}
+
+.gratitude-honoree-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #493315;
+  margin: 0;
+}
+
+/* Community Heat Action & Dispatch Studio */
+.dispatch-studio-card {
+  display: grid;
+  grid-template-columns: minmax(340px, 1.15fr) minmax(320px, 1.05fr);
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid #d4e5e1;
+  border-radius: 20px;
+  background: #f8fcfb;
+}
+
+.dispatch-presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.dispatch-preset-btn {
+  padding: 5px 10px;
+  border: 1px solid #bcd5d0;
+  border-radius: 7px;
+  background: #ffffff;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #0b625b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dispatch-preset-btn:hover {
+  background: #e6f4f1;
+}
+
+.dispatch-preview-box {
+  padding: 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.dispatch-preview-box pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: #334155;
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Research Frontiers Grid */
+.frontiers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.frontier-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid #c7ded9;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.frontier-track-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0284c7;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.frontier-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: #102033;
+}
+
+.frontier-lead {
+  font-size: 12px;
+  color: #405866;
+  margin-bottom: 12px;
+}
+
+.frontier-math-block {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #0f172a;
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+
+.frontier-hypothesis {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #334155;
+  margin: 0 0 14px;
+}
+
+.frontier-skills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  margin-bottom: 14px;
+}
+
+.frontier-skill-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #dcfce7;
+}
+
+/* Toolkit Grid */
+.toolkit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.toolkit-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid #d4e5e1;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.toolkit-card-format {
+  font-size: 11px;
+  font-weight: 800;
+  color: #b45309;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.toolkit-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #102033;
+}
+
+.toolkit-card p {
+  font-size: 12px;
+  color: #405866;
+  line-height: 1.5;
+  margin: 0 0 14px;
+}
+
+.toolkit-steps-list {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font-size: 11.5px;
+  color: #334155;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toolkit-card-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Toast Message */
+.collaborate-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #0b625b;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  .collaborate-hero {
+    grid-template-columns: 1fr;
+  }
+  .collaborate-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dispatch-studio-card {
+    grid-template-columns: 1fr;
+  }
+  .cadre-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .cadre-form-group.col-span-2 {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .collaborate-page { gap: 18px; padding-inline: 0; }
+  .collaborate-hero,
+  .collaborate-section,
+  .gratitude-monument-card { padding: 20px 16px; border-radius: 20px; }
+  .collaborate-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .collaborate-kpi-card { padding: 13px; }
+  .collaborate-kpi-val { font-size: 23px; }
+  .collaborate-desk-nav { grid-template-columns: 1fr 1fr; }
+  .cadre-grid {
+    grid-template-columns: 1fr;
+  }
+  .gratitude-honorees-grid,
+  .frontiers-grid,
+  .toolkit-grid { grid-template-columns: minmax(0, 1fr); }
+  .cadre-card,
+  .gratitude-honoree-box,
+  .frontier-card,
+  .toolkit-card,
+  .dispatch-studio-card > * { min-width: 0; }
+  .dispatch-preview-box pre { max-width: 100%; overflow-x: auto; }
+}

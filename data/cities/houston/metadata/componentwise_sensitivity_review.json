@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "cityId": "houston",
+  "status": "diagnostic_not_stable_for_promotion",
+  "inputCandidate": "data/cities/houston/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_houston_median_composite_metadata.json",
+  "runs": [
+    {
+      "id": "minimum1000_maxsize60",
+      "minimumPixels": 1000,
+      "maxComponents": 3,
+      "maxAnalyzedDimension": 60,
+      "reportPath": "sensitivity-run:minimum1000_maxsize60",
+      "spectralComponentCount": 3,
+      "componentMetrics": [
+        {"componentId": "source-45", "reducedCellCount": 595, "lambda2": 0.002022420515843195, "cheegerConductance": 0.006486100490508148, "fiedlerCutSize": 566, "cheegerCutEdgeCount": 1, "factor": 43},
+        {"componentId": "source-1", "reducedCellCount": 701, "lambda2": 0.0006258907704915382, "cheegerConductance": 0.006924188343342515, "fiedlerCutSize": 562, "cheegerCutEdgeCount": 7, "factor": 14},
+        {"componentId": "source-26", "reducedCellCount": 1425, "lambda2": 0.0018660135851511796, "cheegerConductance": 0.017096943380718568, "fiedlerCutSize": 746, "cheegerCutEdgeCount": 104, "factor": 7}
+      ]
+    },
+    {
+      "id": "minimum1000_maxsize80",
+      "minimumPixels": 1000,
+      "maxComponents": 3,
+      "maxAnalyzedDimension": 80,
+      "reportPath": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/overlay_candidate_metadata.json",
+      "spectralComponentCount": 5,
+      "componentMetrics": [
+        {"componentId": "source-45", "reducedCellCount": 5, "lambda2": 0.7726337629316017, "cheegerConductance": 0.6020245325868246, "fiedlerCutSize": 3, "cheegerCutEdgeCount": 3, "factor": 33},
+        {"componentId": "source-45", "reducedCellCount": 1060, "lambda2": 0.0013023657767731237, "cheegerConductance": 0.018666161691425102, "fiedlerCutSize": 521, "cheegerCutEdgeCount": 69, "factor": 33},
+        {"componentId": "source-1", "reducedCellCount": 1487, "lambda2": 0.0003006999456283125, "cheegerConductance": 0.004694914284124669, "fiedlerCutSize": 1171, "cheegerCutEdgeCount": 11, "factor": 10},
+        {"componentId": "source-26", "reducedCellCount": 2881, "lambda2": 0.0009086924218864605, "cheegerConductance": 0.012049294520300001, "fiedlerCutSize": 1370, "cheegerCutEdgeCount": 150, "factor": 5},
+        {"componentId": "source-26", "reducedCellCount": 4, "lambda2": 0.842542056727221, "cheegerConductance": 0.5924537920140419, "fiedlerCutSize": 2, "cheegerCutEdgeCount": 2, "factor": 5}
+      ]
+    },
+    {
+      "id": "minimum1000_maxsize100",
+      "minimumPixels": 1000,
+      "maxComponents": 3,
+      "maxAnalyzedDimension": 100,
+      "reportPath": "sensitivity-run:minimum1000_maxsize100",
+      "spectralComponentCount": 6,
+      "componentMetrics": [
+        {"componentId": "source-45", "reducedCellCount": 10, "lambda2": 0.3831457776845689, "cheegerConductance": 0.3201730428534053, "fiedlerCutSize": 5, "cheegerCutEdgeCount": 6, "factor": 26},
+        {"componentId": "source-45", "reducedCellCount": 1792, "lambda2": 0.0007746635324853663, "cheegerConductance": 0.01396552416644209, "fiedlerCutSize": 891, "cheegerCutEdgeCount": 91, "factor": 26},
+        {"componentId": "source-45", "reducedCellCount": 5, "lambda2": 0.7621738525395745, "cheegerConductance": 0.5244037800959249, "fiedlerCutSize": 2, "cheegerCutEdgeCount": 4, "factor": 26},
+        {"componentId": "source-1", "reducedCellCount": 2376, "lambda2": 0.00019887115342678691, "cheegerConductance": 0.004665887800706296, "fiedlerCutSize": 1864, "cheegerCutEdgeCount": 18, "factor": 8},
+        {"componentId": "source-26", "reducedCellCount": 4572, "lambda2": 0.0005688049572548757, "cheegerConductance": 0.009449585761413566, "fiedlerCutSize": 2363, "cheegerCutEdgeCount": 187, "factor": 4},
+        {"componentId": "source-26", "reducedCellCount": 6, "lambda2": 0.4040065440710047, "cheegerConductance": 0.3594940921229476, "fiedlerCutSize": 4, "cheegerCutEdgeCount": 1, "factor": 4}
+      ]
+    }
+  ],
+  "finding": {
+    "repeatableComponentIds": ["source-1", "source-26", "source-45"],
+    "stableForPromotion": false,
+    "reason": "Reduction size changes the number of analyzed spectral subcomponents and materially changes cut metrics; no canonical graph scale is justified yet.",
+    "promotionBlocked": true
+  },
+  "limitations": [
+    "These are engineering sensitivity runs, not independent validation of the thermal observations.",
+    "The temporary run paths are retained as provenance references for the local review environment and are not deployment assets.",
+    "No citywide graph, ranking, intervention recommendation, or causal claim is supported by this report."
+  ],
+  "outputsPromoted": false
+}

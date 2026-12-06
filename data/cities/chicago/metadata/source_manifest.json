@@ -1,0 +1,50 @@
+{
+  "cityId": "chicago",
+  "packageStatus": "ready_with_limitations",
+  "sources": [
+    {
+      "id": "chicago-landsat-summer-2024-inventory",
+      "role": "thermal_scene_candidate_inventory",
+      "path": "data/cities/chicago/thermal/landsat_summer_2024_scene_inventory.json",
+      "publisher": "USGS/NASA Landsat Collection 2 via Microsoft Planetary Computer public mirror",
+      "sourceUrl": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2",
+      "retrievedAt": "2026-12-03",
+      "sha256": "b0fae00e573335aa52c61315abbd0ffa982e90d7f3ee2b9785783ef31e6e95d7",
+      "truthStatus": "observed_metadata",
+      "limitations": ["Candidate inventory only; scene selection and processing gates remain explicit."]
+    },
+    {
+      "id": "chicago-landsat-summer-2024-composite",
+      "role": "observed_derived_thermal_composite",
+      "path": "data/cities/chicago/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_chicago_median_composite_lst_celsius.npy",
+      "metadataPath": "data/cities/chicago/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_chicago_median_composite_metadata.json",
+      "publisher": "USGS/NASA Landsat Collection 2 via Microsoft Planetary Computer public mirror",
+      "retrievedAt": "2026-12-03",
+      "sceneIds": ["LC09_L2SP_023031_20240910_02_T1", "LC09_L2SP_022031_20240919_02_T1", "LC09_L2SP_022031_20240701_02_T1", "LC09_L2SP_022031_20240903_02_T1", "LC09_L2SP_023031_20240606_02_T1"],
+      "sha256": "4473760895b01d42e01f91e9110a47f03b9be73ffac782bb9f41ad3e2bfdf61a",
+      "metadataSha256": "a2af4f1b17c6c3430c6c488a9471869b731f4b3a0bbbe635508a4eab9a6f2729",
+      "truthStatus": "observed_derived_composite",
+      "limitations": ["Land-surface temperature is not near-surface air temperature or personal exposure.", "Per-pixel median of five daytime scenes; not a seasonal or citywide exposure estimate.", "The composite supports a component-wise overlay release; it is not a complete seasonal exposure product."]
+    },
+    {
+      "id": "chicago-componentwise-overlays",
+      "role": "observed_derived_componentwise_spectral_overlays",
+      "paths": {
+        "graphCells": "data/cities/chicago/overlays/landsat_summer_2024_componentwise/graph_cells.geojson",
+        "cheeger": "data/cities/chicago/overlays/landsat_summer_2024_componentwise/cheeger_bottleneck.geojson",
+        "coolingAccess": "data/cities/chicago/overlays/landsat_summer_2024_componentwise/cooling_access.geojson",
+        "metadata": "data/cities/chicago/metadata/overlay_metadata.json"
+      },
+      "publisher": "Urban Heat Democratization component-wise graph pipeline",
+      "retrievedAt": "2026-12-03",
+      "sha256": {
+        "graphCells": "69a6345d5cd667ddf39e5227d76b26cf6a2b14bbfba73c6803db40fdc09bc08b",
+        "cheeger": "47a2b87f94fc7c75c4c663dcb7bb2b24b997d710c6934de3c9f46f8e680139b7",
+        "coolingAccess": "bbda05fd763b0f276387ac5afb53f853f96a84bfb913dfd7f6f5595b441189e1",
+        "metadata": "2a61371eb02730dec6f24a3f4c9d74d696914aa4f45c0552f656be328c14beb6"
+      },
+      "truthStatus": "observed_derived_componentwise",
+      "limitations": ["Cooling access is an inferred low-temperature-sink linkage proxy, not verified cooling infrastructure or pedestrian accessibility.", "No single citywide spectral score or citywide priority ranking is released."]
+    }
+  ]
+}

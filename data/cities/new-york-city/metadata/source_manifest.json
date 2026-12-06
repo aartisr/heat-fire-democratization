@@ -1,0 +1,164 @@
+{
+  "cityId": "new-york-city",
+  "packageStatus": "ready_with_limitations",
+  "sources": [
+    {
+      "id": "nyc-boundary-2026c",
+      "role": "municipal_boundary_context",
+      "path": "data/cities/new-york-city/boundary/municipal_boundary.geojson",
+      "publisher": "New York City Department of City Planning",
+      "sourceUrl": "https://data.cityofnewyork.us/City-Government/Borough-Boundaries/gthc-hcne",
+      "retrievedAt": "2026-12-02",
+      "sourceVersion": "26c",
+      "sha256": "be770a4463b68c2bacc0b0443380fe77936be0fb9c1835b5e9de53ff21effc34",
+      "crs": "EPSG:4326",
+      "truthStatus": "observed",
+      "limitations": ["Borough boundaries exclude water areas according to the publisher.", "This is a boundary/context input, not a heat measurement."]
+    },
+    {
+      "id": "nyc-hvi-nta-2020",
+      "role": "published_heat_vulnerability_context",
+      "path": "data/cities/new-york-city/context/nyc_hvi_nta_2020.csv",
+      "publisher": "NYC Department of Health and Mental Hygiene",
+      "sourceUrl": "https://a816-dohbesp.nyc.gov/IndicatorPublic/data-features/hvi/hvi-nta-2020.csv",
+      "retrievedAt": "2026-12-02",
+      "geography": "Neighborhood Tabulation Area 2020",
+      "sha256": "c808100bf9afd87d631bda4935ae25917249342daab3e3a337161b0999c8df16",
+      "truthStatus": "published_index",
+      "limitations": ["Neighborhood-level published index, not a cell-level temperature measurement.", "Not an individual risk score.", "Must remain separate from the project’s graph-derived priority score."]
+    },
+    {
+      "id": "nyc-landsat-summer-2024-inventory",
+      "role": "thermal_scene_candidate_inventory",
+      "path": "data/cities/new-york-city/thermal/landsat_summer_2024_scene_inventory.json",
+      "publisher": "USGS LandsatLook STAC",
+      "sourceUrl": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-st/items",
+      "retrievedAt": "2026-12-02",
+      "query": {
+        "bbox": [-74.35, 40.45, -73.65, 40.95],
+        "datetime": "2024-06-01T00:00:00Z/2024-09-30T23:59:59Z",
+        "limit": 50
+      },
+      "truthStatus": "observed_metadata",
+      "sha256": "903fc23168e953034fee8b332ed32b86f50114d9e7a53c83064c5d4e72c31386",
+      "limitations": ["This is a candidate inventory, not a promoted thermal raster.", "Scene selection still requires full-coverage, cloud, QA, and processing review."]
+    },
+    {
+      "id": "nyc-landsat-2024-09-03",
+      "role": "observed_thermal_surface_temperature",
+      "path": "data/cities/new-york-city/thermal/processed/lc08_l2sp_014032_20240903_02_t1_metadata.json",
+      "publisher": "USGS/NASA Landsat Collection 2 via Microsoft Planetary Computer public mirror",
+      "sourceUrl": "https://planetarycomputer.microsoft.com/dataset/group/landsat",
+      "retrievedAt": "2026-12-02",
+      "sceneId": "LC08_L2SP_014032_20240903_02_T1",
+      "capturedAt": "2024-09-03T15:39:44.650124Z",
+      "sha256": "f8c052fd2c64ad85eb045dfe3a39c3f1b119ecad2110eb3e5c22314ecbbe6aa1",
+      "truthStatus": "observed",
+      "limitations": ["Land-surface temperature is not near-surface air temperature or personal exposure.", "One daytime scene; not a seasonal or citywide average.", "Only the Landsat thermal gate is complete; ECOSTRESS remains a separate acquisition gate."]
+    },
+    {
+      "id": "nyc-ecostress-summer-2024-inventory",
+      "role": "ecostress_granule_inventory",
+      "path": "data/cities/new-york-city/thermal/ecostress_summer_2024_granule_inventory.json",
+      "publisher": "NASA LP DAAC / NASA JPL ECOSTRESS",
+      "sourceUrl": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "retrievedAt": "2026-12-02",
+      "sha256": "42b2222f075add639b4c3b30cce05d144e70f05713761158dc0d24371d91a714",
+      "truthStatus": "observed_metadata",
+      "accessStatus": "asset_requires_earthdata_authorization",
+      "limitations": ["Granule metadata is real and source-backed; no ECOSTRESS raster is promoted until authenticated LST and cloud assets are downloaded and validated."]
+    },
+    {
+      "id": "nyc-landsat-thermal-validation",
+      "role": "thermal_validation_report",
+      "path": "data/cities/new-york-city/metadata/thermal_validation.json",
+      "publisher": "Urban Heat Democratization processing contract",
+      "retrievedAt": "2026-12-02",
+      "sha256": "9c62336c35b622b3947160da8f285cd91b887339a3a58a2134174f52408f7451",
+      "truthStatus": "derived_metadata",
+      "limitations": ["Validation report documents processing and QA; it is not an independent accuracy assessment."]
+    },
+    {
+      "id": "nyc-landsat-summer-2024-composite",
+      "role": "observed_derived_thermal_composite",
+      "path": "data/cities/new-york-city/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_new-york-city_median_composite_metadata.json",
+      "publisher": "USGS/NASA Landsat Collection 2 via Microsoft Planetary Computer public mirror",
+      "retrievedAt": "2026-12-03",
+      "sceneIds": ["LC08_L2SP_014032_20240903_02_T1", "LC09_L2SP_013032_20240904_02_T1", "LC08_L2SP_013032_20240827_02_T1", "LC09_L2SP_014032_20240826_02_T1", "LC09_L2SP_014031_20240826_02_T1"],
+      "sha256": "2be896e9aa22aa4733fb1b7731ed607950de10d1caf8dcbab5f2174b702f4b23",
+      "truthStatus": "observed_derived_composite",
+      "limitations": ["Per-pixel median of five daytime scenes; not a seasonal exposure estimate.", "Coverage is 99.594% of the registered municipal boundary; remaining gaps remain unavailable."]
+    },
+    {
+      "id": "nyc-landsat-summer-2024-composite-coverage",
+      "role": "thermal_composite_boundary_coverage_report",
+      "path": "data/cities/new-york-city/metadata/landsat_summer_2024_composite_coverage.json",
+      "publisher": "Urban Heat Democratization thermal QA pipeline",
+      "retrievedAt": "2026-12-03",
+      "sha256": "611160e3d9932862d75826ca10c67ef630bf36073c3e466072ddf1da6aa82aec",
+      "truthStatus": "derived_metadata",
+      "limitations": ["Coverage is measured against the municipal boundary, not the rectangular raster extent."]
+    },
+    {
+      "id": "nyc-thermal-only-graph-pilot",
+      "role": "graph_method_readiness_report",
+      "path": "data/cities/new-york-city/metadata/thermal_only_graph_pilot.json",
+      "publisher": "Urban Heat Democratization graph pipeline",
+      "retrievedAt": "2026-12-02",
+      "sha256": "0b728484625c50095ad87405629952b5119e83c4d323b2ae998b40c7fa4bb7a8",
+      "truthStatus": "derived_metadata",
+      "limitations": ["Blocked pilot report; no spectral overlay was generated or promoted."]
+    },
+    {
+      "id": "nyc-thermal-component-coverage",
+      "role": "thermal_coverage_component_diagnostic",
+      "path": "data/cities/new-york-city/metadata/thermal_component_coverage.json",
+      "publisher": "Urban Heat Democratization thermal QA pipeline",
+      "retrievedAt": "2026-12-02",
+      "sha256": "c5eac884a981486a6e133228812257ae30b82512831851988d093f13d932810d",
+      "truthStatus": "derived_metadata",
+      "limitations": ["Describes connected components of QA-valid Landsat pixels only; it is not a spectral result and does not authorize bridging components."]
+    },
+    {
+      "id": "nyc-componentwise-graph-readiness",
+      "role": "componentwise_graph_readiness_diagnostic",
+      "path": "data/cities/new-york-city/metadata/componentwise_graph_readiness.json",
+      "publisher": "Urban Heat Democratization graph QA pipeline",
+      "retrievedAt": "2026-12-02",
+      "sha256": "0ff7f05b2bfb67492274062c21b5d12fa9129dc8420e8fd4c49a55d3453ab8e0",
+      "truthStatus": "derived_metadata",
+      "limitations": ["Component eligibility is diagnostic only; no component-wise spectral outputs are released and no components may be merged without approved policy and review."]
+    },
+    {
+      "id": "nyc-componentwise-graph-policy-draft",
+      "role": "graph_policy_review_draft",
+      "path": "data/cities/new-york-city/metadata/componentwise_graph_policy_draft.json",
+      "publisher": "Urban Heat Democratization technical governance",
+      "retrievedAt": "2026-12-02",
+      "sha256": "1ca12a918cb6bae529cab9942d18cc5fa4cbc527dfdf5af463fb32feaee06b9a",
+      "truthStatus": "derived_metadata",
+      "limitations": ["Draft policy for technical, local/domain, accessibility, and release review; it does not authorize spectral publication."]
+    },
+    {
+      "id": "nyc-componentwise-landsat-graph-pilot",
+      "role": "componentwise_landsat_graph_pilot",
+      "path": "data/cities/new-york-city/metadata/componentwise_landsat_graph_pilot.json",
+      "publisher": "Urban Heat Democratization Landsat graph pilot",
+      "retrievedAt": "2026-12-02",
+      "sha256": "d40bd1d8a123eee12e48dafa0470f4f1dc1e8aa11106ab183ea527f855e82846",
+      "truthStatus": "derived_metadata",
+      "limitations": ["Diagnostic component-level pilot only; outputs are not citywide, not release overlays, and not promoted for decisions."]
+    },
+    {
+      "id": "nyc-componentwise-overlay-candidate",
+      "role": "componentwise_overlay_candidate_manifest",
+      "path": "data/cities/new-york-city/overlays/componentwise_landsat_2024_candidate/overlay_candidate_metadata.json",
+      "publisher": "Urban Heat Democratization Landsat graph pilot",
+      "retrievedAt": "2026-12-02",
+      "sha256": "8d9a904579237867f3e072eacf42ce1b064cef04e1e14a629d0274a6bb9743c8",
+      "truthStatus": "derived_candidate",
+      "limitations": ["Candidate component overlays are clipped to the NYC boundary but are not a citywide field.", "Cooling access is a graph-derived linkage proxy to inferred low-temperature sinks, not verified cooling infrastructure or pedestrian accessibility.", "Outputs remain non-promoted pending release review."]
+    }
+  ],
+  "missingForFullStudy": []
+}

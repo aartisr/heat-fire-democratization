@@ -1,0 +1,259 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Urban Heat Democratization",
+      "url": "https://urban-heat.ai-aarti.com/",
+      "description": "An open, public-interest platform for understanding urban heat, cooling access, and transparent mitigation scenarios.",
+      "inLanguage": "en-US",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Aarti S Ravikumar publication record",
+      "url": "https://publications.ai-aarti.com/",
+      "creator": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "isRelatedTo": {
+        "@type": "SoftwareApplication",
+        "name": "Urban Heat Democratization",
+        "url": "https://urban-heat.ai-aarti.com/"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Urban Heat Democratization",
+      "applicationCategory": "EnvironmentalApplication",
+      "operatingSystem": "Web",
+      "url": "https://urban-heat.ai-aarti.com/",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/license/mit/",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "keywords": [
+        "urban heat",
+        "heat equity",
+        "climate resilience",
+        "cooling access",
+        "heat mitigation",
+        "Boston"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Open urban heat planning | Urban Heat Democratization",
+      "url": "https://urban-heat.ai-aarti.com/",
+      "description": "An open, public-interest platform for understanding urban heat, cooling access, and transparent mitigation scenarios.",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "citation": "https://github.com/aartisr/urban-heat-democratization/blob/main/CITATION.cff",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Urban Heat Democratization",
+        "url": "https://urban-heat.ai-aarti.com/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Cities and heat evidence | Urban Heat Democratization",
+      "url": "https://urban-heat.ai-aarti.com/cities",
+      "description": "Explore city heat evidence, data readiness, and transparent public-interest urban heat workflows.",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "citation": "https://github.com/aartisr/urban-heat-democratization/blob/main/CITATION.cff",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Urban Heat Democratization",
+        "url": "https://urban-heat.ai-aarti.com/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Boston urban heat study | Urban Heat Democratization",
+      "url": "https://urban-heat.ai-aarti.com/cities/boston",
+      "description": "Inspect Boston urban heat and cooling-access evidence with source context, caveats, and transparent planning tools.",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "citation": "https://github.com/aartisr/urban-heat-democratization/blob/main/CITATION.cff",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Urban Heat Democratization",
+        "url": "https://urban-heat.ai-aarti.com/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Urban heat mitigation scenarios | Urban Heat Democratization",
+      "url": "https://urban-heat.ai-aarti.com/scenarios",
+      "description": "Explore transparent, cost-aware urban heat mitigation scenarios and their stated assumptions.",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "citation": "https://github.com/aartisr/urban-heat-democratization/blob/main/CITATION.cff",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Urban Heat Democratization",
+        "url": "https://urban-heat.ai-aarti.com/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Urban heat learning paths | Urban Heat Democratization",
+      "url": "https://urban-heat.ai-aarti.com/modes",
+      "description": "Choose an accessible learning and planning path for understanding local heat, evidence, and action.",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "citation": "https://github.com/aartisr/urban-heat-democratization/blob/main/CITATION.cff",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Urban Heat Democratization",
+        "url": "https://urban-heat.ai-aarti.com/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Urban heat data exports | Urban Heat Democratization",
+      "url": "https://urban-heat.ai-aarti.com/exports",
+      "description": "Access transparent urban heat planning exports and supporting evidence artifacts.",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "citation": "https://github.com/aartisr/urban-heat-democratization/blob/main/CITATION.cff",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Urban Heat Democratization",
+        "url": "https://urban-heat.ai-aarti.com/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Urban heat run history | Urban Heat Democratization",
+      "url": "https://urban-heat.ai-aarti.com/runs",
+      "description": "Review transparent urban heat workflow executions, artifacts, and logs.",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "citation": "https://github.com/aartisr/urban-heat-democratization/blob/main/CITATION.cff",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Urban Heat Democratization",
+        "url": "https://urban-heat.ai-aarti.com/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Urban heat robustness lab | Urban Heat Democratization",
+      "url": "https://urban-heat.ai-aarti.com/robustness",
+      "description": "Explore a transparent synthetic demonstration of spectral, reliability, and percolation reasoning for urban heat planning.",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "citation": "https://github.com/aartisr/urban-heat-democratization/blob/main/CITATION.cff",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Urban Heat Democratization",
+        "url": "https://urban-heat.ai-aarti.com/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Interactive urban heat mitigation lab | Urban Heat Democratization",
+      "url": "https://urban-heat.ai-aarti.com/mitigation-lab",
+      "description": "Explore cooling interventions with a bounded browser priority field and separate graph metrics. Outputs are not local temperature forecasts.",
+      "dateModified": "2026-11-26",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "citation": "https://github.com/aartisr/urban-heat-democratization/blob/main/CITATION.cff",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Urban Heat Democratization",
+        "url": "https://urban-heat.ai-aarti.com/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Address-level cooling action plan | Urban Heat Democratization",
+      "url": "https://urban-heat.ai-aarti.com/address-plan",
+      "description": "Build a privacy-first, evidence-bounded starting plan for heat safety, local observation, and collective cooling action.",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "citation": "https://github.com/aartisr/urban-heat-democratization/blob/main/CITATION.cff",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Urban Heat Democratization",
+        "url": "https://urban-heat.ai-aarti.com/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Urban heat solution suite and GIS tools | Urban Heat Democratization",
+      "url": "https://urban-heat.ai-aarti.com/solution-suite",
+      "description": "Interactive GIS API playgrounds, OSM infrastructure query builders, sensor validation benches, and federal climate grant generators.",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "citation": "https://github.com/aartisr/urban-heat-democratization/blob/main/CITATION.cff",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Urban Heat Democratization",
+        "url": "https://urban-heat.ai-aarti.com/"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Collaborate on urban heat action | Urban Heat Democratization",
+      "url": "https://urban-heat.ai-aarti.com/contact",
+      "description": "A clear path for communities, mentors, public partners, and researchers to contribute to accountable urban heat work.",
+      "author": {
+        "@type": "Person",
+        "name": "Aarti S Ravikumar",
+        "url": "https://ai-aarti.com/"
+      },
+      "citation": "https://github.com/aartisr/urban-heat-democratization/blob/main/CITATION.cff",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Urban Heat Democratization",
+        "url": "https://urban-heat.ai-aarti.com/"
+      }
+    }
+  ]
+}

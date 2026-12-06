@@ -1,0 +1,121 @@
+{
+  "status": "diagnostic",
+  "inventory": "data/cities/houston/thermal/landsat_summer_2024_scene_inventory.json",
+  "maxCloudCover": 25.0,
+  "candidateCount": 20,
+  "scannedCount": 3,
+  "scenes": [
+    {
+      "sceneId": "LC09_L2SP_025039_20240908_02_T1",
+      "shape": [
+        2170,
+        2845
+      ],
+      "stMaskedPixels": 4450200,
+      "qaMaskedPixels": 4450118,
+      "qaInvalidPixelsAnyBits": 2301,
+      "qaInvalidByBit": {
+        "0": 82,
+        "1": 702,
+        "2": 2,
+        "3": 325,
+        "4": 1197,
+        "5": 0
+      },
+      "validPixelsBeforeReprojection": 1721231,
+      "validFractionBeforeReprojection": 0.2788028151903655,
+      "validRowRangeBeforeReprojection": [
+        51,
+        2168
+      ],
+      "sourceTransform": [
+        30.0,
+        0.0,
+        219585.0,
+        0.0,
+        -30.0,
+        3334515.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "interpretation": "This report describes the clipped source window before reprojection; it does not promote a thermal surface.",
+      "reportedCloudCover": 0.08
+    },
+    {
+      "sceneId": "LC08_L2SP_026039_20240907_02_T1",
+      "shape": [
+        2120,
+        2428
+      ],
+      "stMaskedPixels": 4692077,
+      "qaMaskedPixels": 3593383,
+      "qaInvalidPixelsAnyBits": 1105918,
+      "qaInvalidByBit": {
+        "0": 1098694,
+        "1": 3192,
+        "2": 0,
+        "3": 1192,
+        "4": 3526,
+        "5": 0
+      },
+      "validPixelsBeforeReprojection": 448059,
+      "validFractionBeforeReprojection": 0.08704636940101333,
+      "validRowRangeBeforeReprojection": [
+        85,
+        1790
+      ],
+      "sourceTransform": [
+        30.0,
+        0.0,
+        797775.0,
+        0.0,
+        -30.0,
+        3337245.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "interpretation": "This report describes the clipped source window before reprojection; it does not promote a thermal surface.",
+      "reportedCloudCover": 0.1
+    },
+    {
+      "sceneId": "LC09_L2SP_025039_20240807_02_T1",
+      "shape": [
+        2170,
+        2845
+      ],
+      "stMaskedPixels": 4450200,
+      "qaMaskedPixels": 4450118,
+      "qaInvalidPixelsAnyBits": 96781,
+      "qaInvalidByBit": {
+        "0": 82,
+        "1": 28942,
+        "2": 902,
+        "3": 36110,
+        "4": 44751,
+        "5": 0
+      },
+      "validPixelsBeforeReprojection": 1626751,
+      "validFractionBeforeReprojection": 0.2634990645728216,
+      "validRowRangeBeforeReprojection": [
+        51,
+        2168
+      ],
+      "sourceTransform": [
+        30.0,
+        0.0,
+        219585.0,
+        0.0,
+        -30.0,
+        3334515.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "interpretation": "This report describes the clipped source window before reprojection; it does not promote a thermal surface.",
+      "reportedCloudCover": 6.13
+    }
+  ],
+  "interpretation": "Ranked acquisition-window diagnostics only; no scene is promoted automatically."
+}

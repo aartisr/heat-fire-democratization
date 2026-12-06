@@ -1,0 +1,50 @@
+{
+  "landsat-summer-2024-median-composite": {
+    "source": "Landsat Collection 2 Level-2 Surface Temperature multi-scene median composite",
+    "provider": "USGS/NASA via Microsoft Planetary Computer public mirror",
+    "sensor": "Landsat 8/9 OLI/TIRS",
+    "resolution_m": 100,
+    "bounds_wgs84": [-74.2558921390133, 40.49130255995813, -73.6965732476724, 40.91827710124897],
+    "scene_ids": [
+      "LC08_L2SP_014032_20240903_02_T1",
+      "LC09_L2SP_013032_20240904_02_T1",
+      "LC08_L2SP_013032_20240827_02_T1",
+      "LC09_L2SP_014032_20240826_02_T1",
+      "LC09_L2SP_014031_20240826_02_T1"
+    ],
+    "captured_at": "2024-08-26/2024-09-04",
+    "truthStatus": "observed_derived_composite",
+    "file": "data/cities/new-york-city/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_new-york-city_median_composite_lst_celsius.npy",
+    "metadataFile": "data/cities/new-york-city/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_new-york-city_median_composite_metadata.json",
+    "coverageReport": "data/cities/new-york-city/metadata/landsat_summer_2024_composite_coverage.json",
+    "mean_temp_c": 34.30712127685547,
+    "std_temp_c": 3.667487621307373,
+    "min_temp_c": 21.512359619140625,
+    "max_temp_c": 52.6778564453125,
+    "studyAreaCoverageFraction": 0.9959422956977899,
+    "outputsPromoted": true,
+    "citywide": false,
+    "promotionException": "99.594% of the registered municipal boundary has valid observed-derived composite coverage; remaining gaps are preserved as unavailable. Graph metrics remain component-wise.",
+    "limitations": ["Land-surface temperature is not near-surface air temperature or personal exposure.", "Per-pixel median of five daytime scenes; not a seasonal or citywide exposure estimate.", "Scene dates and valid-scene counts remain part of interpretation."]
+  },
+  "landsat-2024-09-03": {
+    "enabled": false,
+    "source": "Landsat Collection 2 Level-2 Surface Temperature",
+    "provider": "USGS/NASA via Microsoft Planetary Computer public mirror",
+    "sensor": "Landsat 8 OLI/TIRS",
+    "resolution_m": 100,
+    "bounds_wgs84": [-74.2558921390133, 40.49130255995813, -73.6965732476724, 40.91827710124897],
+    "mean_temp_c": 30.467378616333008,
+    "std_temp_c": 3.123368501663208,
+    "min_temp_c": 20.7706298828125,
+    "max_temp_c": 51.067962646484375,
+    "scene_id": "LC08_L2SP_014032_20240903_02_T1",
+    "captured_at": "2024-09-03T15:39:44.650124Z",
+    "truthStatus": "observed",
+    "file": "data/cities/new-york-city/thermal/processed/lc08_l2sp_014032_20240903_02_t1_lst_celsius.npy",
+    "displayFile": "data/cities/new-york-city/thermal/processed/lc08_l2sp_014032_20240903_02_t1_display.npy",
+    "validMaskFile": "data/cities/new-york-city/thermal/processed/lc08_l2sp_014032_20240903_02_t1_valid_mask.npy",
+    "metadataFile": "data/cities/new-york-city/thermal/processed/lc08_l2sp_014032_20240903_02_t1_metadata.json",
+    "limitations": ["Land-surface temperature is not near-surface air temperature or personal exposure.", "One daytime scene; not a seasonal or citywide average."]
+  }
+}

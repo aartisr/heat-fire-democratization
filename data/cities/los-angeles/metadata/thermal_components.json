@@ -1,0 +1,107 @@
+{
+  "status": "diagnostic",
+  "arrayPath": "data/cities/los-angeles/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_los-angeles_median_composite_lst_celsius.npy",
+  "shape": [
+    2222,
+    1804
+  ],
+  "connectivity": 8,
+  "validPixelCount": 1444388,
+  "componentCount": 7,
+  "largestComponentFractionOfValidPixels": 0.9999951536567737,
+  "components": [
+    {
+      "label": 1,
+      "pixelCount": 1444381,
+      "fractionOfValidPixels": 0.9999951536567737,
+      "rowBounds": [
+        14,
+        2201
+      ],
+      "columnBounds": [
+        11,
+        1784
+      ]
+    },
+    {
+      "label": 2,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.3846694932386588e-06,
+      "rowBounds": [
+        1306,
+        1306
+      ],
+      "columnBounds": [
+        729,
+        730
+      ]
+    },
+    {
+      "label": 3,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 6.923347466193294e-07,
+      "rowBounds": [
+        1307,
+        1307
+      ],
+      "columnBounds": [
+        727,
+        727
+      ]
+    },
+    {
+      "label": 4,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 6.923347466193294e-07,
+      "rowBounds": [
+        1308,
+        1308
+      ],
+      "columnBounds": [
+        725,
+        725
+      ]
+    },
+    {
+      "label": 5,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 6.923347466193294e-07,
+      "rowBounds": [
+        1314,
+        1314
+      ],
+      "columnBounds": [
+        735,
+        735
+      ]
+    },
+    {
+      "label": 6,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 6.923347466193294e-07,
+      "rowBounds": [
+        1315,
+        1315
+      ],
+      "columnBounds": [
+        733,
+        733
+      ]
+    },
+    {
+      "label": 7,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 6.923347466193294e-07,
+      "rowBounds": [
+        2158,
+        2158
+      ],
+      "columnBounds": [
+        1206,
+        1206
+      ]
+    }
+  ],
+  "spectralOutputsPromoted": false,
+  "interpretation": "Component structure describes QA-valid coverage only; it does not justify bridging gaps or computing cross-component spectral metrics."
+}

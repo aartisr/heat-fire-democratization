@@ -1,0 +1,9 @@
+{
+  "boston": [
+    {"station_id": "NOAA-BOS-01", "name": "Logan Airport Weather Station", "type": "NOAA", "lat": 42.3606, "lon": -71.0097, "elevation_m": 6},
+    {"station_id": "EPA-UHI-04", "name": "Roxbury Urban Canopy Sensor", "type": "EPA", "lat": 42.315, "lon": -71.082, "elevation_m": 18},
+    {"station_id": "CITIZEN-NET-12", "name": "East Boston Heat Watcher", "type": "Citizen", "lat": 42.3702, "lon": -71.0315, "elevation_m": 4},
+    {"station_id": "EPA-UHI-09", "name": "Dorchester Corridor Sensor", "type": "EPA", "lat": 42.2965, "lon": -71.0664, "elevation_m": 12},
+    {"station_id": "NOAA-BOS-02", "name": "Charles River Basin Float Sensor", "type": "NOAA", "lat": 42.355, "lon": -71.071, "elevation_m": 2}
+  ]
+}

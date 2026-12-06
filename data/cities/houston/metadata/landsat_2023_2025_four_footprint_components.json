@@ -1,0 +1,1394 @@
+{
+  "status": "diagnostic",
+  "arrayPath": "data/cities/houston/thermal/processed/landsat_2023_2025_four_footprint_candidate/landsat_summer_houston_median_composite_lst_celsius.npy",
+  "shape": [
+    2073,
+    3119
+  ],
+  "connectivity": 8,
+  "validPixelCount": 1682206,
+  "componentCount": 106,
+  "largestComponentFractionOfValidPixels": 0.8378581457918947,
+  "components": [
+    {
+      "label": 44,
+      "pixelCount": 1409450,
+      "fractionOfValidPixels": 0.8378581457918947,
+      "rowBounds": [
+        533,
+        2023
+      ],
+      "columnBounds": [
+        531,
+        2905
+      ]
+    },
+    {
+      "label": 1,
+      "pixelCount": 169069,
+      "fractionOfValidPixels": 0.10050433775649356,
+      "rowBounds": [
+        69,
+        849
+      ],
+      "columnBounds": [
+        2237,
+        2844
+      ]
+    },
+    {
+      "label": 23,
+      "pixelCount": 75563,
+      "fractionOfValidPixels": 0.044918993274307664,
+      "rowBounds": [
+        375,
+        712
+      ],
+      "columnBounds": [
+        1866,
+        2246
+      ]
+    },
+    {
+      "label": 103,
+      "pixelCount": 16072,
+      "fractionOfValidPixels": 0.009554121195620513,
+      "rowBounds": [
+        1229,
+        1456
+      ],
+      "columnBounds": [
+        2388,
+        3106
+      ]
+    },
+    {
+      "label": 45,
+      "pixelCount": 8377,
+      "fractionOfValidPixels": 0.004979770610733763,
+      "rowBounds": [
+        535,
+        657
+      ],
+      "columnBounds": [
+        1239,
+        1379
+      ]
+    },
+    {
+      "label": 81,
+      "pixelCount": 2180,
+      "fractionOfValidPixels": 0.0012959173846722697,
+      "rowBounds": [
+        780,
+        832
+      ],
+      "columnBounds": [
+        1952,
+        2026
+      ]
+    },
+    {
+      "label": 20,
+      "pixelCount": 622,
+      "fractionOfValidPixels": 0.00036975257489273015,
+      "rowBounds": [
+        340,
+        371
+      ],
+      "columnBounds": [
+        2161,
+        2196
+      ]
+    },
+    {
+      "label": 86,
+      "pixelCount": 202,
+      "fractionOfValidPixels": 0.0001200804182127516,
+      "rowBounds": [
+        855,
+        990
+      ],
+      "columnBounds": [
+        2592,
+        2614
+      ]
+    },
+    {
+      "label": 50,
+      "pixelCount": 134,
+      "fractionOfValidPixels": 7.965730713123125e-05,
+      "rowBounds": [
+        549,
+        572
+      ],
+      "columnBounds": [
+        2326,
+        2336
+      ]
+    },
+    {
+      "label": 16,
+      "pixelCount": 80,
+      "fractionOfValidPixels": 4.755660127237687e-05,
+      "rowBounds": [
+        331,
+        337
+      ],
+      "columnBounds": [
+        2216,
+        2254
+      ]
+    },
+    {
+      "label": 104,
+      "pixelCount": 79,
+      "fractionOfValidPixels": 4.6962143756472155e-05,
+      "rowBounds": [
+        1372,
+        1384
+      ],
+      "columnBounds": [
+        2340,
+        2346
+      ]
+    },
+    {
+      "label": 51,
+      "pixelCount": 75,
+      "fractionOfValidPixels": 4.4584313692853315e-05,
+      "rowBounds": [
+        554,
+        562
+      ],
+      "columnBounds": [
+        2337,
+        2353
+      ]
+    },
+    {
+      "label": 28,
+      "pixelCount": 48,
+      "fractionOfValidPixels": 2.8533960763426122e-05,
+      "rowBounds": [
+        388,
+        393
+      ],
+      "columnBounds": [
+        2162,
+        2169
+      ]
+    },
+    {
+      "label": 7,
+      "pixelCount": 26,
+      "fractionOfValidPixels": 1.5455895413522483e-05,
+      "rowBounds": [
+        210,
+        211
+      ],
+      "columnBounds": [
+        2341,
+        2362
+      ]
+    },
+    {
+      "label": 69,
+      "pixelCount": 22,
+      "fractionOfValidPixels": 1.3078065349903639e-05,
+      "rowBounds": [
+        660,
+        681
+      ],
+      "columnBounds": [
+        1948,
+        1948
+      ]
+    },
+    {
+      "label": 74,
+      "pixelCount": 21,
+      "fractionOfValidPixels": 1.2483607833998927e-05,
+      "rowBounds": [
+        693,
+        713
+      ],
+      "columnBounds": [
+        1949,
+        1949
+      ]
+    },
+    {
+      "label": 79,
+      "pixelCount": 16,
+      "fractionOfValidPixels": 9.511320254475373e-06,
+      "rowBounds": [
+        758,
+        773
+      ],
+      "columnBounds": [
+        1951,
+        1951
+      ]
+    },
+    {
+      "label": 105,
+      "pixelCount": 15,
+      "fractionOfValidPixels": 8.916862738570663e-06,
+      "rowBounds": [
+        1397,
+        1405
+      ],
+      "columnBounds": [
+        2437,
+        2441
+      ]
+    },
+    {
+      "label": 17,
+      "pixelCount": 10,
+      "fractionOfValidPixels": 5.944575159047109e-06,
+      "rowBounds": [
+        338,
+        339
+      ],
+      "columnBounds": [
+        2201,
+        2207
+      ]
+    },
+    {
+      "label": 83,
+      "pixelCount": 10,
+      "fractionOfValidPixels": 5.944575159047109e-06,
+      "rowBounds": [
+        846,
+        855
+      ],
+      "columnBounds": [
+        1951,
+        1951
+      ]
+    },
+    {
+      "label": 55,
+      "pixelCount": 8,
+      "fractionOfValidPixels": 4.755660127237687e-06,
+      "rowBounds": [
+        581,
+        588
+      ],
+      "columnBounds": [
+        1737,
+        1737
+      ]
+    },
+    {
+      "label": 59,
+      "pixelCount": 6,
+      "fractionOfValidPixels": 3.5667450954282652e-06,
+      "rowBounds": [
+        593,
+        594
+      ],
+      "columnBounds": [
+        1264,
+        1269
+      ]
+    },
+    {
+      "label": 18,
+      "pixelCount": 5,
+      "fractionOfValidPixels": 2.9722875795235543e-06,
+      "rowBounds": [
+        338,
+        338
+      ],
+      "columnBounds": [
+        2210,
+        2214
+      ]
+    },
+    {
+      "label": 106,
+      "pixelCount": 5,
+      "fractionOfValidPixels": 2.9722875795235543e-06,
+      "rowBounds": [
+        1809,
+        1812
+      ],
+      "columnBounds": [
+        1712,
+        1713
+      ]
+    },
+    {
+      "label": 90,
+      "pixelCount": 4,
+      "fractionOfValidPixels": 2.3778300636188434e-06,
+      "rowBounds": [
+        874,
+        877
+      ],
+      "columnBounds": [
+        1957,
+        1958
+      ]
+    },
+    {
+      "label": 98,
+      "pixelCount": 4,
+      "fractionOfValidPixels": 2.3778300636188434e-06,
+      "rowBounds": [
+        1175,
+        1175
+      ],
+      "columnBounds": [
+        696,
+        699
+      ]
+    },
+    {
+      "label": 100,
+      "pixelCount": 4,
+      "fractionOfValidPixels": 2.3778300636188434e-06,
+      "rowBounds": [
+        1175,
+        1175
+      ],
+      "columnBounds": [
+        750,
+        753
+      ]
+    },
+    {
+      "label": 102,
+      "pixelCount": 4,
+      "fractionOfValidPixels": 2.3778300636188434e-06,
+      "rowBounds": [
+        1225,
+        1225
+      ],
+      "columnBounds": [
+        2563,
+        2566
+      ]
+    },
+    {
+      "label": 65,
+      "pixelCount": 3,
+      "fractionOfValidPixels": 1.7833725477141326e-06,
+      "rowBounds": [
+        650,
+        652
+      ],
+      "columnBounds": [
+        404,
+        404
+      ]
+    },
+    {
+      "label": 99,
+      "pixelCount": 3,
+      "fractionOfValidPixels": 1.7833725477141326e-06,
+      "rowBounds": [
+        1175,
+        1175
+      ],
+      "columnBounds": [
+        711,
+        713
+      ]
+    },
+    {
+      "label": 2,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.1889150318094217e-06,
+      "rowBounds": [
+        119,
+        119
+      ],
+      "columnBounds": [
+        96,
+        97
+      ]
+    },
+    {
+      "label": 5,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.1889150318094217e-06,
+      "rowBounds": [
+        180,
+        181
+      ],
+      "columnBounds": [
+        167,
+        167
+      ]
+    },
+    {
+      "label": 11,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.1889150318094217e-06,
+      "rowBounds": [
+        287,
+        287
+      ],
+      "columnBounds": [
+        1033,
+        1034
+      ]
+    },
+    {
+      "label": 19,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.1889150318094217e-06,
+      "rowBounds": [
+        339,
+        339
+      ],
+      "columnBounds": [
+        2198,
+        2199
+      ]
+    },
+    {
+      "label": 22,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.1889150318094217e-06,
+      "rowBounds": [
+        367,
+        368
+      ],
+      "columnBounds": [
+        689,
+        689
+      ]
+    },
+    {
+      "label": 34,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.1889150318094217e-06,
+      "rowBounds": [
+        448,
+        449
+      ],
+      "columnBounds": [
+        690,
+        690
+      ]
+    },
+    {
+      "label": 39,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.1889150318094217e-06,
+      "rowBounds": [
+        488,
+        488
+      ],
+      "columnBounds": [
+        705,
+        706
+      ]
+    },
+    {
+      "label": 42,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.1889150318094217e-06,
+      "rowBounds": [
+        532,
+        532
+      ],
+      "columnBounds": [
+        2750,
+        2751
+      ]
+    },
+    {
+      "label": 77,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.1889150318094217e-06,
+      "rowBounds": [
+        705,
+        706
+      ],
+      "columnBounds": [
+        406,
+        406
+      ]
+    },
+    {
+      "label": 80,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.1889150318094217e-06,
+      "rowBounds": [
+        764,
+        765
+      ],
+      "columnBounds": [
+        1472,
+        1472
+      ]
+    },
+    {
+      "label": 82,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.1889150318094217e-06,
+      "rowBounds": [
+        838,
+        838
+      ],
+      "columnBounds": [
+        407,
+        408
+      ]
+    },
+    {
+      "label": 88,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.1889150318094217e-06,
+      "rowBounds": [
+        869,
+        870
+      ],
+      "columnBounds": [
+        1954,
+        1955
+      ]
+    },
+    {
+      "label": 92,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 1.1889150318094217e-06,
+      "rowBounds": [
+        1020,
+        1020
+      ],
+      "columnBounds": [
+        665,
+        666
+      ]
+    },
+    {
+      "label": 3,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        122,
+        122
+      ],
+      "columnBounds": [
+        1305,
+        1305
+      ]
+    },
+    {
+      "label": 4,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        163,
+        163
+      ],
+      "columnBounds": [
+        1241,
+        1241
+      ]
+    },
+    {
+      "label": 6,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        197,
+        197
+      ],
+      "columnBounds": [
+        1678,
+        1678
+      ]
+    },
+    {
+      "label": 8,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        232,
+        232
+      ],
+      "columnBounds": [
+        1684,
+        1684
+      ]
+    },
+    {
+      "label": 9,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        267,
+        267
+      ],
+      "columnBounds": [
+        1065,
+        1065
+      ]
+    },
+    {
+      "label": 10,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        271,
+        271
+      ],
+      "columnBounds": [
+        1693,
+        1693
+      ]
+    },
+    {
+      "label": 12,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        290,
+        290
+      ],
+      "columnBounds": [
+        1081,
+        1081
+      ]
+    },
+    {
+      "label": 13,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        302,
+        302
+      ],
+      "columnBounds": [
+        681,
+        681
+      ]
+    },
+    {
+      "label": 14,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        307,
+        307
+      ],
+      "columnBounds": [
+        682,
+        682
+      ]
+    },
+    {
+      "label": 15,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        322,
+        322
+      ],
+      "columnBounds": [
+        1700,
+        1700
+      ]
+    },
+    {
+      "label": 21,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        360,
+        360
+      ],
+      "columnBounds": [
+        1125,
+        1125
+      ]
+    },
+    {
+      "label": 24,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        376,
+        376
+      ],
+      "columnBounds": [
+        1135,
+        1135
+      ]
+    },
+    {
+      "label": 25,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        376,
+        376
+      ],
+      "columnBounds": [
+        2162,
+        2162
+      ]
+    },
+    {
+      "label": 26,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        378,
+        378
+      ],
+      "columnBounds": [
+        1136,
+        1136
+      ]
+    },
+    {
+      "label": 27,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        380,
+        380
+      ],
+      "columnBounds": [
+        1701,
+        1701
+      ]
+    },
+    {
+      "label": 29,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        394,
+        394
+      ],
+      "columnBounds": [
+        400,
+        400
+      ]
+    },
+    {
+      "label": 30,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        401,
+        401
+      ],
+      "columnBounds": [
+        418,
+        418
+      ]
+    },
+    {
+      "label": 31,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        403,
+        403
+      ],
+      "columnBounds": [
+        1152,
+        1152
+      ]
+    },
+    {
+      "label": 32,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        419,
+        419
+      ],
+      "columnBounds": [
+        1706,
+        1706
+      ]
+    },
+    {
+      "label": 33,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        423,
+        423
+      ],
+      "columnBounds": [
+        476,
+        476
+      ]
+    },
+    {
+      "label": 35,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        456,
+        456
+      ],
+      "columnBounds": [
+        1190,
+        1190
+      ]
+    },
+    {
+      "label": 36,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        463,
+        463
+      ],
+      "columnBounds": [
+        1714,
+        1714
+      ]
+    },
+    {
+      "label": 37,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        468,
+        468
+      ],
+      "columnBounds": [
+        1715,
+        1715
+      ]
+    },
+    {
+      "label": 38,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        472,
+        472
+      ],
+      "columnBounds": [
+        698,
+        698
+      ]
+    },
+    {
+      "label": 40,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        520,
+        520
+      ],
+      "columnBounds": [
+        1724,
+        1724
+      ]
+    },
+    {
+      "label": 41,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        530,
+        530
+      ],
+      "columnBounds": [
+        1240,
+        1240
+      ]
+    },
+    {
+      "label": 43,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        532,
+        532
+      ],
+      "columnBounds": [
+        2754,
+        2754
+      ]
+    },
+    {
+      "label": 46,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        538,
+        538
+      ],
+      "columnBounds": [
+        767,
+        767
+      ]
+    },
+    {
+      "label": 47,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        540,
+        540
+      ],
+      "columnBounds": [
+        770,
+        770
+      ]
+    },
+    {
+      "label": 48,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        546,
+        546
+      ],
+      "columnBounds": [
+        1253,
+        1253
+      ]
+    },
+    {
+      "label": 49,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        549,
+        549
+      ],
+      "columnBounds": [
+        784,
+        784
+      ]
+    },
+    {
+      "label": 52,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        559,
+        559
+      ],
+      "columnBounds": [
+        797,
+        797
+      ]
+    },
+    {
+      "label": 53,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        573,
+        573
+      ],
+      "columnBounds": [
+        817,
+        817
+      ]
+    },
+    {
+      "label": 54,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        578,
+        578
+      ],
+      "columnBounds": [
+        824,
+        824
+      ]
+    },
+    {
+      "label": 56,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        581,
+        581
+      ],
+      "columnBounds": [
+        2281,
+        2281
+      ]
+    },
+    {
+      "label": 57,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        582,
+        582
+      ],
+      "columnBounds": [
+        830,
+        830
+      ]
+    },
+    {
+      "label": 58,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        587,
+        587
+      ],
+      "columnBounds": [
+        2268,
+        2268
+      ]
+    },
+    {
+      "label": 60,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        601,
+        601
+      ],
+      "columnBounds": [
+        858,
+        858
+      ]
+    },
+    {
+      "label": 61,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        610,
+        610
+      ],
+      "columnBounds": [
+        871,
+        871
+      ]
+    },
+    {
+      "label": 62,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        625,
+        625
+      ],
+      "columnBounds": [
+        891,
+        891
+      ]
+    },
+    {
+      "label": 63,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        629,
+        629
+      ],
+      "columnBounds": [
+        896,
+        896
+      ]
+    },
+    {
+      "label": 64,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        634,
+        634
+      ],
+      "columnBounds": [
+        404,
+        404
+      ]
+    },
+    {
+      "label": 66,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        652,
+        652
+      ],
+      "columnBounds": [
+        1395,
+        1395
+      ]
+    },
+    {
+      "label": 67,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        655,
+        655
+      ],
+      "columnBounds": [
+        1399,
+        1399
+      ]
+    },
+    {
+      "label": 68,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        657,
+        657
+      ],
+      "columnBounds": [
+        937,
+        937
+      ]
+    },
+    {
+      "label": 70,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        668,
+        668
+      ],
+      "columnBounds": [
+        953,
+        953
+      ]
+    },
+    {
+      "label": 71,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        677,
+        677
+      ],
+      "columnBounds": [
+        966,
+        966
+      ]
+    },
+    {
+      "label": 72,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        677,
+        677
+      ],
+      "columnBounds": [
+        1426,
+        1426
+      ]
+    },
+    {
+      "label": 73,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        682,
+        682
+      ],
+      "columnBounds": [
+        1432,
+        1432
+      ]
+    },
+    {
+      "label": 75,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        699,
+        699
+      ],
+      "columnBounds": [
+        996,
+        996
+      ]
+    },
+    {
+      "label": 76,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        702,
+        702
+      ],
+      "columnBounds": [
+        1458,
+        1458
+      ]
+    },
+    {
+      "label": 78,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        724,
+        724
+      ],
+      "columnBounds": [
+        1473,
+        1473
+      ]
+    },
+    {
+      "label": 84,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        853,
+        853
+      ],
+      "columnBounds": [
+        1216,
+        1216
+      ]
+    },
+    {
+      "label": 85,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        855,
+        855
+      ],
+      "columnBounds": [
+        1045,
+        1045
+      ]
+    },
+    {
+      "label": 87,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        867,
+        867
+      ],
+      "columnBounds": [
+        1953,
+        1953
+      ]
+    },
+    {
+      "label": 89,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        872,
+        872
+      ],
+      "columnBounds": [
+        1956,
+        1956
+      ]
+    },
+    {
+      "label": 91,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        1019,
+        1019
+      ],
+      "columnBounds": [
+        439,
+        439
+      ]
+    },
+    {
+      "label": 93,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        1141,
+        1141
+      ],
+      "columnBounds": [
+        2921,
+        2921
+      ]
+    },
+    {
+      "label": 94,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        1143,
+        1143
+      ],
+      "columnBounds": [
+        2915,
+        2915
+      ]
+    },
+    {
+      "label": 95,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        1146,
+        1146
+      ],
+      "columnBounds": [
+        2943,
+        2943
+      ]
+    },
+    {
+      "label": 96,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        1171,
+        1171
+      ],
+      "columnBounds": [
+        2813,
+        2813
+      ]
+    },
+    {
+      "label": 97,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        1172,
+        1172
+      ],
+      "columnBounds": [
+        2810,
+        2810
+      ]
+    },
+    {
+      "label": 101,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 5.944575159047108e-07,
+      "rowBounds": [
+        1218,
+        1218
+      ],
+      "columnBounds": [
+        2663,
+        2663
+      ]
+    }
+  ],
+  "spectralOutputsPromoted": false,
+  "interpretation": "Component structure describes QA-valid coverage only; it does not justify bridging gaps or computing cross-component spectral metrics."
+}

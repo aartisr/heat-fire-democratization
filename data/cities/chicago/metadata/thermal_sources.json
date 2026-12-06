@@ -1,0 +1,37 @@
+{
+  "landsat-summer-2024-median-composite": {
+    "source": "Landsat Collection 2 Level-2 Surface Temperature multi-scene median composite",
+    "provider": "USGS/NASA via Microsoft Planetary Computer public mirror",
+    "sensor": "Landsat 8/9 OLI/TIRS",
+    "resolution_m": 100,
+    "bounds_wgs84": [-87.9407487227137, 41.641671060332584, -87.52349141173964, 42.02390958892325],
+    "scene_ids": [
+      "LC09_L2SP_023031_20240910_02_T1",
+      "LC09_L2SP_022031_20240919_02_T1",
+      "LC09_L2SP_022031_20240701_02_T1",
+      "LC09_L2SP_022031_20240903_02_T1",
+      "LC09_L2SP_023031_20240606_02_T1"
+    ],
+    "captured_at": "2024-07-01/2024-09-19",
+    "truthStatus": "observed_derived_composite",
+    "file": "data/cities/chicago/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_chicago_median_composite_lst_celsius.npy",
+    "metadataFile": "data/cities/chicago/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_chicago_median_composite_metadata.json",
+    "inventoryFile": "data/cities/chicago/thermal/landsat_summer_2024_scene_inventory.json",
+    "mean_temp_c": 34.721031188964844,
+    "std_temp_c": 2.99698543548584,
+    "min_temp_c": 12.933135986328125,
+    "max_temp_c": 56.557281494140625,
+    "validPixelCount": 672335,
+    "studyAreaPixelCount": 673840,
+    "studyAreaCoverageFraction": 0.9977665321144485,
+    "outputsPromoted": true,
+    "citywide": false,
+    "promotionException": "99.777% of the registered municipal boundary has valid observed-derived composite coverage; remaining gaps are preserved as unavailable. Graph metrics remain component-wise.",
+    "limitations": [
+      "Land-surface temperature is not near-surface air temperature or personal exposure.",
+      "Per-pixel median of five daytime scenes; not a seasonal or citywide exposure estimate.",
+      "Scene dates, QA masks, and valid-scene counts remain part of interpretation.",
+      "This promoted thermal package preserves unavailable gaps; spectral interpretation remains component-wise and local/domain review is required for high-stakes planning use."
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "cityId": "los-angeles",
+  "source": "Landsat Collection 2 Level-2 Surface Temperature multi-scene median composite",
+  "provider": "USGS/NASA via Microsoft Planetary Computer public mirror",
+  "sceneIds": [
+    "LC08_L2SP_041036_20240815_02_T1",
+    "LC09_L2SP_041036_20240722_02_T1",
+    "LC09_L2SP_041036_20240620_02_T1"
+  ],
+  "sceneMetadata": [
+    {
+      "sceneId": "LC08_L2SP_041036_20240815_02_T1",
+      "capturedAt": "2024-08-15T18:28:00.855584Z",
+      "sourceCrs": "EPSG:32611",
+      "qaMaskBitsExcluded": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "coverageFraction": 0.3602066415067227,
+      "bounds_wgs84": [
+        -118.67146368397086,
+        33.69888468004738,
+        -118.1499580537645,
+        34.341186877319984
+      ]
+    },
+    {
+      "sceneId": "LC09_L2SP_041036_20240722_02_T1",
+      "capturedAt": "2024-07-22T18:27:46.404260Z",
+      "sourceCrs": "EPSG:32611",
+      "qaMaskBitsExcluded": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "coverageFraction": 0.35074796282288984,
+      "bounds_wgs84": [
+        -118.67146368397086,
+        33.69888468004738,
+        -118.1499580537645,
+        34.341186877319984
+      ]
+    },
+    {
+      "sceneId": "LC09_L2SP_041036_20240620_02_T1",
+      "capturedAt": "2024-06-20T18:27:25.339487Z",
+      "sourceCrs": "EPSG:32611",
+      "qaMaskBitsExcluded": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "coverageFraction": 0.35248053630196724,
+      "bounds_wgs84": [
+        -118.67146368397086,
+        33.69888468004738,
+        -118.1499580537645,
+        34.341186877319984
+      ]
+    }
+  ],
+  "compositeRule": "per-pixel median of QA-valid Celsius LST values; pixels invalid in every scene remain NaN",
+  "crs": "EPSG:4326",
+  "transform_wgs84": [
+    0.0002891132730496176,
+    0.0,
+    -118.67146368397086,
+    0.0,
+    -0.0002891132730496176,
+    34.341186877319984,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "shape": [
+    2222,
+    1804
+  ],
+  "validPixelCount": 1444388,
+  "totalPixelCount": 4008488,
+  "coverageFraction": 0.997654346228443,
+  "studyAreaPixelCount": 1447784,
+  "validSceneCountPath": "data/cities/los-angeles/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_los-angeles_median_composite_valid_scene_count.npy",
+  "arrayPath": "data/cities/los-angeles/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_los-angeles_median_composite_lst_celsius.npy",
+  "truthStatus": "observed_derived_composite",
+  "outputsPromoted": false,
+  "limitations": [
+    "Land-surface temperature is not near-surface air temperature or personal exposure.",
+    "A multi-scene median reduces single-scene gaps but is not a seasonal or citywide exposure estimate.",
+    "Scene dates and per-pixel valid-scene counts must remain visible in downstream interpretation."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "cityId": "new-york-city",
+  "sourceUrl": "https://data.cityofnewyork.us/City-Government/Borough-Boundaries/gthc-hcne",
+  "publisher": "New York City Department of City Planning",
+  "retrievedAt": "2026-12-02",
+  "sourceArtifact": "data/cities/new-york-city/sources/nyc_borough_boundaries.geojson",
+  "promotedArtifact": "data/cities/new-york-city/boundary/municipal_boundary.geojson",
+  "sha256": "be770a4463b68c2bacc0b0443380fe77936be0fb9c1835b5e9de53ff21effc34",
+  "crs": "EPSG:4326",
+  "coordinateOrder": "longitude, latitude",
+  "featureSemantics": "Five borough MultiPolygon features; water areas are excluded according to the publisher.",
+  "truthStatus": "observed",
+  "limitations": [
+    "The promoted artifact is the source geometry copied into the canonical city package; no dissolve or geometry repair was applied.",
+    "This is a geographic scope input, not a heat measurement or a municipal water mask."
+  ]
+}

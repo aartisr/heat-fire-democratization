@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "cityId": "los-angeles",
+  "reviewOnly": false,
+  "releaseStatus": "promoted with coverage and component-wise graph limitations; 99.765% observed composite coverage",
+  "boundary": "data/cities/los-angeles/boundary/municipal_boundary.geojson",
+  "layers": {
+    "cheeger": "data/cities/los-angeles/overlays/landsat_summer_2024_componentwise_candidate/cheeger_candidate.geojson",
+    "coolingAccess": "data/cities/los-angeles/overlays/landsat_summer_2024_componentwise_candidate/cooling_candidate.geojson",
+    "fiedlerPartition": "data/cities/los-angeles/overlays/landsat_summer_2024_componentwise_candidate/fiedler_partition_candidate.geojson",
+    "actionReadiness": "data/cities/los-angeles/overlays/landsat_summer_2024_componentwise_candidate/action_readiness_candidate.geojson"
+  },
+  "thermalMetadata": "data/cities/los-angeles/metadata/thermal_sources.json",
+  "contract": {
+    "cheegerScore": "cheeger_priority",
+    "coolingAccessScore": "cooling_access_score",
+    "actionReadinessScore": "street_intervention_signal",
+    "studyArea": "municipal boundary",
+    "analysisScope": "coverage-constrained component-wise investigation",
+    "promotionException": {
+      "type": "coverage_and_graph_scope",
+      "coverageFraction": 0.997654346228443,
+      "missingCoverageRemainsUnavailable": true,
+      "graphMetricsRemainComponentwise": true,
+      "localInterpretationReviewRequired": true,
+      "userApproved": true
+    }
+  }
+}

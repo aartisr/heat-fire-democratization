@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "cityId": "chicago",
+  "reviewOnly": false,
+  "releaseStatus": "promoted with component-wise graph exception; 99.777% observed composite coverage",
+  "boundary": "data/cities/chicago/boundary/municipal_boundary.geojson",
+  "layers": {
+    "cheeger": "data/cities/chicago/overlays/landsat_summer_2024_componentwise/cheeger_bottleneck.geojson",
+    "coolingAccess": "data/cities/chicago/overlays/landsat_summer_2024_componentwise/cooling_access.geojson",
+    "graphCoolingAccess": "data/cities/chicago/overlays/landsat_summer_2024_componentwise/graph_cells.geojson"
+  },
+  "thermalMetadata": "data/cities/chicago/metadata/thermal_sources.json",
+  "contract": {
+    "cheegerScore": "cheeger_priority",
+    "coolingAccessScore": "cooling_access_score",
+    "studyArea": "municipal boundary",
+    "analysisScope": "component-wise connected thermal components",
+    "promotionException": {
+      "type": "coverage_and_graph_scope",
+      "coverageFraction": 0.9977665321144485,
+      "missingCoverageRemainsUnavailable": true,
+      "graphMetricsRemainComponentwise": true,
+      "localInterpretationReviewRequired": true,
+      "userApproved": true
+    }
+  }
+}

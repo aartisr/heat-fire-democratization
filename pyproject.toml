@@ -1,0 +1,16 @@
+[project]
+name = "urban-heat-democratization-api"
+version = "0.1.0"
+description = "Serverless API runtime for Urban Heat Democratization"
+requires-python = "==3.12.*"
+dependencies = [
+  "fastapi==0.163.2",
+  "uvicorn==0.54.0",
+  "numpy==1.26.4",
+  "networkx==3.2.1",
+  "pydantic==2.14.4",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"

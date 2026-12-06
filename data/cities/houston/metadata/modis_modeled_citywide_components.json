@@ -1,0 +1,159 @@
+{
+  "status": "diagnostic",
+  "arrayPath": "data/cities/houston/thermal/processed/modis_modeled_citywide_candidate/modis_houston_2023_2025_1km_modeled_citywide_lst_celsius.npy",
+  "shape": [
+    69,
+    108
+  ],
+  "connectivity": 8,
+  "validPixelCount": 2089,
+  "componentCount": 11,
+  "largestComponentFractionOfValidPixels": 0.8267113451412159,
+  "components": [
+    {
+      "label": 6,
+      "pixelCount": 1727,
+      "fractionOfValidPixels": 0.8267113451412159,
+      "rowBounds": [
+        23,
+        68
+      ],
+      "columnBounds": [
+        19,
+        99
+      ]
+    },
+    {
+      "label": 1,
+      "pixelCount": 212,
+      "fractionOfValidPixels": 0.10148396361895644,
+      "rowBounds": [
+        1,
+        24
+      ],
+      "columnBounds": [
+        77,
+        97
+      ]
+    },
+    {
+      "label": 3,
+      "pixelCount": 94,
+      "fractionOfValidPixels": 0.044997606510292006,
+      "rowBounds": [
+        11,
+        21
+      ],
+      "columnBounds": [
+        64,
+        75
+      ]
+    },
+    {
+      "label": 4,
+      "pixelCount": 22,
+      "fractionOfValidPixels": 0.010531354715174725,
+      "rowBounds": [
+        16,
+        22
+      ],
+      "columnBounds": [
+        57,
+        62
+      ]
+    },
+    {
+      "label": 9,
+      "pixelCount": 16,
+      "fractionOfValidPixels": 0.007659167065581618,
+      "rowBounds": [
+        41,
+        48
+      ],
+      "columnBounds": [
+        98,
+        106
+      ]
+    },
+    {
+      "label": 5,
+      "pixelCount": 10,
+      "fractionOfValidPixels": 0.004786979415988511,
+      "rowBounds": [
+        17,
+        20
+      ],
+      "columnBounds": [
+        42,
+        45
+      ]
+    },
+    {
+      "label": 7,
+      "pixelCount": 3,
+      "fractionOfValidPixels": 0.0014360938247965534,
+      "rowBounds": [
+        25,
+        26
+      ],
+      "columnBounds": [
+        67,
+        68
+      ]
+    },
+    {
+      "label": 10,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 0.0009573958831977022,
+      "rowBounds": [
+        43,
+        43
+      ],
+      "columnBounds": [
+        88,
+        89
+      ]
+    },
+    {
+      "label": 2,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 0.0004786979415988511,
+      "rowBounds": [
+        10,
+        10
+      ],
+      "columnBounds": [
+        74,
+        74
+      ]
+    },
+    {
+      "label": 8,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 0.0004786979415988511,
+      "rowBounds": [
+        29,
+        29
+      ],
+      "columnBounds": [
+        89,
+        89
+      ]
+    },
+    {
+      "label": 11,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 0.0004786979415988511,
+      "rowBounds": [
+        44,
+        44
+      ],
+      "columnBounds": [
+        95,
+        95
+      ]
+    }
+  ],
+  "spectralOutputsPromoted": false,
+  "interpretation": "Component structure describes QA-valid coverage only; it does not justify bridging gaps or computing cross-component spectral metrics."
+}

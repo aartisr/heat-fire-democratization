@@ -1,0 +1,16 @@
+{
+  "cityId": "chicago",
+  "valid": true,
+  "validatedAt": "2026-12-03",
+  "sourceArtifact": "data/cities/chicago/sources/chicago_city_boundary.geojson",
+  "promotedArtifact": "data/cities/chicago/boundary/municipal_boundary.geojson",
+  "features": 1,
+  "geometryTypes": ["MultiPolygon"],
+  "observedBoundsWgs84": [-87.94011408252348, 41.64454312178303, -87.5241371038952, 42.023038586147585],
+  "catalogBoundsWgs84": [-88.0, 41.6, -87.45, 42.1],
+  "crs": "EPSG:4326",
+  "notes": [
+    "The source is the official City of Chicago municipal boundary.",
+    "This validation confirms GeoJSON geometry and catalog-envelope fit only; it is not thermal or spectral validation."
+  ]
+}

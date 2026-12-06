@@ -1,0 +1,38 @@
+{
+  "cityId": "houston",
+  "sourceArray": "data/cities/houston/thermal/processed/modis_terra_aqua_2023_2025_1km_citywide_candidate.npy",
+  "arrayPath": "data/cities/houston/thermal/processed/modis_modeled_citywide_candidate/modis_houston_2023_2025_1km_modeled_citywide_lst_celsius.npy",
+  "modeledMaskPath": "data/cities/houston/thermal/processed/modis_modeled_citywide_candidate/modis_houston_2023_2025_1km_modeled_citywide_modeled_mask.npy",
+  "uncertaintyPath": "data/cities/houston/thermal/processed/modis_modeled_citywide_candidate/modis_houston_2023_2025_1km_modeled_citywide_uncertainty_celsius.npy",
+  "shape": [
+    69,
+    108
+  ],
+  "studyAreaPixelCount": 2089,
+  "observedPixelCount": 2076,
+  "modeledPixelCount": 13,
+  "coverageFraction": 1.0,
+  "truthStatus": "observed_plus_modeled",
+  "model": {
+    "method": "inverse_distance_weighted_nearest_observed_cells",
+    "neighbors": 16,
+    "power": 2.0,
+    "noVirtualEdges": true
+  },
+  "validation": {
+    "holdoutCount": 207,
+    "maeC": 0.3947763088062515,
+    "rmseC": 0.5396740497699902,
+    "p90AbsoluteErrorC": 0.8189897357394637,
+    "seed": 20261205,
+    "holdoutFraction": 0.1
+  },
+  "outputsPromoted": false,
+  "citywide": true,
+  "limitations": [
+    "Observed MODIS values are retained unchanged; only missing municipal cells are modeled.",
+    "Modeled values are spatial estimates, not satellite observations.",
+    "Uncertainty is reported for modeled cells and includes local spread, distance, and held-out error.",
+    "Citywide graph metrics require separate sensitivity and domain review before release."
+  ]
+}

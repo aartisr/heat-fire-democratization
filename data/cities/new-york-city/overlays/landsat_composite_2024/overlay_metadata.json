@@ -1,0 +1,156 @@
+{
+  "cityId": "new-york-city",
+  "status": "componentwise_component_release",
+  "inputMetadata": "data/cities/new-york-city/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_new-york-city_median_composite_metadata.json",
+  "componentCountInSourceMask": 156,
+  "eligibleSourceComponents": 9,
+  "spectralComponents": [
+    {
+      "componentId": "source-34",
+      "spectralComponentId": "source-34-reduced-1",
+      "sourcePixelCount": 462878,
+      "reducedCellCount": 4150,
+      "lambda2": 0.0002764253708495496,
+      "cheegerConductance": 0.0059284202194987345,
+      "fiedlerCutSize": 2568,
+      "factor": 10
+    },
+    {
+      "componentId": "source-34",
+      "spectralComponentId": "source-34-reduced-2",
+      "sourcePixelCount": 462878,
+      "reducedCellCount": 11,
+      "lambda2": 0.5011818251375378,
+      "cheegerConductance": 0.4125472118623909,
+      "fiedlerCutSize": 6,
+      "factor": 10
+    },
+    {
+      "componentId": "source-34",
+      "spectralComponentId": "source-34-reduced-3",
+      "sourcePixelCount": 462878,
+      "reducedCellCount": 46,
+      "lambda2": 0.04485406301350019,
+      "cheegerConductance": 0.11940569856032571,
+      "fiedlerCutSize": 36,
+      "factor": 10
+    },
+    {
+      "componentId": "source-34",
+      "spectralComponentId": "source-34-reduced-4",
+      "sourcePixelCount": 462878,
+      "reducedCellCount": 3,
+      "lambda2": 1.3751072301153195,
+      "cheegerConductance": 1.0,
+      "fiedlerCutSize": 2,
+      "factor": 10
+    },
+    {
+      "componentId": "source-94",
+      "spectralComponentId": "source-94-reduced-1",
+      "sourcePixelCount": 161780,
+      "reducedCellCount": 4291,
+      "lambda2": 0.0003918151945105034,
+      "cheegerConductance": 0.009929957300223948,
+      "fiedlerCutSize": 2630,
+      "factor": 6
+    },
+    {
+      "componentId": "source-94",
+      "spectralComponentId": "source-94-reduced-2",
+      "sourcePixelCount": 161780,
+      "reducedCellCount": 3,
+      "lambda2": 1.2885723878530155,
+      "cheegerConductance": 1.0,
+      "fiedlerCutSize": 2,
+      "factor": 6
+    },
+    {
+      "componentId": "source-1",
+      "spectralComponentId": "source-1-reduced-1",
+      "sourcePixelCount": 118144,
+      "reducedCellCount": 4442,
+      "lambda2": 0.0004980692895244792,
+      "cheegerConductance": 0.01159916034418496,
+      "fiedlerCutSize": 2625,
+      "factor": 5
+    },
+    {
+      "componentId": "source-4",
+      "spectralComponentId": "source-4-reduced-1",
+      "sourcePixelCount": 58914,
+      "reducedCellCount": 2169,
+      "lambda2": 0.0003539573767433984,
+      "cheegerConductance": 0.008398077778686171,
+      "fiedlerCutSize": 1127,
+      "factor": 5
+    },
+    {
+      "componentId": "source-127",
+      "spectralComponentId": "source-127-reduced-1",
+      "sourcePixelCount": 22406,
+      "reducedCellCount": 463,
+      "lambda2": 0.0001599152887233531,
+      "cheegerConductance": 0.0020149697720530523,
+      "fiedlerCutSize": 262,
+      "factor": 6
+    },
+    {
+      "componentId": "source-103",
+      "spectralComponentId": "source-103-reduced-1",
+      "sourcePixelCount": 4673,
+      "reducedCellCount": 1057,
+      "lambda2": 0.00047072393950581444,
+      "cheegerConductance": 0.009499505281443997,
+      "fiedlerCutSize": 764,
+      "factor": 2
+    },
+    {
+      "componentId": "source-103",
+      "spectralComponentId": "source-103-reduced-2",
+      "sourcePixelCount": 4673,
+      "reducedCellCount": 3,
+      "lambda2": 1.3687019529979243,
+      "cheegerConductance": 1.0,
+      "fiedlerCutSize": 2,
+      "factor": 2
+    },
+    {
+      "componentId": "source-35",
+      "spectralComponentId": "source-35-reduced-1",
+      "sourcePixelCount": 1812,
+      "reducedCellCount": 1812,
+      "lambda2": 0.0009806976129021765,
+      "cheegerConductance": 0.013050969252161955,
+      "fiedlerCutSize": 917,
+      "factor": 1
+    },
+    {
+      "componentId": "source-20",
+      "spectralComponentId": "source-20-reduced-1",
+      "sourcePixelCount": 1187,
+      "reducedCellCount": 1187,
+      "lambda2": 0.0010451299451829828,
+      "cheegerConductance": 0.01985875319564274,
+      "fiedlerCutSize": 236,
+      "factor": 1
+    },
+    {
+      "componentId": "source-115",
+      "spectralComponentId": "source-115-reduced-1",
+      "sourcePixelCount": 1139,
+      "reducedCellCount": 1139,
+      "lambda2": 0.001952186947651986,
+      "cheegerConductance": 0.019688020560643758,
+      "fiedlerCutSize": 564,
+      "factor": 1
+    }
+  ],
+  "overlayFiles": {
+    "heatmap": "data/cities/new-york-city/overlays/landsat_composite_2024/graph_cells.geojson",
+    "cheeger": "data/cities/new-york-city/overlays/landsat_composite_2024/cheeger_bottleneck.geojson",
+    "cooling": "data/cities/new-york-city/overlays/landsat_composite_2024/cooling_access.geojson"
+  },
+  "outputsPromoted": true,
+  "interpretation": "Released as a component-wise study surface. Features carry component IDs; no single citywide Cheeger metric or ranking is claimed. Cooling access is an inferred low-temperature-sink linkage proxy."
+}

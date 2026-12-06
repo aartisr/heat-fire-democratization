@@ -1,0 +1,39 @@
+{
+  "id": "chicago-research",
+  "cityId": "chicago",
+  "version": "1.0.0",
+  "status": "promoted_with_limitations",
+  "artifactIds": [
+    "chicago-study-guide",
+    "chicago-boundary-city-portal",
+    "chicago-graph-cells",
+    "chicago-cheeger-bottleneck",
+    "chicago-low-cooling-access",
+    "chicago-thermal-metadata",
+    "chicago-landsat-inventory",
+    "chicago-overlay-metadata",
+    "chicago-map-layers-manifest",
+    "chicago-graph-spec",
+    "chicago-package-manifest"
+  ],
+  "boundaryArtifactId": "chicago-boundary-city-portal",
+  "bottleneckArtifactId": "chicago-cheeger-bottleneck",
+  "coolingArtifactId": "chicago-low-cooling-access",
+  "thermalMetadataArtifactId": "chicago-thermal-metadata",
+  "studyGuideArtifactId": "chicago-study-guide",
+  "methodVersion": "component-wise normalized graph on five-scene Landsat median composite",
+  "generatedAt": "2026-12-03",
+  "review": {
+    "technical": "computationally_verified",
+    "localInterpretation": "pending_local_review",
+    "releaseDecision": "approved_with_limitations"
+  },
+  "limitations": [
+    "Observed-derived land-surface temperature is not air temperature or personal exposure.",
+    "The graph is analyzed component-wise and does not report a single citywide Cheeger metric.",
+    "Cooling access is an inferred low-temperature-sink linkage proxy, not verified cooling infrastructure or pedestrian accessibility.",
+    "The composite uses five daytime scenes from 2024-07-01 through 2024-09-19 and is not a seasonal exposure estimate.",
+    "99.777% of the registered municipal boundary has valid composite coverage; remaining gaps are preserved as unavailable.",
+    "Local interpretation and partner review remain required before high-stakes planning use."
+  ]
+}

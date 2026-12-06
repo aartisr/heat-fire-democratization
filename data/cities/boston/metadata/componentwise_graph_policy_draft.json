@@ -1,0 +1,40 @@
+{
+  "cityId": "boston",
+  "status": "approved",
+  "basedOn": "data/cities/boston/thermal/processed/near_date_union_candidate/component_graph_readiness.json",
+  "decisionRequired": false,
+  "approvalScope": "Approved for component-level candidate analysis; not approval to publish citywide aggregate metrics or production overlays.",
+  "recommendedSafetyDefault": "component-wise",
+  "options": [
+    {
+      "id": "component-wise",
+      "label": "Analyze connected components separately",
+      "scientificMeaning": "Each QA-valid connected component receives its own graph and metrics; results are never interpreted as a citywide network without an explicit aggregation design.",
+      "minimumPixelsForPilot": 1000,
+      "eligibleComponentCount": 2,
+      "validPixelsCovered": 28559,
+      "validPixelCoverageFraction": 0.9778135378505153,
+      "boundaryCoverageFraction": 0.9756089228982339,
+      "status": "approved_for_candidate_analysis"
+    },
+    {
+      "id": "citywide-with-gap-treatment",
+      "label": "Use a citywide graph after approved gap treatment",
+      "scientificMeaning": "Requires a documented, validated treatment for missing pixels that does not fabricate connectivity and must be tested for sensitivity.",
+      "status": "not_implemented"
+    }
+  ],
+  "prohibitedShortcuts": [
+    "Do not bridge components with virtual edges.",
+    "Do not fill QA-invalid thermal pixels solely to force connectivity.",
+    "Do not report lambda-two, Cheeger conductance, cooling access, or intervention rankings as citywide Boston values.",
+    "Do not combine component metrics into a single ranking without an approved aggregation design.",
+    "Do not treat the minimum-pixel threshold as evidence that small components are unimportant."
+  ],
+  "requiredReview": [
+    "Technical review remains required for adjacency, projected graph-cell construction, and sensitivity design.",
+    "Local/domain review remains required before interpreting a component as a neighborhood or intervention area.",
+    "Release review must confirm that the UI labels every result as component-level and preserves the coverage caveat."
+  ],
+  "outputsPromoted": false
+}

@@ -1,0 +1,19 @@
+{
+  "cityId": "new-york-city",
+  "scopeStatus": "provisional",
+  "studyScope": "five-borough municipal geography; official borough source excludes water areas",
+  "graphUnit": "registered Landsat thermal cells; final projected-grid and resolution review pending",
+  "primaryQuestion": "Where should NYC investigate heat and cooling-access structure next?",
+  "thermalObservationWindow": "Landsat 8 Collection 2 Level-2 scene captured 2024-09-03; ECOSTRESS complementary window pending",
+  "owners": {
+    "dataSteward": "pending local data steward",
+    "technicalOwner": "Urban Heat Democratization engineering",
+    "localReviewer": "pending NYC local interpretation reviewer",
+    "releaseApprover": "pending release approver"
+  },
+  "explicitLimits": [
+    "The current boundary and HVI files do not constitute a full thermal or spectral study.",
+    "The HVI remains a published neighborhood context index and is not a project-derived graph score.",
+    "No intervention effect or personal heat-risk claim is supported by the current package."
+  ]
+}

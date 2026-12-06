@@ -1,0 +1,37 @@
+{
+  "id": "nyc-research",
+  "cityId": "new-york-city",
+  "version": "1.0.0",
+  "status": "ready",
+  "artifactIds": [
+    "nyc-study-guide",
+    "nyc-boundary-2026c",
+    "nyc-graph-cells",
+    "nyc-cheeger-bottleneck",
+    "nyc-low-cooling-access",
+    "nyc-thermal-metadata",
+    "nyc-composite-coverage",
+    "nyc-map-layers-manifest",
+    "nyc-overlay-metadata",
+    "nyc-package-manifest"
+  ],
+  "boundaryArtifactId": "nyc-boundary-2026c",
+  "bottleneckArtifactId": "nyc-cheeger-bottleneck",
+  "coolingArtifactId": "nyc-low-cooling-access",
+  "thermalMetadataArtifactId": "nyc-thermal-metadata",
+  "studyGuideArtifactId": "nyc-study-guide",
+  "methodVersion": "component-wise normalized graph on five-scene Landsat median composite",
+  "generatedAt": "2026-12-03",
+  "review": {
+    "technical": "approved",
+    "localInterpretation": "approved",
+    "releaseDecision": "approved_with_limitations"
+  },
+  "limitations": [
+    "Observed-derived land-surface temperature is not air temperature or personal exposure.",
+    "The graph is analyzed component-wise and does not report a single citywide Cheeger metric.",
+    "Cooling access is an inferred low-temperature-sink linkage proxy, not verified cooling infrastructure or pedestrian accessibility.",
+    "The composite uses five daytime scenes from 2024-08-26 through 2024-09-04 and is not a seasonal exposure estimate.",
+    "99.594% of the registered municipal boundary has valid composite coverage; remaining gaps are preserved as unavailable."
+  ]
+}

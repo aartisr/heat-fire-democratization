@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "cityId": "houston",
+  "reviewOnly": false,
+  "releaseStatus": "promoted with modeled-cell exception; graph metrics remain component-wise",
+  "boundary": "data/cities/houston/boundary/municipal_boundary.geojson",
+  "thermalMetadata": "data/cities/houston/metadata/thermal_sources.json",
+  "layers": {
+    "observedHeat": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/heatmap_candidate.geojson",
+    "cheeger": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/cheeger_candidate.geojson",
+    "coolingAccess": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/cooling_candidate.geojson",
+    "fiedlerPartition": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/fiedler_partition_candidate.geojson",
+    "actionReadiness": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/action_readiness_candidate.geojson"
+  },
+  "contract": {
+    "observedHeatTemperature": "temperatureC",
+    "cheegerScore": "priority",
+    "coolingAccessScore": "coolingAccessScore",
+    "actionReadinessScore": "street_intervention_signal",
+    "analysisScope": "citywide observed-plus-modeled thermal surface; component-wise graph metrics only",
+    "promotionException": {
+      "type": "modeled_gap_cells",
+      "modeledCellCount": 13,
+      "observedCellCount": 2076,
+      "coverageFraction": 1.0,
+      "holdoutRmseC": 0.5396740497699902,
+      "userApproved": true,
+      "useOfModel": "IDW spatial estimate fills only missing municipal MODIS cells; observed cells are unchanged."
+    }
+  }
+}

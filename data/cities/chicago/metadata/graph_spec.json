@@ -1,0 +1,20 @@
+{
+  "cityId": "chicago",
+  "specVersion": "0.1",
+  "status": "approved",
+  "scopeArtifact": "data/cities/chicago/boundary/municipal_boundary.geojson",
+  "thermalInputArtifact": "data/cities/chicago/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_chicago_median_composite_metadata.json",
+  "graphUnit": "QA-valid thermal raster cells; displayed GeoJSON cells are derived component cells",
+  "processingCrs": "EPSG:4326",
+  "adjacency": "8-neighbor raster adjacency",
+  "edgeWeight": "normalized local thermal-contrast conductance proxy; not airflow capacity",
+  "laplacian": "symmetric normalized Laplacian",
+  "fiedlerMethod": "second eigenvector with conductance sweep over sorted threshold sets",
+  "missingInputs": [],
+  "notYetComputed": ["A single citywide spectral gap is intentionally not computed; outputs remain component-wise."],
+  "interpretationLimits": [
+    "The graph describes the declared raster and edge-weight model, not physical heat transport or lived exposure.",
+    "Cooling linkage is inferred from low-temperature sinks in the observed-derived composite; it is not verified cooling infrastructure or pedestrian accessibility.",
+    "Component-level outputs must not be collapsed into a single citywide ranking."
+  ]
+}

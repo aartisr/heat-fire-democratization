@@ -1,0 +1,60 @@
+{
+  "cityId": "houston",
+  "status": "approved_with_exception",
+  "basedOn": "data/cities/houston/metadata/componentwise_sensitivity_review.json",
+  "decisionRequired": false,
+  "approvedScope": "citywide_observed_plus_modeled_thermal_surface_with_componentwise_graph_metrics",
+  "sensitivityResolution": {
+    "decision": "retain_componentwise_outputs_without_scalar_promotion",
+    "displayConfiguration": "existing_validated_candidate_configuration",
+    "reason": "Reduction-scale sensitivity is material, so component identities and layer geometry may be inspected within verified coverage, but lambda-two, conductance, Fiedler cuts, cooling-access scores, and intervention signals are not aggregated or presented as citywide findings.",
+    "revalidationRequiredFor": [
+      "any change to reduction scale",
+      "any citywide aggregation",
+      "any capital prioritization claim",
+      "any release of scalar graph metrics"
+    ]
+  },
+  "recommendedSafetyDefault": "component-wise",
+  "options": [
+    {
+      "id": "component-wise",
+      "label": "Analyze connected components separately",
+      "scientificMeaning": "Each QA-valid connected component receives its own graph and metrics; results are never interpreted as a citywide network without an explicit aggregation design.",
+      "minimumPixelsForPilot": 1000,
+      "coverageFractionFromThermalCandidate": 0.9968643086314871,
+      "status": "recommended_pending_review"
+    },
+    {
+      "id": "citywide-with-gap-treatment",
+      "label": "Use a citywide graph after approved gap treatment",
+      "scientificMeaning": "Requires a documented, validated treatment for missing pixels that does not fabricate connectivity and must be tested for sensitivity.",
+      "status": "candidate_implemented_pending_review",
+      "candidatePath": "data/cities/houston/thermal/processed/modis_modeled_citywide_candidate/modis_houston_2023_2025_1km_modeled_citywide_metadata.json",
+      "modeledCellCount": 13,
+      "holdoutRmseC": 0.5396740497699902,
+      "outputsPromoted": true,
+      "exception": "Promotion applies to the thermal surface only; scalar citywide graph metrics remain prohibited."
+    }
+  ],
+  "prohibitedShortcuts": [
+    "Do not bridge components with virtual edges.",
+    "Do not fill QA-invalid thermal pixels solely to force connectivity.",
+    "Do not report lambda-two, Cheeger conductance, cooling access, or intervention rankings as citywide Houston values.",
+    "Do not treat component-level metrics as a single citywide ranking."
+  ],
+  "requiredReview": [
+    "Technical review: approve adjacency, minimum component size, reduction scale, and sensitivity interpretation.",
+    "Local/domain review: determine whether component-level interpretation is meaningful for Houston geography and decisions.",
+    "Release review: ensure the UI labels component-level results and preserves the coverage and land-surface-temperature caveats."
+  ],
+  "outputsPromoted": true,
+  "promotionException": {
+    "type": "modeled_gap_cells",
+    "modeledCellCount": 13,
+    "observedCellCount": 2076,
+    "holdoutRmseC": 0.5396740497699902,
+    "userApproved": true,
+    "graphMetricsRemainComponentwise": true
+  }
+}

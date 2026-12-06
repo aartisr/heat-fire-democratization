@@ -1,0 +1,13 @@
+{
+  "landsat-2024-09-05": {
+    "source": "Landsat Collection 2 Level-2 Surface Temperature",
+    "provider": "USGS/NASA via Microsoft Planetary Computer public mirror",
+    "sensor": "Landsat 8 OLI/TIRS",
+    "resolution_m": 100,
+    "bounds_wgs84": [-71.1953681690917, 42.22658320688792, -70.86440108741472, 42.399217442514164],
+    "mean_temp_c": 33.7127571105957,
+    "std_temp_c": 3.587322950363159,
+    "truthStatus": "observed",
+    "file": "data/cities/boston/thermal/processed/lc08_l2sp_012030_20240905_02_t1_lst_celsius.npy"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "houston-research-draft",
+  "cityId": "houston",
+  "version": "0.1.0-draft",
+  "status": "not_registered",
+  "artifactIds": [
+    "houston-boundary-city-limits",
+    "houston-boundary-source",
+    "houston-boundary-provenance",
+    "houston-boundary-validation",
+    "houston-landsat-inventory",
+    "houston-landsat-coverage-diagnostic",
+    "houston-source-manifest",
+    "houston-landsat-candidate-metadata",
+    "houston-landsat-candidate-array",
+    "houston-landsat-candidate-valid-scene-count",
+    "houston-overlay-candidate-metadata",
+    "houston-componentwise-sensitivity-review",
+    "houston-componentwise-graph-policy"
+  ],
+  "boundaryArtifactId": "houston-boundary-city-limits",
+  "bottleneckArtifactId": null,
+  "coolingArtifactId": null,
+  "thermalMetadataArtifactId": null,
+  "methodVersion": "component-wise graph draft pending technical review",
+  "generatedAt": "2026-12-05",
+  "review": {
+    "technical": "pending",
+    "localInterpretation": "pending",
+    "releaseDecision": "held"
+  },
+  "releaseReason": "Houston boundary, source provenance, thermal candidate, and component-wise candidate artifacts are available for review. Promotion remains held because the thermal release manifest is not approved, graph sensitivity is unstable, and local/domain review is pending."
+}

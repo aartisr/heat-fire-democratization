@@ -1,0 +1,66 @@
+{
+  "cityId": "new-york-city",
+  "sceneId": "LC08_L2SP_014032_20240903_02_T1",
+  "source": "Landsat Collection 2 Level-2 Surface Temperature",
+  "provider": "USGS LandsatLook STAC",
+  "sourceUrl": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-st/items",
+  "sceneAssetUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/014/032/LC08_L2SP_014032_20240903_20240906_02_T1/LC08_L2SP_014032_20240903_20240906_02_T1_ST_B10.TIF",
+  "qaAssetUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2024/014/032/LC08_L2SP_014032_20240903_20240906_02_T1/LC08_L2SP_014032_20240903_20240906_02_T1_QA_PIXEL.TIF",
+  "accessMirror": "Microsoft Planetary Computer public SAS access for the official USGS/NASA product",
+  "capturedAt": "2024-09-03T15:39:44.650124Z",
+  "retrievedAt": "2026-12-02T21:38:53.020538+00:00",
+  "crs": "EPSG:4326",
+  "sourceCrs": "EPSG:32618",
+  "sourceResolutionM": 100,
+  "bounds_wgs84": [
+    -74.2558921390133,
+    40.49130255995813,
+    -73.6965732476724,
+    40.91827710124897
+  ],
+  "transform_wgs84": [
+    0.00031441981998293986,
+    0.0,
+    -74.2558921390133,
+    0.0,
+    -0.00031441981998293986,
+    40.91827710124897,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "gridResolutionDegrees": [
+    0.00031441981998293986,
+    0.00031441981998293986
+  ],
+  "resampling": "nearest",
+  "units": "degrees Celsius",
+  "conversion": "C = DN * 0.00341802 + 149.0 - 273.15",
+  "qaMaskBitsExcluded": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "shape": [
+    1358,
+    1779
+  ],
+  "validPixelCount": 828643,
+  "totalPixelCount": 2415882,
+  "coverageFraction": 0.34299812656412854,
+  "minTempC": 20.7706298828125,
+  "maxTempC": 51.067962646484375,
+  "meanTempC": 30.467378616333008,
+  "stdTempC": 3.123368501663208,
+  "truthStatus": "observed",
+  "limitations": [
+    "Land-surface temperature is not near-surface air temperature or personal exposure.",
+    "Cloud, shadow, snow, fill, and related QA pixels were excluded using QA_PIXEL bits.",
+    "This is one daytime scene and does not represent a seasonal or citywide average."
+  ],
+  "arrayPath": "data/cities/new-york-city/thermal/processed/lc08_l2sp_014032_20240903_02_t1_lst_celsius.npy",
+  "validMaskPath": "data/cities/new-york-city/thermal/processed/lc08_l2sp_014032_20240903_02_t1_valid_mask.npy"
+}

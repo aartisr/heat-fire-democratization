@@ -1,0 +1,86 @@
+{
+  "cityId": "los-angeles",
+  "packageStatus": "promoted_with_coverage_and_componentwise_limitations",
+  "sources": [
+    {
+      "id": "los-angeles-official-city-boundary",
+      "role": "municipal_boundary",
+      "path": "data/cities/los-angeles/boundary/municipal_boundary.geojson",
+      "publisher": "City of Los Angeles Bureau of Engineering / GIS Mapping Division",
+      "sourceUrl": "https://data.lacity.org/d/brvb-jr45",
+      "downloadUrl": "https://data.lacity.org/api/v3/views/brvb-jr45/query.geojson?accessType=DOWNLOAD",
+      "retrievedAt": "2026-12-03",
+      "sha256": "48569289d22eb0846ebc7dc517dd6e9455305579d1c995c3264e546614e4611f",
+      "truthStatus": "observed_boundary",
+      "limitations": [
+        "Municipal boundary geometry only; it does not provide thermal, spectral, or intervention evidence.",
+        "The city package remains upload-first until local thermal and derived evidence layers pass their release gates."
+      ]
+    },
+    {
+      "id": "los-angeles-landsat-summer-2024-inventory",
+      "role": "landsat_scene_inventory",
+      "path": "data/cities/los-angeles/thermal/landsat_summer_2024_scene_inventory.json",
+      "publisher": "USGS/NASA Landsat Collection 2 via Microsoft Planetary Computer",
+      "sourceUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+      "retrievedAt": "2026-12-03",
+      "truthStatus": "observed_source_inventory",
+      "limitations": ["Inventory is source discovery and QA preparation; it is not itself a thermal surface."]
+    },
+    {
+      "id": "los-angeles-landsat-coverage-scan",
+      "role": "landsat_coverage_diagnostic",
+      "path": "data/cities/los-angeles/metadata/landsat_acquisition_window_scan.json",
+      "publisher": "Urban Heat Democratization QA pipeline using official Landsat assets",
+      "retrievedAt": "2026-12-03",
+      "truthStatus": "diagnostic",
+      "limitations": ["Diagnostic only; it does not by itself promote a thermal surface or imply air temperature."]
+    },
+    {
+      "id": "los-angeles-observed-thermal-composite-candidate",
+      "role": "observed_derived_thermal_candidate",
+      "path": "data/cities/los-angeles/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_los-angeles_median_composite_metadata.json",
+      "publisher": "USGS/NASA Landsat Collection 2 via Microsoft Planetary Computer processed by the project QA pipeline",
+      "retrievedAt": "2026-12-03",
+      "truthStatus": "observed_derived_composite",
+      "coverageFraction": 0.997654346228443,
+      "limitations": ["Non-promoted candidate; land-surface temperature only; three daytime acquisitions; spectral and action-readiness layers remain pending."]
+    },
+    {
+      "id": "los-angeles-thermal-components-diagnostic",
+      "role": "thermal_connected_components_diagnostic",
+      "path": "data/cities/los-angeles/metadata/thermal_components.json",
+      "publisher": "Urban Heat Democratization QA pipeline",
+      "retrievedAt": "2026-12-03",
+      "truthStatus": "diagnostic",
+      "limitations": ["Describes QA-valid coverage structure only; it does not justify bridging gaps or publishing citywide graph metrics."]
+    },
+    {
+      "id": "los-angeles-componentwise-graph-readiness",
+      "role": "componentwise_graph_readiness_diagnostic",
+      "path": "data/cities/los-angeles/metadata/componentwise_graph_readiness.json",
+      "publisher": "Urban Heat Democratization QA pipeline",
+      "retrievedAt": "2026-12-03",
+      "truthStatus": "diagnostic",
+      "limitations": ["Eligibility assessment only; component metrics require technical and local review."]
+    },
+    {
+      "id": "los-angeles-componentwise-graph-policy-draft",
+      "role": "componentwise_graph_policy_draft",
+      "path": "data/cities/los-angeles/metadata/componentwise_graph_policy_draft.json",
+      "publisher": "Urban Heat Democratization technical review workflow",
+      "retrievedAt": "2026-12-03",
+      "truthStatus": "review_required",
+      "limitations": ["Draft policy; candidate overlays are not promoted and must not be interpreted as citywide rankings."]
+    },
+    {
+      "id": "los-angeles-componentwise-overlay-candidates",
+      "role": "componentwise_spectral_overlay_candidates",
+      "path": "data/cities/los-angeles/overlays/landsat_summer_2024_componentwise_candidate/overlay_candidate_metadata.json",
+      "publisher": "Urban Heat Democratization component-wise graph pipeline",
+      "retrievedAt": "2026-12-03",
+      "truthStatus": "observed_derived_candidate",
+      "limitations": ["Candidate artifacts only; features are connected-component-level, not citywide, and are not registered as production map layers."]
+    }
+  ]
+}

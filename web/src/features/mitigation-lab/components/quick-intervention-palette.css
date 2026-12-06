@@ -1,0 +1,31 @@
+.mitigation-quick-palette { display: flex; align-items: center; gap: 16px; margin: 12px 0 10px; padding: 12px; border: 1px solid #c7ded9; border-radius: 14px; background: rgba(255, 255, 255, .82); color: #274950; }
+.mitigation-quick-palette-heading { flex: 0 0 176px; display: grid; gap: 3px; line-height: 1.25; }
+.mitigation-quick-palette-heading strong { font-size: 14px; }
+.mitigation-quick-palette-heading span { color: #546873; font-size: 12px; font-weight: 500; }
+.mitigation-intervention-options { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.mitigation-intervention-options button { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 66px; padding: 8px; border: 1px solid #b8d7d1; border-radius: 12px; background: #fff; color: #075e54; font: inherit; text-align: left; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, transform .15s ease; }
+.mitigation-intervention-options button:hover { border-color: #08776b; background: #f1faf7; transform: translateY(-1px); }
+.mitigation-intervention-options button.is-selected { border-color: #173f70; background: #e6f0fa; box-shadow: inset 0 0 0 1px #173f70; }
+.mitigation-intervention-options button:focus-visible, .mitigation-quick-controls button:focus-visible { outline: 3px solid #f3b449; outline-offset: 2px; }
+.mitigation-intervention-icon { flex: 0 0 36px; width: 36px; height: 36px; color: #08776b; }
+.mitigation-icon svg { width: 28px; height: 28px; }
+.mitigation-canvas-stage { position: relative; }
+.mitigation-placement-layer { position: absolute; inset: 0; overflow: hidden; border-radius: 13px; pointer-events: none; }
+.mitigation-placement-marker { position: absolute; width: 48px; height: 48px; transform: translate(-50%, -50%); }
+.mitigation-placement-icon { display: grid; place-items: center; width: 48px; height: 48px; border: 3px solid #075985; border-radius: 14px; background: #fff; color: #08776b; box-shadow: 0 3px 12px rgba(11, 48, 61, .22); }
+.mitigation-placement-icon svg { width: 34px; height: 34px; }
+.mitigation-placement-label { position: absolute; left: calc(100% + 6px); top: 50%; transform: translateY(-50%); max-width: 132px; padding: 5px 8px; border: 1px solid #a7cbc8; border-radius: 7px; background: rgba(255, 255, 255, .94); color: #12394b; font-size: 11px; font-weight: 750; line-height: 1.2; white-space: nowrap; box-shadow: 0 2px 8px rgba(11, 48, 61, .13); }
+.mitigation-placement-marker.is-left .mitigation-placement-label { left: auto; right: calc(100% + 6px); }
+.mitigation-intervention-copy { display: grid; gap: 3px; min-width: 0; }
+.mitigation-intervention-copy strong { color: #12394b; font-size: 12px; line-height: 1.2; }
+.mitigation-intervention-copy small { color: #536a72; font-size: 10px; line-height: 1.25; }
+.mitigation-quick-controls { justify-content: space-between; font-size: 13px; font-weight: 750; }
+.mitigation-quick-controls > div { display: flex; gap: 7px; }
+.mitigation-quick-controls button { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #b8d7d1; border-radius: 10px; background: #fff; color: #075e54; font: inherit; font-size: 20px; cursor: pointer; }
+.mitigation-quick-controls button:disabled { cursor: not-allowed; opacity: .42; }
+.mitigation-quick-controls button:after { content: attr(data-tooltip); position: absolute; z-index: 4; bottom: calc(100% + 8px); left: 50%; width: max-content; max-width: min(210px, calc(100vw - 32px)); padding: 7px 9px; border-radius: 8px; background: #173f47; color: #fff; font-size: 12px; line-height: 1.35; white-space: normal; opacity: 0; pointer-events: none; transform: translate(-50%, 4px); transition: opacity .15s ease, transform .15s ease; }
+.mitigation-quick-controls button:hover:after, .mitigation-quick-controls button:focus-visible:after { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 1450px) { .mitigation-quick-palette:not(.mitigation-quick-controls) { align-items: stretch; flex-direction: column; } .mitigation-quick-palette-heading { flex: auto; } .mitigation-intervention-options { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .mitigation-intervention-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mitigation-quick-controls { align-items: flex-start; flex-direction: column; } }
+@media (max-width: 420px) { .mitigation-intervention-options { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .mitigation-placement-marker, .mitigation-placement-icon { width: 42px; height: 42px; } .mitigation-placement-icon svg { width: 30px; height: 30px; } .mitigation-placement-label { max-width: 94px; overflow: hidden; text-overflow: ellipsis; font-size: 10px; } }

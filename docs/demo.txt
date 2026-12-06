@@ -1,0 +1,84 @@
+================================================================================
+URBAN HEAT DEMOCRATIZATION: THE EVIDENT-TO-ACTION SUITE
+Research-Grade Presentation & Walkthrough Script
+================================================================================
+
+PRESENTER INTRODUCTION:
+"Welcome. Today, we present a public-interest climate framework that transforms abstract urban heat data into accountable, transparent, and equitable cooling action. We will walk through every screen of our workspace—designed with zero cognitive overload and 10/10 usability—showing how communities, planners, and scientists can move seamlessly from evidence to action."
+
+--------------------------------------------------------------------------------
+SCREEN 1: OVERVIEW (HOME) — /
+--------------------------------------------------------------------------------
+Presenter Script:
+"We begin at our Overview. Instead of overwhelming users with data walls, our hero showcase presents a single, clear community baseline: understanding local heat islands, inspecting temperature divides, and initiating a guided cooling journey. Notice the clean typographic hierarchy and prominent 1-click action to explore the Boston urban heat atlas or start a cooling plan."
+
+--------------------------------------------------------------------------------
+SCREEN 2: CHOOSE A PATH (MODES) — /modes
+--------------------------------------------------------------------------------
+Presenter Script:
+"Next, we move to 'Choose a Path'. Climate resilience requires different lenses for different stakeholders. Here, users select their exact role—whether community advocate, public planner, student researcher, or data scientist. The underlying scientific rigor remains identical, but the framing adapts to empower each user's specific goals."
+
+--------------------------------------------------------------------------------
+SCREEN 3: CITIES REGISTRY — /cities
+--------------------------------------------------------------------------------
+Presenter Script:
+"On the Cities screen, we view bundled pilot cities and our modular onboarding registry. Each city card displays data readiness, canopy coverage, and vulnerability index without visual clutter, allowing leaders to select a city or onboard custom municipal geojson data instantly."
+
+--------------------------------------------------------------------------------
+SCREEN 4: CITY DETAIL & MAP ATLAS — /cities/$cityId (e.g., Boston)
+--------------------------------------------------------------------------------
+Presenter Script:
+"Stepping into the Boston City Detail and Map Atlas, we combine spatial map layers with transparent evidence tables. Users can inspect surface temperature anomalies, tree canopy deficits, and demographic heat vulnerability overlays side-by-side with source provenance and explicit caveats."
+
+--------------------------------------------------------------------------------
+SCREEN 5: SCENARIOS & MITIGATION BUDGETS — /scenarios
+--------------------------------------------------------------------------------
+Presenter Script:
+"In Scenarios, we compare cost-bounded cooling investments. Users allocate budgets across tree canopy expansion, cool roof retrofits, and high-visibility shade shelters. The split-screen map comparison immediately visualizes temperature reduction delta and equity impact before any funds are committed."
+
+--------------------------------------------------------------------------------
+SCREEN 6: MITIGATION LAB & CHEEGER SPECTRAL WORKSHOP — /mitigation-lab
+--------------------------------------------------------------------------------
+Presenter Script:
+"Here in the Mitigation Lab, we apply Cheeger spectral graph geometry. By computing the normalized Laplacian and Fiedler eigenvectors, the app reveals structural heat bottlenecks where thermal energy gets trapped. Users can hover over bottleneck clusters to inspect precise spectral gaps (lambda-2) and cluster node counts, and interactively wire cooling bridges to relieve thermal seams."
+
+--------------------------------------------------------------------------------
+SCREEN 7: MY COOLING PLAN — /address-plan
+--------------------------------------------------------------------------------
+Presenter Script:
+"My Cooling Plan offers a privacy-first, evidence-bounded starting plan tailored to an individual address or neighborhood. It translates complex climate models into practical safety checklists, local observation guides, and collective cooling action steps."
+
+--------------------------------------------------------------------------------
+SCREEN 8: EVIDENCE-TO-ACTION & GIS SUITE — /solution-suite
+--------------------------------------------------------------------------------
+Presenter Script:
+"The Evidence-to-Action Suite gives researchers and civic leaders professional-grade tools: interactive GIS API playgrounds, Overpass OpenStreetMap infrastructure queries, sensor validation benches, spectral graph JSON exports, and federal climate grant generators."
+
+--------------------------------------------------------------------------------
+SCREEN 9: ROBUSTNESS LAB — /robustness
+--------------------------------------------------------------------------------
+Presenter Script:
+"In the Robustness Lab, we provide a transparent synthetic demonstration of spectral, reliability, and percolation reasoning. It proves how network connectivity and cooling shade corridors maintain resilience under extreme heat stress."
+
+--------------------------------------------------------------------------------
+SCREEN 10: DATA EXPORTS — /exports
+--------------------------------------------------------------------------------
+Presenter Script:
+"Transparency is paramount. The Exports screen allows researchers and public auditors to download open GeoJSON data, spectral matrices, scenario summaries, and reproducibility artifacts so decisions remain inspectable outside the application."
+
+--------------------------------------------------------------------------------
+SCREEN 11: RUN HISTORY & DETAIL — /runs & /runs/$runId
+--------------------------------------------------------------------------------
+Presenter Script:
+"The Run Registry tracks workflow executions, model parameters, and verifiable run logs. Every computational step is logged to guarantee reproducibility and scientific accountability."
+
+--------------------------------------------------------------------------------
+SCREEN 12: COLLABORATE & COMMUNITY DISPATCH — /contact
+--------------------------------------------------------------------------------
+Presenter Script:
+"Finally, Collaborate opens a flexible gateway for community partners, mentors, contributors, and researchers. Users can submit community dispatches, join mentorship networks, and contribute to accountable urban heat resilience."
+
+--------------------------------------------------------------------------------
+CONCLUSION:
+"Across all thirteen screens, our architecture prioritizes zero cognitive overload, strict color and typography discipline, and uncompromised scientific rigor. Thank you."
+================================================================================

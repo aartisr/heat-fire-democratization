@@ -1,0 +1,83 @@
+{
+  "cityId": "houston",
+  "status": "promoted_with_componentwise_exception",
+  "inputMetadata": "data/cities/houston/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_houston_median_composite_metadata.json",
+  "componentCountInSourceMask": 102,
+  "eligibleSourceComponents": 3,
+  "spectralComponents": [
+    {
+      "componentId": "source-45",
+      "spectralComponentId": "source-45-reduced-1",
+      "sourcePixelCount": 1430516,
+      "reducedCellCount": 5,
+      "lambda2": 0.7726337629316017,
+      "cheegerConductance": 0.6020245325868246,
+      "fiedlerCutSize": 3,
+      "fiedlerSetSize": 3,
+      "cheegerCutEdgeCount": 3,
+      "factor": 33,
+      "cheegerBoundaryCellCount": 5
+    },
+    {
+      "componentId": "source-45",
+      "spectralComponentId": "source-45-reduced-2",
+      "sourcePixelCount": 1430516,
+      "reducedCellCount": 1060,
+      "lambda2": 0.0013023657767731237,
+      "cheegerConductance": 0.018666161691425102,
+      "fiedlerCutSize": 521,
+      "fiedlerSetSize": 521,
+      "cheegerCutEdgeCount": 69,
+      "factor": 33,
+      "cheegerBoundaryCellCount": 104
+    },
+    {
+      "componentId": "source-1",
+      "spectralComponentId": "source-1-reduced-1",
+      "sourcePixelCount": 169909,
+      "reducedCellCount": 1487,
+      "lambda2": 0.0003006999456283125,
+      "cheegerConductance": 0.004694914284124669,
+      "fiedlerCutSize": 1171,
+      "fiedlerSetSize": 1171,
+      "cheegerCutEdgeCount": 11,
+      "factor": 10,
+      "cheegerBoundaryCellCount": 22
+    },
+    {
+      "componentId": "source-26",
+      "spectralComponentId": "source-26-reduced-1",
+      "sourcePixelCount": 76144,
+      "reducedCellCount": 2881,
+      "lambda2": 0.0009086924218864605,
+      "cheegerConductance": 0.012049294520300001,
+      "fiedlerCutSize": 1370,
+      "fiedlerSetSize": 1370,
+      "cheegerCutEdgeCount": 150,
+      "factor": 5,
+      "cheegerBoundaryCellCount": 219
+    },
+    {
+      "componentId": "source-26",
+      "spectralComponentId": "source-26-reduced-2",
+      "sourcePixelCount": 76144,
+      "reducedCellCount": 4,
+      "lambda2": 0.842542056727221,
+      "cheegerConductance": 0.5924537920140419,
+      "fiedlerCutSize": 2,
+      "fiedlerSetSize": 2,
+      "cheegerCutEdgeCount": 2,
+      "factor": 5,
+      "cheegerBoundaryCellCount": 4
+    }
+  ],
+  "overlayFiles": {
+    "heatmap": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/heatmap_candidate.geojson",
+    "cheeger": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/cheeger_candidate.geojson",
+    "cooling": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/cooling_candidate.geojson",
+    "fiedler_partition": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/fiedler_partition_candidate.geojson"
+  },
+  "outputsPromoted": true,
+  "promotionException": "Overlays are promoted for component-wise investigation only. Features carry component IDs and must not be interpreted as a single citywide field or ranking.",
+  "interpretation": "Promoted component-wise overlays remain separate from the citywide observed-plus-modeled thermal surface."
+}

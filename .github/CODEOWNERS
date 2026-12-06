@@ -1,0 +1,10 @@
+# The project currently has one accountable maintainer. CODEOWNERS requests
+# review; branch protection must still be enabled in repository settings.
+* @aartisr
+
+# Evidence and scientific contracts require explicit maintainer review.
+/core/ @aartisr
+/data/ @aartisr
+/docs/ @aartisr
+/api/ @aartisr
+/.github/ @aartisr

@@ -1,0 +1,219 @@
+/* Route-split styles for /solution-suite so index-*.css stays well under its 250 KiB raw cap. */
+
+.solution-suite-hero {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.75fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.suite-live-telemetry {
+  padding: 20px;
+  border: 1px solid rgba(207, 255, 238, 0.25);
+  border-radius: 20px;
+  background: rgba(6, 40, 48, 0.45);
+}
+
+.suite-live-telemetry .eyebrow {
+  margin: 0 0 12px;
+  color: #9ef2d8;
+}
+
+.suite-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.suite-telemetry-grid > div {
+  padding: 10px 12px;
+  border: 1px solid rgba(207, 255, 238, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.suite-telemetry-grid dt {
+  color: #bfe9e0;
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.suite-telemetry-grid dd {
+  margin: 4px 0 0;
+  color: #ffffff;
+  font-family: var(--mono-font);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.suite-path-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.suite-stage-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #c3dad5;
+  border-radius: 12px;
+  background: #f4f9f8;
+}
+
+.suite-stage-tabs button {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #214a4b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.suite-stage-tabs button.is-active {
+  background: #0b625b;
+  color: #ffffff;
+}
+
+.suite-step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.suite-step-nav button {
+  padding: 7px 12px;
+  border: 1px solid #bfd7d3;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #124847;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.suite-step-nav button:hover {
+  border-color: #0b625b;
+  background: #effaf7;
+}
+
+.suite-status-tag {
+  padding: 6px 11px;
+  border: 1px solid #bcdad5;
+  border-radius: 9px;
+  background: #eef8f5;
+  color: #0b625b;
+  font-family: var(--mono-font);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.suite-tool-option-btn {
+  padding: 8px 12px;
+  border: 1px solid #b8d3ce;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #114746;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.suite-tool-option-btn:hover {
+  border-color: #0b625b;
+  background: #effaf7;
+}
+
+.suite-d3-chart-box {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #d4e5e1;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.suite-d3-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #365a5e;
+}
+
+.suite-d3-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.suite-svg-label {
+  font-family: var(--mono-font);
+  font-size: 10.5px;
+  fill: #47626a;
+}
+
+.suite-svg-node-text {
+  font-family: var(--mono-font);
+  font-size: 10.5px;
+  font-weight: 800;
+  fill: #102033;
+}
+
+.suite-point-readout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #dbe9e5;
+  border-radius: 10px;
+  background: #f7fbfa;
+  font-size: 12.5px;
+  color: #163d42;
+}
+
+.suite-csv-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #bdd3ce;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #102033;
+  font-family: var(--mono-font);
+  font-size: 12.5px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.suite-error-text {
+  margin: 0;
+  color: #a03f31;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .solution-suite-hero {
+    grid-template-columns: 1fr;
+  }
+}

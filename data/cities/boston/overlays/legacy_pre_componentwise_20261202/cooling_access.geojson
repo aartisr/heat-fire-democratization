@@ -1,0 +1,5278 @@
+{
+  "type": "FeatureCollection",
+  "name": "cooling_access_cells",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 6,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.03195969554130127,
+        "cheeger_rank": 118,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.17901719190147,
+              42.28195405405403
+            ],
+            [
+              -71.17901719190147,
+              42.29096306306304
+            ],
+            [
+              -71.1912,
+              42.29096306306304
+            ],
+            [
+              -71.1912,
+              42.28195405405403
+            ],
+            [
+              -71.17901719190147,
+              42.28195405405403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 23,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.06215183389687385,
+        "cheeger_rank": 76,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.16683438380294,
+              42.26393603603602
+            ],
+            [
+              -71.16683438380294,
+              42.27294504504503
+            ],
+            [
+              -71.17901719190147,
+              42.27294504504503
+            ],
+            [
+              -71.17901719190147,
+              42.26393603603602
+            ],
+            [
+              -71.16683438380294,
+              42.26393603603602
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 24,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.0520827175986419,
+        "cheeger_rank": 95,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.16683438380294,
+              42.27294504504503
+            ],
+            [
+              -71.16683438380294,
+              42.28195405405403
+            ],
+            [
+              -71.17901719190147,
+              42.28195405405403
+            ],
+            [
+              -71.17901719190147,
+              42.27294504504503
+            ],
+            [
+              -71.16683438380294,
+              42.27294504504503
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 25,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.040472896695311046,
+        "cheeger_rank": 116,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.16683438380294,
+              42.28195405405403
+            ],
+            [
+              -71.16683438380294,
+              42.29096306306304
+            ],
+            [
+              -71.17901719190147,
+              42.29096306306304
+            ],
+            [
+              -71.17901719190147,
+              42.28195405405403
+            ],
+            [
+              -71.16683438380294,
+              42.28195405405403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 26,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.02766590144454078,
+        "cheeger_rank": 133,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.16683438380294,
+              42.29096306306304
+            ],
+            [
+              -71.16683438380294,
+              42.299972072072045
+            ],
+            [
+              -71.17901719190147,
+              42.299972072072045
+            ],
+            [
+              -71.17901719190147,
+              42.29096306306304
+            ],
+            [
+              -71.16683438380294,
+              42.29096306306304
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 32,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.05208271759864828,
+        "cheeger_rank": 228,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.16683438380294,
+              42.345017117117074
+            ],
+            [
+              -71.16683438380294,
+              42.35402612612608
+            ],
+            [
+              -71.17901719190147,
+              42.35402612612608
+            ],
+            [
+              -71.17901719190147,
+              42.345017117117074
+            ],
+            [
+              -71.16683438380294,
+              42.345017117117074
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 41,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.07045483287230905,
+        "cheeger_rank": 42,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1546515757044,
+              42.254927027027016
+            ],
+            [
+              -71.1546515757044,
+              42.26393603603602
+            ],
+            [
+              -71.16683438380294,
+              42.26393603603602
+            ],
+            [
+              -71.16683438380294,
+              42.254927027027016
+            ],
+            [
+              -71.1546515757044,
+              42.254927027027016
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 42,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.062215286578409044,
+        "cheeger_rank": 74,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1546515757044,
+              42.26393603603602
+            ],
+            [
+              -71.1546515757044,
+              42.27294504504503
+            ],
+            [
+              -71.16683438380294,
+              42.27294504504503
+            ],
+            [
+              -71.16683438380294,
+              42.26393603603602
+            ],
+            [
+              -71.1546515757044,
+              42.26393603603602
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 43,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.05213555266315163,
+        "cheeger_rank": 93,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1546515757044,
+              42.27294504504503
+            ],
+            [
+              -71.1546515757044,
+              42.28195405405403
+            ],
+            [
+              -71.16683438380294,
+              42.28195405405403
+            ],
+            [
+              -71.16683438380294,
+              42.27294504504503
+            ],
+            [
+              -71.1546515757044,
+              42.27294504504503
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 44,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.040513800866623755,
+        "cheeger_rank": 114,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1546515757044,
+              42.28195405405403
+            ],
+            [
+              -71.1546515757044,
+              42.29096306306304
+            ],
+            [
+              -71.16683438380294,
+              42.29096306306304
+            ],
+            [
+              -71.16683438380294,
+              42.28195405405403
+            ],
+            [
+              -71.1546515757044,
+              42.28195405405403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 45,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.027693800928007536,
+        "cheeger_rank": 131,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1546515757044,
+              42.29096306306304
+            ],
+            [
+              -71.1546515757044,
+              42.299972072072045
+            ],
+            [
+              -71.16683438380294,
+              42.299972072072045
+            ],
+            [
+              -71.16683438380294,
+              42.29096306306304
+            ],
+            [
+              -71.1546515757044,
+              42.29096306306304
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 50,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.040513800866629736,
+        "cheeger_rank": 209,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1546515757044,
+              42.33600810810807
+            ],
+            [
+              -71.1546515757044,
+              42.345017117117074
+            ],
+            [
+              -71.16683438380294,
+              42.345017117117074
+            ],
+            [
+              -71.16683438380294,
+              42.33600810810807
+            ],
+            [
+              -71.1546515757044,
+              42.33600810810807
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 51,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.05213555266315759,
+        "cheeger_rank": 230,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1546515757044,
+              42.345017117117074
+            ],
+            [
+              -71.1546515757044,
+              42.35402612612608
+            ],
+            [
+              -71.16683438380294,
+              42.35402612612608
+            ],
+            [
+              -71.16683438380294,
+              42.345017117117074
+            ],
+            [
+              -71.1546515757044,
+              42.345017117117074
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 52,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.06221528657841475,
+        "cheeger_rank": 249,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.1546515757044,
+              42.35402612612608
+            ],
+            [
+              -71.1546515757044,
+              42.363035135135085
+            ],
+            [
+              -71.16683438380294,
+              42.363035135135085
+            ],
+            [
+              -71.16683438380294,
+              42.35402612612608
+            ],
+            [
+              -71.1546515757044,
+              42.35402612612608
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 60,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.0705173251915343,
+        "cheeger_rank": 40,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.14246876760588,
+              42.254927027027016
+            ],
+            [
+              -71.14246876760588,
+              42.26393603603602
+            ],
+            [
+              -71.1546515757044,
+              42.26393603603602
+            ],
+            [
+              -71.1546515757044,
+              42.254927027027016
+            ],
+            [
+              -71.14246876760588,
+              42.254927027027016
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 61,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.06226971992450644,
+        "cheeger_rank": 72,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.14246876760588,
+              42.26393603603602
+            ],
+            [
+              -71.14246876760588,
+              42.27294504504503
+            ],
+            [
+              -71.1546515757044,
+              42.27294504504503
+            ],
+            [
+              -71.1546515757044,
+              42.26393603603602
+            ],
+            [
+              -71.14246876760588,
+              42.26393603603602
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 62,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.05218077761315672,
+        "cheeger_rank": 91,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.14246876760588,
+              42.27294504504503
+            ],
+            [
+              -71.14246876760588,
+              42.28195405405403
+            ],
+            [
+              -71.1546515757044,
+              42.28195405405403
+            ],
+            [
+              -71.1546515757044,
+              42.27294504504503
+            ],
+            [
+              -71.14246876760588,
+              42.27294504504503
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 63,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.04054875657065762,
+        "cheeger_rank": 112,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.14246876760588,
+              42.28195405405403
+            ],
+            [
+              -71.14246876760588,
+              42.29096306306304
+            ],
+            [
+              -71.1546515757044,
+              42.29096306306304
+            ],
+            [
+              -71.1546515757044,
+              42.28195405405403
+            ],
+            [
+              -71.14246876760588,
+              42.28195405405403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 64,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.027717617557175854,
+        "cheeger_rank": 129,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.14246876760588,
+              42.29096306306304
+            ],
+            [
+              -71.14246876760588,
+              42.299972072072045
+            ],
+            [
+              -71.1546515757044,
+              42.299972072072045
+            ],
+            [
+              -71.1546515757044,
+              42.29096306306304
+            ],
+            [
+              -71.14246876760588,
+              42.29096306306304
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 69,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.040548756570662786,
+        "cheeger_rank": 211,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.14246876760588,
+              42.33600810810807
+            ],
+            [
+              -71.14246876760588,
+              42.345017117117074
+            ],
+            [
+              -71.1546515757044,
+              42.345017117117074
+            ],
+            [
+              -71.1546515757044,
+              42.33600810810807
+            ],
+            [
+              -71.14246876760588,
+              42.33600810810807
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 70,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.05218077761316182,
+        "cheeger_rank": 232,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.14246876760588,
+              42.345017117117074
+            ],
+            [
+              -71.14246876760588,
+              42.35402612612608
+            ],
+            [
+              -71.1546515757044,
+              42.35402612612608
+            ],
+            [
+              -71.1546515757044,
+              42.345017117117074
+            ],
+            [
+              -71.14246876760588,
+              42.345017117117074
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 71,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.06226971992451149,
+        "cheeger_rank": 251,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.14246876760588,
+              42.35402612612608
+            ],
+            [
+              -71.14246876760588,
+              42.363035135135085
+            ],
+            [
+              -71.1546515757044,
+              42.363035135135085
+            ],
+            [
+              -71.1546515757044,
+              42.35402612612608
+            ],
+            [
+              -71.14246876760588,
+              42.35402612612608
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 76,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.06494813843693875,
+        "cheeger_rank": 53,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 0.0,
+        "cooling_sink_resistance_proxy": 100.0,
+        "cooling_access_class": "very_low",
+        "low_cooling_access": true,
+        "street_intervention_signal": 100.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.13028595950735,
+              42.2279
+            ],
+            [
+              -71.13028595950735,
+              42.236909009009004
+            ],
+            [
+              -71.14246876760588,
+              42.236909009009004
+            ],
+            [
+              -71.14246876760588,
+              42.2279
+            ],
+            [
+              -71.13028595950735,
+              42.2279
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 77,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.08063684830751082,
+        "cheeger_rank": 8,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 19.999999999999996,
+        "cooling_sink_resistance_proxy": 80.0,
+        "cooling_access_class": "very_low",
+        "low_cooling_access": true,
+        "street_intervention_signal": 80.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.13028595950735,
+              42.236909009009004
+            ],
+            [
+              -71.13028595950735,
+              42.24591801801801
+            ],
+            [
+              -71.14246876760588,
+              42.24591801801801
+            ],
+            [
+              -71.14246876760588,
+              42.236909009009004
+            ],
+            [
+              -71.13028595950735,
+              42.236909009009004
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 78,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.07673696426577428,
+        "cheeger_rank": 23,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 19.999999999999996,
+        "cooling_sink_resistance_proxy": 80.0,
+        "cooling_access_class": "very_low",
+        "low_cooling_access": true,
+        "street_intervention_signal": 80.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.13028595950735,
+              42.24591801801801
+            ],
+            [
+              -71.13028595950735,
+              42.254927027027016
+            ],
+            [
+              -71.14246876760588,
+              42.254927027027016
+            ],
+            [
+              -71.14246876760588,
+              42.24591801801801
+            ],
+            [
+              -71.13028595950735,
+              42.24591801801801
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 79,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.07056891309766308,
+        "cheeger_rank": 38,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 19.999999999999996,
+        "cooling_sink_resistance_proxy": 80.0,
+        "cooling_access_class": "very_low",
+        "low_cooling_access": true,
+        "street_intervention_signal": 80.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.13028595950735,
+              42.254927027027016
+            ],
+            [
+              -71.13028595950735,
+              42.26393603603602
+            ],
+            [
+              -71.14246876760588,
+              42.26393603603602
+            ],
+            [
+              -71.14246876760588,
+              42.254927027027016
+            ],
+            [
+              -71.13028595950735,
+              42.254927027027016
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 80,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.062314701366944204,
+        "cheeger_rank": 70,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 19.999999999999996,
+        "cooling_sink_resistance_proxy": 80.0,
+        "cooling_access_class": "very_low",
+        "low_cooling_access": true,
+        "street_intervention_signal": 80.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.13028595950735,
+              42.26393603603602
+            ],
+            [
+              -71.13028595950735,
+              42.27294504504503
+            ],
+            [
+              -71.14246876760588,
+              42.27294504504503
+            ],
+            [
+              -71.14246876760588,
+              42.26393603603602
+            ],
+            [
+              -71.13028595950735,
+              42.26393603603602
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 81,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.05221813222980962,
+        "cheeger_rank": 89,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.13028595950735,
+              42.27294504504503
+            ],
+            [
+              -71.13028595950735,
+              42.28195405405403
+            ],
+            [
+              -71.14246876760588,
+              42.28195405405403
+            ],
+            [
+              -71.14246876760588,
+              42.27294504504503
+            ],
+            [
+              -71.13028595950735,
+              42.27294504504503
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 82,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.040577606691804186,
+        "cheeger_rank": 110,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.13028595950735,
+              42.28195405405403
+            ],
+            [
+              -71.13028595950735,
+              42.29096306306304
+            ],
+            [
+              -71.14246876760588,
+              42.29096306306304
+            ],
+            [
+              -71.14246876760588,
+              42.28195405405403
+            ],
+            [
+              -71.13028595950735,
+              42.28195405405403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 83,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.0277372613512946,
+        "cheeger_rank": 127,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.13028595950735,
+              42.29096306306304
+            ],
+            [
+              -71.13028595950735,
+              42.299972072072045
+            ],
+            [
+              -71.14246876760588,
+              42.299972072072045
+            ],
+            [
+              -71.14246876760588,
+              42.29096306306304
+            ],
+            [
+              -71.13028595950735,
+              42.29096306306304
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 84,
+        "cheeger_side": "left",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": -0.0140767507884849,
+        "cheeger_rank": 144,
+        "cheeger_priority": 57.308129164035726,
+        "cheeger_priority_class": "high",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.13028595950735,
+              42.299972072072045
+            ],
+            [
+              -71.13028595950735,
+              42.30898108108105
+            ],
+            [
+              -71.14246876760588,
+              42.30898108108105
+            ],
+            [
+              -71.14246876760588,
+              42.299972072072045
+            ],
+            [
+              -71.13028595950735,
+              42.299972072072045
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 89,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.0522181322298139,
+        "cheeger_rank": 234,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.13028595950735,
+              42.345017117117074
+            ],
+            [
+              -71.13028595950735,
+              42.35402612612608
+            ],
+            [
+              -71.14246876760588,
+              42.35402612612608
+            ],
+            [
+              -71.14246876760588,
+              42.345017117117074
+            ],
+            [
+              -71.13028595950735,
+              42.345017117117074
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 90,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.06231470136694832,
+        "cheeger_rank": 253,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.13028595950735,
+              42.35402612612608
+            ],
+            [
+              -71.13028595950735,
+              42.363035135135085
+            ],
+            [
+              -71.14246876760588,
+              42.363035135135085
+            ],
+            [
+              -71.14246876760588,
+              42.35402612612608
+            ],
+            [
+              -71.13028595950735,
+              42.35402612612608
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 91,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.07056891309766702,
+        "cheeger_rank": 285,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 19.999999999999996,
+        "cooling_sink_resistance_proxy": 80.0,
+        "cooling_access_class": "very_low",
+        "low_cooling_access": true,
+        "street_intervention_signal": 80.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.13028595950735,
+              42.363035135135085
+            ],
+            [
+              -71.13028595950735,
+              42.37204414414409
+            ],
+            [
+              -71.14246876760588,
+              42.37204414414409
+            ],
+            [
+              -71.14246876760588,
+              42.363035135135085
+            ],
+            [
+              -71.13028595950735,
+              42.363035135135085
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 97,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.07678123600567803,
+        "cheeger_rank": 21,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 0.0,
+        "cooling_sink_resistance_proxy": 100.0,
+        "cooling_access_class": "very_low",
+        "low_cooling_access": true,
+        "street_intervention_signal": 100.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.11810315140882,
+              42.24591801801801
+            ],
+            [
+              -71.11810315140882,
+              42.254927027027016
+            ],
+            [
+              -71.13028595950735,
+              42.254927027027016
+            ],
+            [
+              -71.13028595950735,
+              42.24591801801801
+            ],
+            [
+              -71.11810315140882,
+              42.24591801801801
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 98,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.07060919494405028,
+        "cheeger_rank": 36,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 0.0,
+        "cooling_sink_resistance_proxy": 100.0,
+        "cooling_access_class": "very_low",
+        "low_cooling_access": true,
+        "street_intervention_signal": 100.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.11810315140882,
+              42.254927027027016
+            ],
+            [
+              -71.11810315140882,
+              42.26393603603602
+            ],
+            [
+              -71.13028595950735,
+              42.26393603603602
+            ],
+            [
+              -71.13028595950735,
+              42.254927027027016
+            ],
+            [
+              -71.11810315140882,
+              42.254927027027016
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 99,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.06234990998808703,
+        "cheeger_rank": 68,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 19.999999999999996,
+        "cooling_sink_resistance_proxy": 80.0,
+        "cooling_access_class": "very_low",
+        "low_cooling_access": true,
+        "street_intervention_signal": 80.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.11810315140882,
+              42.26393603603602
+            ],
+            [
+              -71.11810315140882,
+              42.27294504504503
+            ],
+            [
+              -71.13028595950735,
+              42.27294504504503
+            ],
+            [
+              -71.13028595950735,
+              42.26393603603602
+            ],
+            [
+              -71.11810315140882,
+              42.26393603603602
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 100,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.05224738942354724,
+        "cheeger_rank": 87,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.11810315140882,
+              42.27294504504503
+            ],
+            [
+              -71.11810315140882,
+              42.28195405405403
+            ],
+            [
+              -71.13028595950735,
+              42.28195405405403
+            ],
+            [
+              -71.13028595950735,
+              42.27294504504503
+            ],
+            [
+              -71.11810315140882,
+              42.27294504504503
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 101,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.040600201547104406,
+        "cheeger_rank": 108,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.11810315140882,
+              42.28195405405403
+            ],
+            [
+              -71.11810315140882,
+              42.29096306306304
+            ],
+            [
+              -71.13028595950735,
+              42.29096306306304
+            ],
+            [
+              -71.13028595950735,
+              42.28195405405403
+            ],
+            [
+              -71.11810315140882,
+              42.28195405405403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 102,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.027752642175763263,
+        "cheeger_rank": 125,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.11810315140882,
+              42.29096306306304
+            ],
+            [
+              -71.11810315140882,
+              42.299972072072045
+            ],
+            [
+              -71.13028595950735,
+              42.299972072072045
+            ],
+            [
+              -71.13028595950735,
+              42.29096306306304
+            ],
+            [
+              -71.11810315140882,
+              42.29096306306304
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 103,
+        "cheeger_side": "left",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": -0.014084538056554257,
+        "cheeger_rank": 142,
+        "cheeger_priority": 43.82352718830369,
+        "cheeger_priority_class": "moderate",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 43.82352718830369
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.11810315140882,
+              42.299972072072045
+            ],
+            [
+              -71.11810315140882,
+              42.30898108108105
+            ],
+            [
+              -71.13028595950735,
+              42.30898108108105
+            ],
+            [
+              -71.13028595950735,
+              42.299972072072045
+            ],
+            [
+              -71.11810315140882,
+              42.299972072072045
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 104,
+        "cheeger_side": "right",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": 1.888631813503688e-15,
+        "cheeger_rank": 164,
+        "cheeger_priority": 37.25286975784066,
+        "cheeger_priority_class": "moderate",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.11810315140882,
+              42.30898108108105
+            ],
+            [
+              -71.11810315140882,
+              42.317990090090056
+            ],
+            [
+              -71.13028595950735,
+              42.317990090090056
+            ],
+            [
+              -71.13028595950735,
+              42.30898108108105
+            ],
+            [
+              -71.11810315140882,
+              42.30898108108105
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 105,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.014084538056557962,
+        "cheeger_rank": 181,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.11810315140882,
+              42.317990090090056
+            ],
+            [
+              -71.11810315140882,
+              42.32699909909906
+            ],
+            [
+              -71.13028595950735,
+              42.32699909909906
+            ],
+            [
+              -71.13028595950735,
+              42.317990090090056
+            ],
+            [
+              -71.11810315140882,
+              42.317990090090056
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 109,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.062349909988089994,
+        "cheeger_rank": 255,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.11810315140882,
+              42.35402612612608
+            ],
+            [
+              -71.11810315140882,
+              42.363035135135085
+            ],
+            [
+              -71.13028595950735,
+              42.363035135135085
+            ],
+            [
+              -71.13028595950735,
+              42.35402612612608
+            ],
+            [
+              -71.11810315140882,
+              42.35402612612608
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 110,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.07060919494405322,
+        "cheeger_rank": 287,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 19.999999999999996,
+        "cooling_sink_resistance_proxy": 80.0,
+        "cooling_access_class": "very_low",
+        "low_cooling_access": true,
+        "street_intervention_signal": 80.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.11810315140882,
+              42.363035135135085
+            ],
+            [
+              -71.11810315140882,
+              42.37204414414409
+            ],
+            [
+              -71.13028595950735,
+              42.37204414414409
+            ],
+            [
+              -71.13028595950735,
+              42.363035135135085
+            ],
+            [
+              -71.11810315140882,
+              42.363035135135085
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 116,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.07681283796277388,
+        "cheeger_rank": 19,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 0.0,
+        "cooling_sink_resistance_proxy": 100.0,
+        "cooling_access_class": "very_low",
+        "low_cooling_access": true,
+        "street_intervention_signal": 100.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.10592034331029,
+              42.24591801801801
+            ],
+            [
+              -71.10592034331029,
+              42.254927027027016
+            ],
+            [
+              -71.11810315140882,
+              42.254927027027016
+            ],
+            [
+              -71.11810315140882,
+              42.24591801801801
+            ],
+            [
+              -71.10592034331029,
+              42.24591801801801
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 118,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.06237515307316762,
+        "cheeger_rank": 66,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 19.999999999999996,
+        "cooling_sink_resistance_proxy": 80.0,
+        "cooling_access_class": "very_low",
+        "low_cooling_access": true,
+        "street_intervention_signal": 80.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.10592034331029,
+              42.26393603603602
+            ],
+            [
+              -71.10592034331029,
+              42.27294504504503
+            ],
+            [
+              -71.11810315140882,
+              42.27294504504503
+            ],
+            [
+              -71.11810315140882,
+              42.26393603603602
+            ],
+            [
+              -71.10592034331029,
+              42.26393603603602
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 119,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.052268385576856584,
+        "cheeger_rank": 85,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.10592034331029,
+              42.27294504504503
+            ],
+            [
+              -71.10592034331029,
+              42.28195405405403
+            ],
+            [
+              -71.11810315140882,
+              42.28195405405403
+            ],
+            [
+              -71.11810315140882,
+              42.27294504504503
+            ],
+            [
+              -71.10592034331029,
+              42.27294504504503
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 120,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.040616421503892726,
+        "cheeger_rank": 106,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.10592034331029,
+              42.28195405405403
+            ],
+            [
+              -71.10592034331029,
+              42.29096306306304
+            ],
+            [
+              -71.11810315140882,
+              42.29096306306304
+            ],
+            [
+              -71.11810315140882,
+              42.28195405405403
+            ],
+            [
+              -71.10592034331029,
+              42.28195405405403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 121,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.027763683702835096,
+        "cheeger_rank": 123,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.10592034331029,
+              42.29096306306304
+            ],
+            [
+              -71.10592034331029,
+              42.299972072072045
+            ],
+            [
+              -71.11810315140882,
+              42.299972072072045
+            ],
+            [
+              -71.11810315140882,
+              42.29096306306304
+            ],
+            [
+              -71.10592034331029,
+              42.29096306306304
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 122,
+        "cheeger_side": "left",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": -0.014090128051465093,
+        "cheeger_rank": 140,
+        "cheeger_priority": 30.9341296031276,
+        "cheeger_priority_class": "moderate",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 30.9341296031276
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.10592034331029,
+              42.299972072072045
+            ],
+            [
+              -71.10592034331029,
+              42.30898108108105
+            ],
+            [
+              -71.11810315140882,
+              42.30898108108105
+            ],
+            [
+              -71.11810315140882,
+              42.299972072072045
+            ],
+            [
+              -71.10592034331029,
+              42.299972072072045
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 123,
+        "cheeger_side": "right",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": 1.3245464670909924e-15,
+        "cheeger_rank": 163,
+        "cheeger_priority": 59.14036184993662,
+        "cheeger_priority_class": "high",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 59.14036184993662
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.10592034331029,
+              42.30898108108105
+            ],
+            [
+              -71.10592034331029,
+              42.317990090090056
+            ],
+            [
+              -71.11810315140882,
+              42.317990090090056
+            ],
+            [
+              -71.11810315140882,
+              42.30898108108105
+            ],
+            [
+              -71.10592034331029,
+              42.30898108108105
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 124,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.014090128051467695,
+        "cheeger_rank": 183,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.10592034331029,
+              42.317990090090056
+            ],
+            [
+              -71.10592034331029,
+              42.32699909909906
+            ],
+            [
+              -71.11810315140882,
+              42.32699909909906
+            ],
+            [
+              -71.11810315140882,
+              42.317990090090056
+            ],
+            [
+              -71.10592034331029,
+              42.317990090090056
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 125,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.027763683702837594,
+        "cheeger_rank": 200,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.10592034331029,
+              42.32699909909906
+            ],
+            [
+              -71.10592034331029,
+              42.33600810810807
+            ],
+            [
+              -71.11810315140882,
+              42.33600810810807
+            ],
+            [
+              -71.11810315140882,
+              42.32699909909906
+            ],
+            [
+              -71.10592034331029,
+              42.32699909909906
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 126,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.040616421503895134,
+        "cheeger_rank": 217,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.10592034331029,
+              42.33600810810807
+            ],
+            [
+              -71.10592034331029,
+              42.345017117117074
+            ],
+            [
+              -71.11810315140882,
+              42.345017117117074
+            ],
+            [
+              -71.11810315140882,
+              42.33600810810807
+            ],
+            [
+              -71.10592034331029,
+              42.33600810810807
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 137,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.06239033039498823,
+        "cheeger_rank": 64,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 19.999999999999996,
+        "cooling_sink_resistance_proxy": 80.0,
+        "cooling_access_class": "very_low",
+        "low_cooling_access": true,
+        "street_intervention_signal": 80.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.09373753521176,
+              42.26393603603602
+            ],
+            [
+              -71.09373753521176,
+              42.27294504504503
+            ],
+            [
+              -71.10592034331029,
+              42.27294504504503
+            ],
+            [
+              -71.10592034331029,
+              42.26393603603602
+            ],
+            [
+              -71.09373753521176,
+              42.26393603603602
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 138,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.05228101876638687,
+        "cheeger_rank": 83,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.09373753521176,
+              42.27294504504503
+            ],
+            [
+              -71.09373753521176,
+              42.28195405405403
+            ],
+            [
+              -71.10592034331029,
+              42.28195405405403
+            ],
+            [
+              -71.10592034331029,
+              42.27294504504503
+            ],
+            [
+              -71.09373753521176,
+              42.27294504504503
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 139,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.0406261843990486,
+        "cheeger_rank": 104,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.09373753521176,
+              42.28195405405403
+            ],
+            [
+              -71.09373753521176,
+              42.29096306306304
+            ],
+            [
+              -71.10592034331029,
+              42.29096306306304
+            ],
+            [
+              -71.10592034331029,
+              42.28195405405403
+            ],
+            [
+              -71.09373753521176,
+              42.28195405405403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 140,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.027770330477007023,
+        "cheeger_rank": 121,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.09373753521176,
+              42.29096306306304
+            ],
+            [
+              -71.09373753521176,
+              42.299972072072045
+            ],
+            [
+              -71.10592034331029,
+              42.299972072072045
+            ],
+            [
+              -71.10592034331029,
+              42.29096306306304
+            ],
+            [
+              -71.09373753521176,
+              42.29096306306304
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 141,
+        "cheeger_side": "left",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": -0.014093493188823969,
+        "cheeger_rank": 138,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": true,
+        "cooling_access_score": 100.0,
+        "cooling_sink_resistance_proxy": 0.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 0.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.09373753521176,
+              42.299972072072045
+            ],
+            [
+              -71.09373753521176,
+              42.30898108108105
+            ],
+            [
+              -71.10592034331029,
+              42.30898108108105
+            ],
+            [
+              -71.10592034331029,
+              42.299972072072045
+            ],
+            [
+              -71.09373753521176,
+              42.299972072072045
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 142,
+        "cheeger_side": "right",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": 7.001060630209953e-16,
+        "cheeger_rank": 162,
+        "cheeger_priority": 36.214599208171826,
+        "cheeger_priority_class": "moderate",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 36.214599208171826
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.09373753521176,
+              42.30898108108105
+            ],
+            [
+              -71.09373753521176,
+              42.317990090090056
+            ],
+            [
+              -71.10592034331029,
+              42.317990090090056
+            ],
+            [
+              -71.10592034331029,
+              42.30898108108105
+            ],
+            [
+              -71.09373753521176,
+              42.30898108108105
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 143,
+        "cheeger_side": "right",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": 0.014093493188825378,
+        "cheeger_rank": 185,
+        "cheeger_priority": 79.0,
+        "cheeger_priority_class": "critical",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 79.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.09373753521176,
+              42.317990090090056
+            ],
+            [
+              -71.09373753521176,
+              42.32699909909906
+            ],
+            [
+              -71.10592034331029,
+              42.32699909909906
+            ],
+            [
+              -71.10592034331029,
+              42.317990090090056
+            ],
+            [
+              -71.09373753521176,
+              42.317990090090056
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 144,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.027770330477008304,
+        "cheeger_rank": 202,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.09373753521176,
+              42.32699909909906
+            ],
+            [
+              -71.09373753521176,
+              42.33600810810807
+            ],
+            [
+              -71.10592034331029,
+              42.33600810810807
+            ],
+            [
+              -71.10592034331029,
+              42.32699909909906
+            ],
+            [
+              -71.09373753521176,
+              42.32699909909906
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 145,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.04062618439904981,
+        "cheeger_rank": 219,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.09373753521176,
+              42.33600810810807
+            ],
+            [
+              -71.09373753521176,
+              42.345017117117074
+            ],
+            [
+              -71.10592034331029,
+              42.345017117117074
+            ],
+            [
+              -71.10592034331029,
+              42.33600810810807
+            ],
+            [
+              -71.09373753521176,
+              42.33600810810807
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 146,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.05228101876638795,
+        "cheeger_rank": 240,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.09373753521176,
+              42.345017117117074
+            ],
+            [
+              -71.09373753521176,
+              42.35402612612608
+            ],
+            [
+              -71.10592034331029,
+              42.35402612612608
+            ],
+            [
+              -71.10592034331029,
+              42.345017117117074
+            ],
+            [
+              -71.09373753521176,
+              42.345017117117074
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 157,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.05228523536378536,
+        "cheeger_rank": 81,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.08155472711323,
+              42.27294504504503
+            ],
+            [
+              -71.08155472711323,
+              42.28195405405403
+            ],
+            [
+              -71.09373753521176,
+              42.28195405405403
+            ],
+            [
+              -71.09373753521176,
+              42.27294504504503
+            ],
+            [
+              -71.08155472711323,
+              42.27294504504503
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 158,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.04062944367347953,
+        "cheeger_rank": 102,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.08155472711323,
+              42.28195405405403
+            ],
+            [
+              -71.08155472711323,
+              42.29096306306304
+            ],
+            [
+              -71.09373753521176,
+              42.29096306306304
+            ],
+            [
+              -71.09373753521176,
+              42.28195405405403
+            ],
+            [
+              -71.08155472711323,
+              42.28195405405403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 159,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.02777254966355916,
+        "cheeger_rank": 119,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.08155472711323,
+              42.29096306306304
+            ],
+            [
+              -71.08155472711323,
+              42.299972072072045
+            ],
+            [
+              -71.09373753521176,
+              42.299972072072045
+            ],
+            [
+              -71.09373753521176,
+              42.29096306306304
+            ],
+            [
+              -71.08155472711323,
+              42.29096306306304
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 160,
+        "cheeger_side": "left",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": -0.014094616754772669,
+        "cheeger_rank": 136,
+        "cheeger_priority": 36.606965508636414,
+        "cheeger_priority_class": "moderate",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 36.606965508636414
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.08155472711323,
+              42.299972072072045
+            ],
+            [
+              -71.08155472711323,
+              42.30898108108105
+            ],
+            [
+              -71.09373753521176,
+              42.30898108108105
+            ],
+            [
+              -71.09373753521176,
+              42.299972072072045
+            ],
+            [
+              -71.08155472711323,
+              42.299972072072045
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 161,
+        "cheeger_side": "left",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": 1.6001072618938428e-16,
+        "cheeger_rank": 161,
+        "cheeger_priority": 30.58460708744733,
+        "cheeger_priority_class": "moderate",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 30.58460708744733
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.08155472711323,
+              42.30898108108105
+            ],
+            [
+              -71.08155472711323,
+              42.317990090090056
+            ],
+            [
+              -71.09373753521176,
+              42.317990090090056
+            ],
+            [
+              -71.09373753521176,
+              42.30898108108105
+            ],
+            [
+              -71.08155472711323,
+              42.30898108108105
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 162,
+        "cheeger_side": "right",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": 0.014094616754772967,
+        "cheeger_rank": 186,
+        "cheeger_priority": 42.16506649332384,
+        "cheeger_priority_class": "moderate",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 42.16506649332384
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.08155472711323,
+              42.317990090090056
+            ],
+            [
+              -71.08155472711323,
+              42.32699909909906
+            ],
+            [
+              -71.09373753521176,
+              42.32699909909906
+            ],
+            [
+              -71.09373753521176,
+              42.317990090090056
+            ],
+            [
+              -71.08155472711323,
+              42.317990090090056
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 163,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.027772549663559312,
+        "cheeger_rank": 203,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.08155472711323,
+              42.32699909909906
+            ],
+            [
+              -71.08155472711323,
+              42.33600810810807
+            ],
+            [
+              -71.09373753521176,
+              42.33600810810807
+            ],
+            [
+              -71.09373753521176,
+              42.32699909909906
+            ],
+            [
+              -71.08155472711323,
+              42.32699909909906
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 164,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.0406294436734796,
+        "cheeger_rank": 220,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.08155472711323,
+              42.33600810810807
+            ],
+            [
+              -71.08155472711323,
+              42.345017117117074
+            ],
+            [
+              -71.09373753521176,
+              42.345017117117074
+            ],
+            [
+              -71.09373753521176,
+              42.33600810810807
+            ],
+            [
+              -71.08155472711323,
+              42.33600810810807
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 165,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.052285235363785314,
+        "cheeger_rank": 241,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.08155472711323,
+              42.345017117117074
+            ],
+            [
+              -71.08155472711323,
+              42.35402612612608
+            ],
+            [
+              -71.09373753521176,
+              42.35402612612608
+            ],
+            [
+              -71.09373753521176,
+              42.345017117117074
+            ],
+            [
+              -71.08155472711323,
+              42.345017117117074
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 176,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.05228101876638777,
+        "cheeger_rank": 82,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.0693719190147,
+              42.27294504504503
+            ],
+            [
+              -71.0693719190147,
+              42.28195405405403
+            ],
+            [
+              -71.08155472711323,
+              42.28195405405403
+            ],
+            [
+              -71.08155472711323,
+              42.27294504504503
+            ],
+            [
+              -71.0693719190147,
+              42.27294504504503
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 177,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.040626184399049615,
+        "cheeger_rank": 103,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.0693719190147,
+              42.28195405405403
+            ],
+            [
+              -71.0693719190147,
+              42.29096306306304
+            ],
+            [
+              -71.08155472711323,
+              42.29096306306304
+            ],
+            [
+              -71.08155472711323,
+              42.28195405405403
+            ],
+            [
+              -71.0693719190147,
+              42.28195405405403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 178,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.02777033047700803,
+        "cheeger_rank": 120,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.0693719190147,
+              42.29096306306304
+            ],
+            [
+              -71.0693719190147,
+              42.299972072072045
+            ],
+            [
+              -71.08155472711323,
+              42.299972072072045
+            ],
+            [
+              -71.08155472711323,
+              42.29096306306304
+            ],
+            [
+              -71.0693719190147,
+              42.29096306306304
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 179,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.014093493188825072,
+        "cheeger_rank": 137,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.0693719190147,
+              42.299972072072045
+            ],
+            [
+              -71.0693719190147,
+              42.30898108108105
+            ],
+            [
+              -71.08155472711323,
+              42.30898108108105
+            ],
+            [
+              -71.08155472711323,
+              42.299972072072045
+            ],
+            [
+              -71.0693719190147,
+              42.299972072072045
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 180,
+        "cheeger_side": "left",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": -4.1480744874559746e-16,
+        "cheeger_rank": 160,
+        "cheeger_priority": 39.83461179217724,
+        "cheeger_priority_class": "moderate",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.0693719190147,
+              42.30898108108105
+            ],
+            [
+              -71.0693719190147,
+              42.317990090090056
+            ],
+            [
+              -71.08155472711323,
+              42.317990090090056
+            ],
+            [
+              -71.08155472711323,
+              42.30898108108105
+            ],
+            [
+              -71.0693719190147,
+              42.30898108108105
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 181,
+        "cheeger_side": "right",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": 0.014093493188824226,
+        "cheeger_rank": 184,
+        "cheeger_priority": 45.184940377446594,
+        "cheeger_priority_class": "high",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 45.184940377446594
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.0693719190147,
+              42.317990090090056
+            ],
+            [
+              -71.0693719190147,
+              42.32699909909906
+            ],
+            [
+              -71.08155472711323,
+              42.32699909909906
+            ],
+            [
+              -71.08155472711323,
+              42.317990090090056
+            ],
+            [
+              -71.0693719190147,
+              42.317990090090056
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 182,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.027770330477007138,
+        "cheeger_rank": 201,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.0693719190147,
+              42.32699909909906
+            ],
+            [
+              -71.0693719190147,
+              42.33600810810807
+            ],
+            [
+              -71.08155472711323,
+              42.33600810810807
+            ],
+            [
+              -71.08155472711323,
+              42.32699909909906
+            ],
+            [
+              -71.0693719190147,
+              42.32699909909906
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 183,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.04062618439904857,
+        "cheeger_rank": 218,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.0693719190147,
+              42.33600810810807
+            ],
+            [
+              -71.0693719190147,
+              42.345017117117074
+            ],
+            [
+              -71.08155472711323,
+              42.345017117117074
+            ],
+            [
+              -71.08155472711323,
+              42.33600810810807
+            ],
+            [
+              -71.0693719190147,
+              42.33600810810807
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 184,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.05228101876638654,
+        "cheeger_rank": 239,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.0693719190147,
+              42.345017117117074
+            ],
+            [
+              -71.0693719190147,
+              42.35402612612608
+            ],
+            [
+              -71.08155472711323,
+              42.35402612612608
+            ],
+            [
+              -71.08155472711323,
+              42.345017117117074
+            ],
+            [
+              -71.0693719190147,
+              42.345017117117074
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 188,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.08073720120441154,
+        "cheeger_rank": 320,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.0693719190147,
+              42.3810531531531
+            ],
+            [
+              -71.0693719190147,
+              42.3900621621621
+            ],
+            [
+              -71.08155472711323,
+              42.3900621621621
+            ],
+            [
+              -71.08155472711323,
+              42.3810531531531
+            ],
+            [
+              -71.0693719190147,
+              42.3810531531531
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 195,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.052268385576858284,
+        "cheeger_rank": 84,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.05718911091617,
+              42.27294504504503
+            ],
+            [
+              -71.05718911091617,
+              42.28195405405403
+            ],
+            [
+              -71.0693719190147,
+              42.28195405405403
+            ],
+            [
+              -71.0693719190147,
+              42.27294504504503
+            ],
+            [
+              -71.05718911091617,
+              42.27294504504503
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 196,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.04061642150389456,
+        "cheeger_rank": 105,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.05718911091617,
+              42.28195405405403
+            ],
+            [
+              -71.05718911091617,
+              42.29096306306304
+            ],
+            [
+              -71.0693719190147,
+              42.29096306306304
+            ],
+            [
+              -71.0693719190147,
+              42.28195405405403
+            ],
+            [
+              -71.05718911091617,
+              42.28195405405403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 197,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.02776368370283708,
+        "cheeger_rank": 122,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.05718911091617,
+              42.29096306306304
+            ],
+            [
+              -71.05718911091617,
+              42.299972072072045
+            ],
+            [
+              -71.0693719190147,
+              42.299972072072045
+            ],
+            [
+              -71.0693719190147,
+              42.29096306306304
+            ],
+            [
+              -71.05718911091617,
+              42.29096306306304
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 198,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.014090128051467202,
+        "cheeger_rank": 139,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.05718911091617,
+              42.299972072072045
+            ],
+            [
+              -71.05718911091617,
+              42.30898108108105
+            ],
+            [
+              -71.0693719190147,
+              42.30898108108105
+            ],
+            [
+              -71.0693719190147,
+              42.299972072072045
+            ],
+            [
+              -71.05718911091617,
+              42.299972072072045
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 199,
+        "cheeger_side": "left",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": -9.14358673535858e-16,
+        "cheeger_rank": 159,
+        "cheeger_priority": 41.945955455962945,
+        "cheeger_priority_class": "moderate",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 41.945955455962945
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.05718911091617,
+              42.30898108108105
+            ],
+            [
+              -71.05718911091617,
+              42.317990090090056
+            ],
+            [
+              -71.0693719190147,
+              42.317990090090056
+            ],
+            [
+              -71.0693719190147,
+              42.30898108108105
+            ],
+            [
+              -71.05718911091617,
+              42.30898108108105
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 200,
+        "cheeger_side": "right",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": 0.014090128051465336,
+        "cheeger_rank": 182,
+        "cheeger_priority": 39.35824218253352,
+        "cheeger_priority_class": "moderate",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.05718911091617,
+              42.317990090090056
+            ],
+            [
+              -71.05718911091617,
+              42.32699909909906
+            ],
+            [
+              -71.0693719190147,
+              42.32699909909906
+            ],
+            [
+              -71.0693719190147,
+              42.317990090090056
+            ],
+            [
+              -71.05718911091617,
+              42.317990090090056
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 201,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.02776368370283513,
+        "cheeger_rank": 199,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 40.0,
+        "cooling_sink_resistance_proxy": 60.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 60.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.05718911091617,
+              42.32699909909906
+            ],
+            [
+              -71.05718911091617,
+              42.33600810810807
+            ],
+            [
+              -71.0693719190147,
+              42.33600810810807
+            ],
+            [
+              -71.0693719190147,
+              42.32699909909906
+            ],
+            [
+              -71.05718911091617,
+              42.32699909909906
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 202,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.040616421503892504,
+        "cheeger_rank": 216,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.05718911091617,
+              42.33600810810807
+            ],
+            [
+              -71.05718911091617,
+              42.345017117117074
+            ],
+            [
+              -71.0693719190147,
+              42.345017117117074
+            ],
+            [
+              -71.0693719190147,
+              42.33600810810807
+            ],
+            [
+              -71.05718911091617,
+              42.33600810810807
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 203,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.05226838557685611,
+        "cheeger_rank": 237,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.05718911091617,
+              42.345017117117074
+            ],
+            [
+              -71.05718911091617,
+              42.35402612612608
+            ],
+            [
+              -71.0693719190147,
+              42.35402612612608
+            ],
+            [
+              -71.0693719190147,
+              42.345017117117074
+            ],
+            [
+              -71.05718911091617,
+              42.345017117117074
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 204,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.062375153073166816,
+        "cheeger_rank": 256,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": true,
+        "cooling_access_score": 100.0,
+        "cooling_sink_resistance_proxy": 0.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 0.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.05718911091617,
+              42.35402612612608
+            ],
+            [
+              -71.05718911091617,
+              42.363035135135085
+            ],
+            [
+              -71.0693719190147,
+              42.363035135135085
+            ],
+            [
+              -71.0693719190147,
+              42.35402612612608
+            ],
+            [
+              -71.05718911091617,
+              42.35402612612608
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 205,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.07063802231638422,
+        "cheeger_rank": 288,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": true,
+        "cooling_access_score": 100.0,
+        "cooling_sink_resistance_proxy": 0.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 0.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.05718911091617,
+              42.363035135135085
+            ],
+            [
+              -71.05718911091617,
+              42.37204414414409
+            ],
+            [
+              -71.0693719190147,
+              42.37204414414409
+            ],
+            [
+              -71.0693719190147,
+              42.363035135135085
+            ],
+            [
+              -71.05718911091617,
+              42.363035135135085
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 206,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.07681283796277263,
+        "cheeger_rank": 303,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": true,
+        "cooling_access_score": 100.0,
+        "cooling_sink_resistance_proxy": 0.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 0.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.05718911091617,
+              42.37204414414409
+            ],
+            [
+              -71.05718911091617,
+              42.3810531531531
+            ],
+            [
+              -71.0693719190147,
+              42.3810531531531
+            ],
+            [
+              -71.0693719190147,
+              42.37204414414409
+            ],
+            [
+              -71.05718911091617,
+              42.37204414414409
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 207,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.08071718712428456,
+        "cheeger_rank": 318,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.05718911091617,
+              42.3810531531531
+            ],
+            [
+              -71.05718911091617,
+              42.3900621621621
+            ],
+            [
+              -71.0693719190147,
+              42.3900621621621
+            ],
+            [
+              -71.0693719190147,
+              42.3810531531531
+            ],
+            [
+              -71.05718911091617,
+              42.3810531531531
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 215,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.04060020154710712,
+        "cheeger_rank": 107,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": true,
+        "cooling_access_score": 100.0,
+        "cooling_sink_resistance_proxy": 0.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 0.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.04500630281764,
+              42.28195405405403
+            ],
+            [
+              -71.04500630281764,
+              42.29096306306304
+            ],
+            [
+              -71.05718911091617,
+              42.29096306306304
+            ],
+            [
+              -71.05718911091617,
+              42.28195405405403
+            ],
+            [
+              -71.04500630281764,
+              42.28195405405403
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 216,
+        "cheeger_side": "left",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": -0.027752642175766156,
+        "cheeger_rank": 124,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": true,
+        "cooling_access_score": 100.0,
+        "cooling_sink_resistance_proxy": 0.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 0.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.04500630281764,
+              42.29096306306304
+            ],
+            [
+              -71.04500630281764,
+              42.299972072072045
+            ],
+            [
+              -71.05718911091617,
+              42.299972072072045
+            ],
+            [
+              -71.05718911091617,
+              42.29096306306304
+            ],
+            [
+              -71.04500630281764,
+              42.29096306306304
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 218,
+        "cheeger_side": "left",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": -1.4229721482879187e-15,
+        "cheeger_rank": 158,
+        "cheeger_priority": 34.228565288579084,
+        "cheeger_priority_class": "moderate",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 34.228565288579084
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.04500630281764,
+              42.30898108108105
+            ],
+            [
+              -71.04500630281764,
+              42.317990090090056
+            ],
+            [
+              -71.05718911091617,
+              42.317990090090056
+            ],
+            [
+              -71.05718911091617,
+              42.30898108108105
+            ],
+            [
+              -71.04500630281764,
+              42.30898108108105
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 219,
+        "cheeger_side": "right",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": 0.01408453805655448,
+        "cheeger_rank": 180,
+        "cheeger_priority": 39.78380456178788,
+        "cheeger_priority_class": "moderate",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.04500630281764,
+              42.317990090090056
+            ],
+            [
+              -71.04500630281764,
+              42.32699909909906
+            ],
+            [
+              -71.05718911091617,
+              42.32699909909906
+            ],
+            [
+              -71.05718911091617,
+              42.317990090090056
+            ],
+            [
+              -71.04500630281764,
+              42.317990090090056
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 220,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.027752642175763217,
+        "cheeger_rank": 197,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.04500630281764,
+              42.32699909909906
+            ],
+            [
+              -71.04500630281764,
+              42.33600810810807
+            ],
+            [
+              -71.05718911091617,
+              42.33600810810807
+            ],
+            [
+              -71.05718911091617,
+              42.32699909909906
+            ],
+            [
+              -71.04500630281764,
+              42.32699909909906
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 221,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.04060020154710409,
+        "cheeger_rank": 214,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.04500630281764,
+              42.33600810810807
+            ],
+            [
+              -71.04500630281764,
+              42.345017117117074
+            ],
+            [
+              -71.05718911091617,
+              42.345017117117074
+            ],
+            [
+              -71.05718911091617,
+              42.33600810810807
+            ],
+            [
+              -71.04500630281764,
+              42.33600810810807
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 222,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.05224738942354661,
+        "cheeger_rank": 235,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.04500630281764,
+              42.345017117117074
+            ],
+            [
+              -71.04500630281764,
+              42.35402612612608
+            ],
+            [
+              -71.05718911091617,
+              42.35402612612608
+            ],
+            [
+              -71.05718911091617,
+              42.345017117117074
+            ],
+            [
+              -71.04500630281764,
+              42.345017117117074
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 223,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.062349909988085886,
+        "cheeger_rank": 254,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.04500630281764,
+              42.35402612612608
+            ],
+            [
+              -71.04500630281764,
+              42.363035135135085
+            ],
+            [
+              -71.05718911091617,
+              42.363035135135085
+            ],
+            [
+              -71.05718911091617,
+              42.35402612612608
+            ],
+            [
+              -71.04500630281764,
+              42.35402612612608
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 224,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.0706091949440491,
+        "cheeger_rank": 286,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.04500630281764,
+              42.363035135135085
+            ],
+            [
+              -71.04500630281764,
+              42.37204414414409
+            ],
+            [
+              -71.05718911091617,
+              42.37204414414409
+            ],
+            [
+              -71.05718911091617,
+              42.363035135135085
+            ],
+            [
+              -71.04500630281764,
+              42.363035135135085
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 225,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.07678123600567667,
+        "cheeger_rank": 301,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": true,
+        "cooling_access_score": 100.0,
+        "cooling_sink_resistance_proxy": 0.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 0.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.04500630281764,
+              42.37204414414409
+            ],
+            [
+              -71.04500630281764,
+              42.3810531531531
+            ],
+            [
+              -71.05718911091617,
+              42.3810531531531
+            ],
+            [
+              -71.05718911091617,
+              42.37204414414409
+            ],
+            [
+              -71.04500630281764,
+              42.37204414414409
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 237,
+        "cheeger_side": "left",
+        "cheeger_boundary": true,
+        "cheeger_fiedler": -1.809753830626193e-15,
+        "cheeger_rank": 157,
+        "cheeger_priority": 30.044028059138604,
+        "cheeger_priority_class": "moderate",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 30.044028059138604
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.03282349471911,
+              42.30898108108105
+            ],
+            [
+              -71.03282349471911,
+              42.317990090090056
+            ],
+            [
+              -71.04500630281764,
+              42.317990090090056
+            ],
+            [
+              -71.04500630281764,
+              42.30898108108105
+            ],
+            [
+              -71.03282349471911,
+              42.30898108108105
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 239,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.027737261351294607,
+        "cheeger_rank": 195,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.03282349471911,
+              42.32699909909906
+            ],
+            [
+              -71.03282349471911,
+              42.33600810810807
+            ],
+            [
+              -71.04500630281764,
+              42.33600810810807
+            ],
+            [
+              -71.04500630281764,
+              42.32699909909906
+            ],
+            [
+              -71.03282349471911,
+              42.32699909909906
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 240,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.040577606691803804,
+        "cheeger_rank": 212,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.03282349471911,
+              42.33600810810807
+            ],
+            [
+              -71.03282349471911,
+              42.345017117117074
+            ],
+            [
+              -71.04500630281764,
+              42.345017117117074
+            ],
+            [
+              -71.04500630281764,
+              42.33600810810807
+            ],
+            [
+              -71.03282349471911,
+              42.33600810810807
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 241,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.052218132229808846,
+        "cheeger_rank": 233,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.03282349471911,
+              42.345017117117074
+            ],
+            [
+              -71.03282349471911,
+              42.35402612612608
+            ],
+            [
+              -71.04500630281764,
+              42.35402612612608
+            ],
+            [
+              -71.04500630281764,
+              42.345017117117074
+            ],
+            [
+              -71.03282349471911,
+              42.345017117117074
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 243,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.07056891309766156,
+        "cheeger_rank": 284,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.03282349471911,
+              42.363035135135085
+            ],
+            [
+              -71.03282349471911,
+              42.37204414414409
+            ],
+            [
+              -71.04500630281764,
+              42.37204414414409
+            ],
+            [
+              -71.04500630281764,
+              42.363035135135085
+            ],
+            [
+              -71.03282349471911,
+              42.363035135135085
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 244,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.07673696426577278,
+        "cheeger_rank": 299,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.03282349471911,
+              42.37204414414409
+            ],
+            [
+              -71.03282349471911,
+              42.3810531531531
+            ],
+            [
+              -71.04500630281764,
+              42.3810531531531
+            ],
+            [
+              -71.04500630281764,
+              42.37204414414409
+            ],
+            [
+              -71.03282349471911,
+              42.37204414414409
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 259,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.040548756570656985,
+        "cheeger_rank": 210,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.02064068662058,
+              42.33600810810807
+            ],
+            [
+              -71.02064068662058,
+              42.345017117117074
+            ],
+            [
+              -71.03282349471911,
+              42.345017117117074
+            ],
+            [
+              -71.03282349471911,
+              42.33600810810807
+            ],
+            [
+              -71.02064068662058,
+              42.33600810810807
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 261,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.06226971992450515,
+        "cheeger_rank": 250,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.02064068662058,
+              42.35402612612608
+            ],
+            [
+              -71.02064068662058,
+              42.363035135135085
+            ],
+            [
+              -71.03282349471911,
+              42.363035135135085
+            ],
+            [
+              -71.03282349471911,
+              42.35402612612608
+            ],
+            [
+              -71.02064068662058,
+              42.35402612612608
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 262,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.07051732519153249,
+        "cheeger_rank": 282,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 60.0,
+        "cooling_sink_resistance_proxy": 40.0,
+        "cooling_access_class": "moderate",
+        "low_cooling_access": false,
+        "street_intervention_signal": 40.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.02064068662058,
+              42.363035135135085
+            ],
+            [
+              -71.02064068662058,
+              42.37204414414409
+            ],
+            [
+              -71.03282349471911,
+              42.37204414414409
+            ],
+            [
+              -71.03282349471911,
+              42.363035135135085
+            ],
+            [
+              -71.02064068662058,
+              42.363035135135085
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "cell_id": 263,
+        "cheeger_side": "right",
+        "cheeger_boundary": false,
+        "cheeger_fiedler": 0.07668002332259626,
+        "cheeger_rank": 297,
+        "cheeger_priority": 0.0,
+        "cheeger_priority_class": "not_boundary",
+        "cooling_sink": false,
+        "cooling_access_score": 80.0,
+        "cooling_sink_resistance_proxy": 20.0,
+        "cooling_access_class": "good",
+        "low_cooling_access": false,
+        "street_intervention_signal": 20.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.02064068662058,
+              42.37204414414409
+            ],
+            [
+              -71.02064068662058,
+              42.3810531531531
+            ],
+            [
+              -71.03282349471911,
+              42.3810531531531
+            ],
+            [
+              -71.03282349471911,
+              42.37204414414409
+            ],
+            [
+              -71.02064068662058,
+              42.37204414414409
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "clippedTo": "data/boston_boundary_precise.geojson"
+}

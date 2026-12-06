@@ -1,0 +1,74 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+~$*
+*.log
+.env*
+!.env.example
+bun.lock
+.vite/
+.venv/
+venv/
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+web/node_modules/
+web/dist/
+web/public/city-data/
+web/public/city-catalog.json
+web/.vite/
+web/.env.local
+web/.turbo/
+web/test-results/
+web/playwright-report/
+web/coverage/
+web/public/sw.js
+web/dev-dist/
+.aistudio/
+public/assets/
+site/
+data/runtime/
+
+# Local Earthdata credentials and remote-sensing download/intermediate products.
+# Promoted, tracked city assets remain visible and versioned; these rules only
+# keep machine-local candidates, raw derivatives, and processing experiments
+# out of the working-tree view.
+EARTHDATA_TOKEN
+data/cities/**/thermal/*_lst.npy
+data/cities/**/thermal/processed/
+data/cities/**/thermal/ecostress_candidate*/
+data/cities/**/thermal/thermal_coverage.geojson
+data/cities/**/overlays/*candidate*/
+# The NYC provenance contract cites this small audit manifest. Keep the
+# generated candidate payload ignored while versioning its verification record.
+!data/cities/new-york-city/overlays/componentwise_landsat_2024_candidate/
+data/cities/new-york-city/overlays/componentwise_landsat_2024_candidate/*
+!data/cities/new-york-city/overlays/componentwise_landsat_2024_candidate/overlay_candidate_metadata.json
+data/cities/**/overlays/componentwise_promotion_record.json
+data/cities/**/overlays/thermal_componentwise.geojson
+data/cities/**/overlays/legacy_pre_componentwise_*/
+data/cities/**/metadata/componentwise_overlay_candidates/
+
+# Local acquisition downloads are reproducible inputs, not deployable assets.
+# Keep inventories and promoted processing manifests/arrays trackable because
+# they are referenced by the artifact and runtime contracts.
+data/cities/**/thermal/**/*.hdf
+data/cities/**/thermal/**/*.tif
+data/cities/**/thermal/**/*_inventory.json
+data/cities/**/thermal/**/download_manifest*.json
+
+# Explicitly registered Houston review artifacts are deployment inputs.
+!data/cities/houston/thermal/landsat_summer_2024_scene_inventory.json
+!data/cities/houston/thermal/processed/
+data/cities/houston/thermal/processed/*
+!data/cities/houston/thermal/processed/landsat_summer_2024_multi_scene_candidate/
+data/cities/houston/thermal/processed/landsat_summer_2024_multi_scene_candidate/*
+!data/cities/houston/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_houston_median_composite_metadata.json
+!data/cities/houston/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_houston_median_composite_lst_celsius.npy
+!data/cities/houston/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_houston_median_composite_valid_scene_count.npy
+REAL_FIX_SUMMARY.md

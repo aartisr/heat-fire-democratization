@@ -1,0 +1,35 @@
+{
+  "cityId": "new-york-city",
+  "status": "approved",
+  "basedOn": "data/cities/new-york-city/metadata/componentwise_graph_readiness.json",
+  "decisionRequired": false,
+  "recommendedSafetyDefault": "component-wise",
+  "options": [
+    {
+      "id": "component-wise",
+      "label": "Analyze connected components separately",
+      "scientificMeaning": "Each QA-valid connected component receives its own graph and metrics; results are never interpreted as a citywide network without an explicit aggregation design.",
+      "minimumPixelsForPilot": 1000,
+      "coverageFractionFromCurrentDiagnostic": 0.9909092335300003,
+      "status": "approved"
+    },
+    {
+      "id": "citywide-with-gap-treatment",
+      "label": "Use a citywide graph after approved gap treatment",
+      "scientificMeaning": "Requires a documented, validated treatment for missing pixels that does not fabricate connectivity and must be tested for sensitivity.",
+      "status": "not_implemented"
+    }
+  ],
+  "prohibitedShortcuts": [
+    "Do not bridge components with virtual edges.",
+    "Do not fill QA-invalid thermal pixels solely to force connectivity.",
+    "Do not report lambda-two, Cheeger conductance, cooling access, or intervention rankings as citywide NYC values.",
+    "Do not treat component-level metrics as a single citywide ranking."
+  ],
+  "requiredReview": [
+    "Technical review approved: adjacency, minimum component size, and sensitivity design.",
+    "Local/domain review approved: component-level interpretation is meaningful for NYC geography.",
+    "Release review approved: UI must label component-level results and preserve the coverage caveat."
+  ],
+  "outputsPromoted": true
+}

@@ -1,0 +1,378 @@
+URBAN HEAT DEMOCRATIZATION
+DEMO GUIDE — SIMPLE WALKTHROUGH OF EVERY SCREEN
+======================================================================
+
+Purpose of this guide
+---------------------
+
+This guide explains the application in everyday language. It is written for
+residents, students, community groups, planners, researchers, and anyone who
+wants to understand urban heat without needing to be a climate scientist.
+
+The app follows one simple journey:
+
+    See the evidence -> understand the city -> compare choices ->
+    test ideas -> make a careful plan -> share the work
+
+The application is a decision-support and learning tool. Its maps, scores,
+scenarios, and experiments help people ask better questions. They do not
+replace field checks, professional engineering, public meetings, or community
+knowledge. A modeled cooling benefit is not a promise that a real project will
+cool a particular street by the same amount.
+
+QUICK START
+-----------
+
+1. Open Overview to understand the purpose of the project.
+2. Open Choose a path and select the explanation style that fits you.
+3. Open Cities and choose Boston, or start a new city boundary.
+4. Read the city evidence before opening Scenarios.
+5. Compare possible actions under a budget.
+6. Use the Mitigation lab or Robustness lab to learn how the models behave.
+7. Use My cooling plan for a privacy-first neighborhood starting point.
+8. Export the evidence and inspect Run history when you need a record.
+9. Use Collaborate to send local observations, questions, or ideas.
+
+HOW TO READ THE APP
+-------------------
+
+The left navigation is the main menu. The top part contains the core journey:
+Overview, Choose a path, Cities, and Scenarios. The lower part contains tools:
+Mitigation lab, My cooling plan, Evidence-to-Action Suite, Robustness lab,
+Exports, Run history, and Collaborate.
+
+Most screens use the same pattern:
+
+    What this screen is for -> What the evidence says -> What you can try next
+
+Look for labels such as "bundled," "modeled," "validated," and "missing."
+These labels tell you how strong or complete the supporting evidence is.
+
+SCREEN 1 — OVERVIEW
+Route: /
+Title: Make heat visible. Make action possible.
+------------------------------------------------------------------------
+
+What it is:
+The friendly starting page. It explains why urban heat matters and gives you
+several safe ways to begin.
+
+What you see:
+- A short explanation of the project.
+- The featured study city.
+- Links to the open research manuscript and learning library.
+- Clear answers to common urban-heat questions.
+- An invitation to participate carefully and locally.
+
+What to do:
+Start with a question, such as "Which neighborhoods have less cooling access?"
+Then choose Cities, Choose a path, or the featured city.
+
+In plain English:
+This screen tells you what the project does before asking you to use any
+technical tool.
+
+SCREEN 2 — CHOOSE A PATH
+Route: /modes
+Title: What brings you here today?
+------------------------------------------------------------------------
+
+What it is:
+A role-based starting point. The same evidence is explained differently for
+different people.
+
+Typical paths include community learning, planning, research, education, and
+technical analysis.
+
+What to do:
+Choose the card that best matches your goal. You can change your path later.
+
+In plain English:
+You do not have to learn the whole system at once. This screen helps you take
+the shortest useful route.
+
+SCREEN 3 — CITIES
+Route: /cities
+Title: Pick a city, or bring in a new boundary.
+------------------------------------------------------------------------
+
+What it is:
+The city catalog. It shows the places that are ready to explore and the places
+that can be added progressively.
+
+What you see:
+- Bundled study cities that open immediately.
+- Upload-first or custom city options.
+- Data-readiness information.
+- A city onboarding form for a boundary and local evidence.
+
+What to do:
+Choose a bundled city for the fastest demo. Use onboarding when you have a
+municipal boundary or want to prepare a new study area.
+
+In plain English:
+This is the map of where the app can work now and how a new city can join.
+
+SCREEN 4 — CITY DETAIL AND HEAT ATLAS
+Route: /cities/:cityId (for example, /cities/boston)
+------------------------------------------------------------------------
+
+What it is:
+The evidence page for one city. Boston is the main bundled study experience.
+
+What you see:
+- A city overview and data-readiness context.
+- A map with clearly named evidence layers.
+- Heat patterns, low-cooling-access areas, and possible bottlenecks.
+- Source notes, limitations, and links into scenario planning.
+
+What to do:
+Open the map layer controls one at a time. Select an area to read its details.
+Use the source and evidence notes before drawing a conclusion.
+
+In plain English:
+This screen answers: "What do we know about heat and cooling access in this
+city, and how certain are we?"
+
+SCREEN 5 — SCENARIOS
+Route: /scenarios
+Title: Compare possible cooling choices.
+------------------------------------------------------------------------
+
+What it is:
+A planning workspace for comparing actions under a chosen budget.
+
+What you can compare:
+- Tree canopy and vegetation.
+- Cool roofs and cooler materials.
+- Shade and cooling-access improvements.
+- Other interventions in the city catalog.
+
+What you see:
+- A city evidence map.
+- Budget controls.
+- Scenario cards and a comparison table.
+- Cost sources and evidence labels.
+- Modeled heat, equity, and resilience indicators.
+
+What to do:
+Choose a city and budget. Compare several packages instead of treating the
+first recommendation as a final answer. Read the scenario provenance and
+planner-validation sections.
+
+In plain English:
+This screen shows the trade-offs: what each package costs, what it is modeled
+to improve, and what evidence still needs checking.
+
+Important note:
+Scenario previews describe planning priorities and modeled differences. They
+are not measured causal cooling results or automatic construction decisions.
+
+SCREEN 6 — MITIGATION LAB
+Route: /mitigation-lab
+Title: Test a cooling idea on a small interactive map.
+------------------------------------------------------------------------
+
+What it is:
+A hands-on sandbox for placing or changing possible interventions.
+
+What you see:
+- A synthetic neighborhood or study grid.
+- A heatmap that changes as the scenario changes.
+- Quick controls for interventions.
+- An impact readout and an evidence drawer.
+
+What to do:
+Place an intervention, change the assumptions, and compare the result with the
+baseline. Open the evidence drawer to see what the calculation means.
+
+In plain English:
+This is a sketchbook for asking, "What might change if we improve cooling here?"
+
+Important note:
+The lab is useful for learning and prioritization. It does not prove that a
+specific tree, roof, or shade structure will produce the displayed result.
+
+SCREEN 7 — MY COOLING PLAN
+Route: /address-plan
+Title: Start with a neighborhood question.
+------------------------------------------------------------------------
+
+What it is:
+A privacy-first tool that turns a neighborhood or address-level question into
+a practical starting plan.
+
+What you see:
+- A place or neighborhood query.
+- Nearby heat and cooling-access signals.
+- Immediate safety and observation ideas.
+- Individual, household, and collective action steps.
+
+What to do:
+Use the smallest location description that answers your question. Read the
+limitations, then verify shade, sidewalks, safety, accessibility, cooling
+sites, and local conditions with people on the ground.
+
+In plain English:
+It helps turn a complex map into a short list of things to observe, ask, and do.
+
+SCREEN 8 — EVIDENCE-TO-ACTION SUITE
+Route: /solution-suite
+------------------------------------------------------------------------
+
+What it is:
+A collection of deeper tools for researchers, civic teams, and technical users.
+
+Tools include:
+- GIS API Playground: inspect and test geographic data requests.
+- OpenStreetMap / Overpass Playground: explore mapped infrastructure.
+- Sensor Validation Bench: compare modeled or satellite information with sensor
+  observations.
+- Spectral and graph tools: inspect networks, cuts, and connectivity.
+- Grant and policy brief generator: turn selected evidence into a draft brief.
+- Contribution tools: prepare improvements or upstream code ideas.
+
+What to do:
+Choose one bench for one question. Export or record the inputs and assumptions
+so another person can repeat the work.
+
+In plain English:
+This is the workshop behind the simpler public-facing screens.
+
+SCREEN 9 — ROBUSTNESS LAB
+Route: /robustness
+Title: Change the assumptions. Watch the modeled network respond.
+------------------------------------------------------------------------
+
+What it is:
+A controlled experiment showing how a connected cooling landscape can become
+fragile when links are removed.
+
+What you can change:
+- The chance that a modeled connection remains available.
+- The number of alternate or redundant routes.
+- The number of simulation trials.
+
+What you see:
+- A simple network drawing.
+- A percolation curve.
+- Baseline versus alternate-route results.
+- A plain-language explanation of your experiment.
+
+In plain English:
+It asks, "If some connections fail, does another route keep the modeled area
+connected to a cooling hub?"
+
+Important note:
+The district is synthetic. The method and reference data are real project
+inputs, but the result is not a failure forecast and does not prove walkability,
+public access, safety, or a person's ability to reach cooling.
+
+SCREEN 10 — EXPORTS
+Route: /exports
+Title: Take the evidence with you.
+------------------------------------------------------------------------
+
+What it is:
+The download and artifact-checking page.
+
+What you see:
+- Available city packages.
+- GeoJSON and map artifacts.
+- Scenario summaries and data tables.
+- Spectral or graph artifacts where available.
+- Validation status such as validated, exists only, or missing.
+
+What to do:
+Select a package, inspect its status, and download the files you need. Keep
+the package name, date, and assumptions with anything you share.
+
+In plain English:
+This screen makes the work portable and inspectable outside the app.
+
+SCREEN 11 — RUN HISTORY
+Route: /runs
+Title: Track analysis jobs and the evidence trail.
+------------------------------------------------------------------------
+
+What it is:
+A record of analyses that have been queued or completed.
+
+What you see:
+- Run status and timestamps.
+- The city and scenario used.
+- A registry snapshot.
+- Links to individual run details.
+
+What to do:
+Open a run before citing it. Confirm that it finished and that the inputs are
+the ones you intended.
+
+In plain English:
+This is the app's notebook for remembering what was done.
+
+SCREEN 12 — RUN DETAIL
+Route: /runs/:runId
+------------------------------------------------------------------------
+
+What it is:
+The full record for one analysis run.
+
+What you see:
+- Run metadata.
+- Study notes and assumptions.
+- Logs or status information.
+- Attached artifacts.
+
+What to do:
+Use this page when you need to reproduce, review, or explain one result.
+
+In plain English:
+Run History is the index; Run Detail is the evidence folder for one result.
+
+SCREEN 13 — COLLABORATE
+Route: /contact
+Title: Share local knowledge and join the work.
+------------------------------------------------------------------------
+
+What it is:
+The community and research collaboration page.
+
+What you can do:
+- Find mentors, scientists, and community stewards.
+- Send a community heat dispatch or evidence petition.
+- Share a local observation or a question.
+- Review research frontiers.
+- Find playbooks, checklists, and school-lab resources.
+
+In plain English:
+The app is stronger when residents and local organizations can correct,
+question, and improve the evidence.
+
+THE COMPLETE DEMO STORY
+-----------------------
+
+For a short live demonstration, use this order:
+
+1. Overview: explain the public purpose.
+2. Choose a path: select Community learning or Planning.
+3. Cities: open Boston.
+4. City detail: show one map layer and its source note.
+5. Scenarios: set a budget and compare two packages.
+6. Mitigation lab: change one intervention and read the impact explanation.
+7. Robustness lab: add a backup route and run the controlled experiment.
+8. My cooling plan: show how evidence becomes practical next steps.
+9. Exports: show the downloadable artifact and its validation label.
+10. Run History: open the run record.
+11. Collaborate: close by inviting local knowledge and review.
+
+ONE-SENTENCE SUMMARY
+--------------------
+
+Urban Heat Democratization helps people move from a clear question about heat,
+through transparent evidence and carefully labeled models, toward practical and
+community-reviewed cooling action.
+
+======================================================================
+END OF DEMO GUIDE
+======================================================================

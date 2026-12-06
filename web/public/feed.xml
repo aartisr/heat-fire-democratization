@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Urban Heat Democratization</title>
+  <id>https://urban-heat.ai-aarti.com/</id>
+  <updated>2026-11-26T00:00:00Z</updated>
+  <link href="https://urban-heat.ai-aarti.com/feed.xml" rel="self" type="application/atom+xml" />
+  <link href="https://urban-heat.ai-aarti.com/" rel="alternate" type="text/html" />
+  <entry>
+    <title>Open urban heat planning</title>
+    <id>https://urban-heat.ai-aarti.com/</id>
+    <link href="https://urban-heat.ai-aarti.com/" />
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>An open, public-interest platform for understanding urban heat, cooling access, and transparent mitigation scenarios.</summary>
+  </entry>
+  <entry>
+    <title>Cities and heat evidence</title>
+    <id>https://urban-heat.ai-aarti.com/cities</id>
+    <link href="https://urban-heat.ai-aarti.com/cities" />
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>Explore city heat evidence, data readiness, and transparent public-interest urban heat workflows.</summary>
+  </entry>
+  <entry>
+    <title>Boston urban heat study</title>
+    <id>https://urban-heat.ai-aarti.com/cities/boston</id>
+    <link href="https://urban-heat.ai-aarti.com/cities/boston" />
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>Inspect Boston urban heat and cooling-access evidence with source context, caveats, and transparent planning tools.</summary>
+  </entry>
+  <entry>
+    <title>Urban heat mitigation scenarios</title>
+    <id>https://urban-heat.ai-aarti.com/scenarios</id>
+    <link href="https://urban-heat.ai-aarti.com/scenarios" />
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>Explore transparent, cost-aware urban heat mitigation scenarios and their stated assumptions.</summary>
+  </entry>
+  <entry>
+    <title>Urban heat learning paths</title>
+    <id>https://urban-heat.ai-aarti.com/modes</id>
+    <link href="https://urban-heat.ai-aarti.com/modes" />
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>Choose an accessible learning and planning path for understanding local heat, evidence, and action.</summary>
+  </entry>
+  <entry>
+    <title>Urban heat data exports</title>
+    <id>https://urban-heat.ai-aarti.com/exports</id>
+    <link href="https://urban-heat.ai-aarti.com/exports" />
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>Access transparent urban heat planning exports and supporting evidence artifacts.</summary>
+  </entry>
+  <entry>
+    <title>Urban heat run history</title>
+    <id>https://urban-heat.ai-aarti.com/runs</id>
+    <link href="https://urban-heat.ai-aarti.com/runs" />
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>Review transparent urban heat workflow executions, artifacts, and logs.</summary>
+  </entry>
+  <entry>
+    <title>Urban heat robustness lab</title>
+    <id>https://urban-heat.ai-aarti.com/robustness</id>
+    <link href="https://urban-heat.ai-aarti.com/robustness" />
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>Explore a transparent synthetic demonstration of spectral, reliability, and percolation reasoning for urban heat planning.</summary>
+  </entry>
+  <entry>
+    <title>Interactive urban heat mitigation lab</title>
+    <id>https://urban-heat.ai-aarti.com/mitigation-lab</id>
+    <link href="https://urban-heat.ai-aarti.com/mitigation-lab" />
+    <updated>2026-11-26T00:00:00Z</updated>
+    <summary>Explore cooling interventions with a bounded browser priority field and separate graph metrics. Outputs are not local temperature forecasts.</summary>
+  </entry>
+  <entry>
+    <title>Address-level cooling action plan</title>
+    <id>https://urban-heat.ai-aarti.com/address-plan</id>
+    <link href="https://urban-heat.ai-aarti.com/address-plan" />
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>Build a privacy-first, evidence-bounded starting plan for heat safety, local observation, and collective cooling action.</summary>
+  </entry>
+  <entry>
+    <title>Urban heat solution suite and GIS tools</title>
+    <id>https://urban-heat.ai-aarti.com/solution-suite</id>
+    <link href="https://urban-heat.ai-aarti.com/solution-suite" />
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>Interactive GIS API playgrounds, OSM infrastructure query builders, sensor validation benches, and federal climate grant generators.</summary>
+  </entry>
+  <entry>
+    <title>Collaborate on urban heat action</title>
+    <id>https://urban-heat.ai-aarti.com/contact</id>
+    <link href="https://urban-heat.ai-aarti.com/contact" />
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>A clear path for communities, mentors, public partners, and researchers to contribute to accountable urban heat work.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,33 @@
+{
+  "landsat-summer-2024-median-composite": {
+    "enabled": true,
+    "source": "Observed-derived Landsat Collection 2 Level-2 surface-temperature multi-scene median composite",
+    "provider": "USGS/NASA via Microsoft Planetary Computer public mirror",
+    "sensor": "Landsat 8/9 OLI/TIRS",
+    "scene_ids": [
+      "LC08_L2SP_041036_20240815_02_T1",
+      "LC09_L2SP_041036_20240722_02_T1",
+      "LC09_L2SP_041036_20240620_02_T1"
+    ],
+    "captured_at": "2024-06-20/2024-08-15",
+    "resolution_m": 100,
+    "units": "degrees Celsius",
+    "bounds_wgs84": [-118.67146368397086, 33.69888468004738, -118.1499580537645, 34.341186877319984],
+    "coverageFraction": 0.997654346228443,
+    "file": "data/cities/los-angeles/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_los-angeles_median_composite_lst_celsius.npy",
+    "displayFile": "data/cities/los-angeles/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_los-angeles_median_composite_lst_celsius.npy",
+    "validSceneCountFile": "data/cities/los-angeles/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_los-angeles_median_composite_valid_scene_count.npy",
+    "metadataFile": "data/cities/los-angeles/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_los-angeles_median_composite_metadata.json",
+    "inventoryFile": "data/cities/los-angeles/thermal/landsat_summer_2024_scene_inventory.json",
+    "truthStatus": "observed_derived_composite",
+    "outputsPromoted": true,
+    "citywide": false,
+    "promotionException": "99.765% of the registered municipal boundary has valid observed-derived composite coverage; remaining QA-invalid gaps are preserved as unavailable. Graph metrics remain component-wise and local/domain review is required for high-stakes planning use.",
+    "limitations": [
+      "Land-surface temperature is not near-surface air temperature or personal exposure.",
+      "The composite combines three daytime acquisitions from June through August 2024; it is not a seasonal or citywide exposure estimate.",
+      "QA-invalid pixels remain unavailable; the reported coverage is measured inside the verified municipal boundary.",
+      "Spectral bottleneck, cooling-access, and action-readiness layers are promoted for component-wise investigation only; they are not a citywide ranking or approved project recommendation."
+    ]
+  }
+}

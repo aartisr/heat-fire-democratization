@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "cityId": "houston",
+  "releaseStatus": "promoted_with_modeled_cell_exception",
+  "truthStatus": "observed_plus_modeled",
+  "retrievedAt": "2026-12-04",
+  "sources": [
+    {
+      "id": "houston-modis-modeled-citywide-2023-2025-candidate",
+      "role": "modeled_citywide_thermal_candidate",
+      "provider": "NASA MODIS Terra+Aqua observed grid plus validated spatial estimate",
+      "sourcePath": "data/cities/houston/thermal/processed/modis_terra_aqua_2023_2025_1km_citywide_candidate.npy",
+      "path": "data/cities/houston/thermal/processed/modis_modeled_citywide_candidate/modis_houston_2023_2025_1km_modeled_citywide_metadata.json",
+      "sha256": "2f54abfb0f67efe4b72fdc410195fd30017340925e3355fb5a31a3237b73146f",
+      "modeledMaskPath": "data/cities/houston/thermal/processed/modis_modeled_citywide_candidate/modis_houston_2023_2025_1km_modeled_citywide_modeled_mask.npy",
+      "uncertaintyPath": "data/cities/houston/thermal/processed/modis_modeled_citywide_candidate/modis_houston_2023_2025_1km_modeled_citywide_uncertainty_celsius.npy",
+      "componentDiagnosticPath": "data/cities/houston/metadata/modis_modeled_citywide_components.json",
+      "componentDiagnosticSha256": "a9450bd6e05e585ca495bf1c5a963bb66f738fcafb12f7da4d37d3615fc153a7",
+      "resolutionM": 1000,
+      "observedPixelCount": 2076,
+      "modeledPixelCount": 13,
+      "coverageFractionWithinBoundary": 1.0,
+      "validation": {"method": "10_percent_random_holdout_idw", "maeC": 0.3947763088062515, "rmseC": 0.5396740497699902, "p90AbsoluteErrorC": 0.8189897357394637},
+      "truthStatus": "observed_plus_modeled",
+      "outputsPromoted": true,
+      "promotionException": "13 cells are modeled by IDW and marked per cell; graph metrics remain component-wise.",
+      "citywide": true,
+      "limitations": [
+        "Only 13 missing municipal cells are modeled; observed MODIS cells remain unchanged.",
+        "Modeled values are spatial estimates, not observations, and carry an uncertainty raster.",
+        "The complete surface remains graph-disconnected across 11 components; scalar citywide graph metrics are not promoted."
+      ]
+    },
+    {
+      "id": "houston-modis-terra-aqua-2023-2025-citywide-grid-diagnostic",
+      "role": "citywide_grid_thermal_diagnostic_multi_year",
+      "provider": "NASA LP DAAC / MODIS Terra and Aqua",
+      "products": ["MOD11A2.061", "MYD11A2.061"],
+      "inventoryPaths": [
+        "data/cities/houston/thermal/modis_terra_2023_2025_granule_inventory.json",
+        "data/cities/houston/thermal/modis_aqua_2023_2025_granule_inventory.json"
+      ],
+      "inventorySha256": [
+        "dea4ba9b6c34353b4f215c798c3f925bafb9f3ec5f69a4868e489cd05df8daed",
+        "f380bd5e7615eba35f36e138a90cc6bac13d698fde93ed91dd66bfd2f7454315"
+      ],
+      "metadataPaths": [
+        "data/cities/houston/thermal/processed/modis_terra_2023_2025_1km_usable/modis_houston_summer_2024_1km_metadata.json",
+        "data/cities/houston/thermal/processed/modis_aqua_2023_2025_1km_usable/modis_houston_summer_2024_1km_metadata.json"
+      ],
+      "metadataSha256": [
+        "10cda7553cc72efe01a55c8520068fdcf80e5f23a801f3127316ec1947984ee2",
+        "57053379a51ee5b493ec0b4649688249d1478c2a53080ec01636371860da6d2a"
+      ],
+      "path": "data/cities/houston/metadata/modis_terra_aqua_2023_2025_1km_components.json",
+      "sha256": "8cec047ae4ac325151c4802d1fd849ff9c38da95f61017a621bcb915e3e61272",
+      "resolutionM": 1000,
+      "qaMode": "usable",
+      "coverageFractionWithinBoundary": 0.9937769267592149,
+      "noObservationCellCount": 13,
+      "componentCount": 12,
+      "largestConnectedComponentFractionOfValidPixels": 0.831888246628131,
+      "truthStatus": "observed_derived_diagnostic",
+      "outputsPromoted": false,
+      "citywide": false,
+      "limitations": [
+        "Three years of Terra+Aqua 8-day observations do not remove the same 13 no-observation municipal cells.",
+        "The observed grid remains disconnected and is not promoted to a citywide scalar graph.",
+        "No gaps are imputed; graph outputs remain component-wise pending an approved treatment."
+      ]
+    },
+    {
+      "id": "houston-modis-tera-aqua-summer-2024-citywide-grid-candidate",
+      "role": "citywide_grid_thermal_candidate",
+      "provider": "NASA LP DAAC / MODIS Terra and Aqua",
+      "products": ["MOD11A2.061", "MYD11A2.061"],
+      "inventoryPaths": [
+        "data/cities/houston/thermal/modis_terra_2024_summer_granule_inventory.json",
+        "data/cities/houston/thermal/modis_aqua_2024_summer_granule_inventory.json"
+      ],
+      "inventorySha256": [
+        "79fcdf5970073bbb2ac0b50daf137f25383db3e5a2f5d2732a0f0ccfd52a129d",
+        "90fd24235310f4915e2d9901a93075c594bfb8aacdb3960966a94ee0b455847c"
+      ],
+      "metadataPaths": [
+        "data/cities/houston/thermal/processed/modis_terra_summer_2024_1km_usable/modis_houston_summer_2024_1km_metadata.json",
+        "data/cities/houston/thermal/processed/modis_aqua_summer_2024_1km_usable/modis_houston_summer_2024_1km_metadata.json"
+      ],
+      "metadataSha256": [
+        "cea217b12a99f1d2d94aae39bec8d6adb691ef0e2f5074ceca347854a28ec4f8",
+        "e1ce1361c2cbf129648d47ec218e93d57b55b5c5b963126c2498cfe532967c6f"
+      ],
+      "path": "data/cities/houston/metadata/modis_terra_aqua_summer_2024_1km_components.json",
+      "sha256": "efc98ab03b0b8f68f8b8d59be5f76f1d90862414fd5769a4f590f4e18638f8ab",
+      "componentDiagnosticPath": "data/cities/houston/metadata/modis_terra_aqua_summer_2024_1km_components.json",
+      "componentDiagnosticSha256": "efc98ab03b0b8f68f8b8d59be5f76f1d90862414fd5769a4f590f4e18638f8ab",
+      "resolutionM": 1000,
+      "qaMode": "usable",
+      "coverageFractionWithinBoundary": 0.9937769267592149,
+      "noObservationCellCount": 13,
+      "componentCount": 12,
+      "largestConnectedComponentFractionOfValidPixels": 0.831888246628131,
+      "truthStatus": "observed_derived_citywide_grid_candidate",
+      "outputsPromoted": false,
+      "citywide": false,
+      "limitations": [
+        "This is a 1 km citywide grid candidate, not a Landsat/ECOSTRESS-resolution surface.",
+        "The usable QA class includes lower-confidence but valid observations; strict QA coverage is materially lower.",
+        "Thirteen grid cells have no observed value and remain unfilled.",
+        "The graph remains component-wise until missing-cell treatment and sensitivity are approved."
+      ]
+    },
+    {
+      "id": "houston-ecostress-summer-2024-inventory",
+      "role": "ecostress_granule_inventory",
+      "provider": "NASA LP DAAC / NASA JPL ECOSTRESS",
+      "sourceUrl": "https://cmr.earthdata.nasa.gov/search/granules.json",
+      "collection": "ECO_L2T_LSTE.002",
+      "observationWindow": "2024-06-01T00:00:00Z/2025-12-31T23:59:59Z",
+      "inventoryPath": "data/cities/houston/thermal/ecostress_summer_2024_granule_inventory.json",
+      "path": "data/cities/houston/thermal/ecostress_summer_2024_granule_inventory.json",
+      "sha256": "843c7931b6494ad151c11a5332d14869c1f745ca663e3e0425ae4eaafacbd3d3",
+      "granuleCount": 100,
+      "truthStatus": "observed_source_inventory",
+      "limitations": [
+        "Granule metadata is public; data assets require Earthdata authorization.",
+        "Inventory presence does not establish valid pixels inside the municipal boundary."
+      ]
+    },
+    {
+      "id": "houston-ecostress-20240601-candidate",
+      "role": "ecostress_thermal_candidate",
+      "provider": "NASA LP DAAC / NASA JPL ECOSTRESS",
+      "source": "ECO_L2T_LSTE.002",
+      "manifestPaths": [
+        "data/cities/houston/thermal/ecostress_candidate_20240601/download_manifest.json",
+        "data/cities/houston/thermal/ecostress_candidate_20240601/download_manifest_followup.json"
+      ],
+      "path": "data/cities/houston/thermal/ecostress_candidate_20240601/processed/ecostress_houston_candidate_metadata.json",
+      "sha256": "55bbb179819671cc50e2fca8093a63c2154fd21666a5014098b2ca15a8583dc5",
+      "componentDiagnosticPath": "data/cities/houston/metadata/ecostress_20240601_components.json",
+      "componentDiagnosticSha256": "99ca333e29e57b3a4bbfaa76552b1dc4fea36ec1be350777507e5b02130d907c",
+      "granuleCount": 9,
+      "coverageFractionWithinBoundary": 0.38701874083256205,
+      "componentCount": 175,
+      "largestConnectedComponentFractionOfValidPixels": 0.7435251053249534,
+      "truthStatus": "observed_derived_diagnostic",
+      "outputsPromoted": false,
+      "citywide": false,
+      "limitations": [
+        "Instantaneous ECOSTRESS land-surface temperature is not near-surface air temperature or personal exposure.",
+        "Strict QC, cloud, and water masks leave partial Houston coverage.",
+        "The candidate is not a citywide graph, ranking, exposure estimate, or intervention recommendation."
+      ]
+    },
+    {
+      "id": "houston-observed-landsat-ecostress-union-candidate",
+      "role": "observed_thermal_union_candidate",
+      "provider": "USGS/NASA Landsat plus NASA ECOSTRESS",
+      "landsatCandidateId": "houston-landsat-2023-2025-broad-coverage-candidate",
+      "ecostressCandidateId": "houston-ecostress-20240601-candidate",
+      "path": "data/cities/houston/thermal/processed/observed_union_ecostress_candidate/houston_observed_thermal_union_metadata.json",
+      "sha256": "cff8d20345659e3fdafaa09699fde7a0ea961a9fd943acc7e525eca3145d6db5",
+      "componentDiagnosticPath": "data/cities/houston/metadata/observed_union_ecostress_components.json",
+      "componentDiagnosticSha256": "aa11bc00bfdd0d5fb0dbc8f8feb1e09c0c05e3eb58d4b44aca0d9257d018266e",
+      "coverageFractionWithinBoundary": 0.9975943306392064,
+      "componentCount": 88,
+      "largestConnectedComponentFractionOfValidPixels": 0.8476252038864868,
+      "overlapDifferenceMeanC": 0.5395092964172363,
+      "truthStatus": "observed_derived_union",
+      "outputsPromoted": false,
+      "citywide": false,
+      "limitations": [
+        "The union increases observed coverage but does not repair disconnected QA-valid regions.",
+        "Different acquisition times, resolutions, and sensors remain encoded in source codes.",
+        "Graph overlays remain blocked pending harmonization, sensitivity, and local/domain review."
+      ]
+    },
+    {
+      "id": "houston-landsat-2023-2025-inventory",
+      "role": "landsat_scene_inventory",
+      "provider": "Microsoft Planetary Computer mirror of USGS/NASA Landsat Collection 2",
+      "sourceUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+      "collection": "landsat-c2-l2",
+      "observationWindow": "2023-01-01T00:00:00Z/2025-12-31T23:59:59Z",
+      "queryBboxWgs84": [-95.90974868044084, 29.53713329821071, -95.01642395628241, 30.110355600436367],
+      "inventoryPath": "data/cities/houston/thermal/landsat_2023_2025_scene_inventory.json",
+      "path": "data/cities/houston/thermal/landsat_2023_2025_scene_inventory.json",
+      "sha256": "872e67481f2fc276fbe0ba2e201238b5a673b8e088752a9adcf7394fe24f9fdf",
+      "sceneCount": 200,
+      "truthStatus": "observed_source_inventory",
+      "limitations": [
+        "An inventory identifies source scenes; it is not a processed thermal surface.",
+        "Cloud percentage is scene metadata and does not establish valid pixels inside the municipal boundary.",
+        "No Houston thermal layer is active until scene-level QA, coverage, processing, and provenance checks pass."
+      ]
+    },
+    {
+      "id": "houston-landsat-2023-2025-broad-coverage-candidate",
+      "role": "thermal_candidate_broad_coverage_diagnostic",
+      "provider": "USGS/NASA Landsat Collection 2 via Microsoft Planetary Computer public mirror",
+      "inventoryPath": "data/cities/houston/thermal/landsat_2023_2025_scene_inventory.json",
+      "boundaryPath": "data/cities/houston/boundary/municipal_boundary.geojson",
+      "metadataPath": "data/cities/houston/thermal/processed/landsat_2023_2025_broad_coverage_candidate/landsat_summer_houston_median_composite_metadata.json",
+      "arrayPath": "data/cities/houston/thermal/processed/landsat_2023_2025_broad_coverage_candidate/landsat_summer_houston_median_composite_lst_celsius.npy",
+      "validSceneCountPath": "data/cities/houston/thermal/processed/landsat_2023_2025_broad_coverage_candidate/landsat_summer_houston_median_composite_valid_scene_count.npy",
+      "path": "data/cities/houston/thermal/processed/landsat_2023_2025_broad_coverage_candidate/landsat_summer_houston_median_composite_metadata.json",
+      "sha256": "70b2f525347e836dfd8ad980c8d0d219d7713a7a135c0f8f5dfe65ba2a6212bc",
+      "componentDiagnosticPath": "data/cities/houston/metadata/landsat_2023_2025_broad_coverage_components.json",
+      "componentDiagnosticSha256": "c6591b0927f470db10dfac387a8d622aecbb117635bf866ef0412aff3a443bf1",
+      "sceneCount": 15,
+      "coverageFractionWithinBoundary": 0.9978609203985809,
+      "largestConnectedComponentFractionOfValidPixels": 0.8473096464610825,
+      "truthStatus": "observed_derived_diagnostic",
+      "outputsPromoted": false,
+      "citywide": false,
+      "limitations": [
+        "The additional scenes improve observed pixel coverage but do not produce one connected QA-valid surface.",
+        "QA-invalid pixels are not filled or bridged; the connected-component diagnostic remains material.",
+        "This candidate is not a citywide exposure estimate, graph, ranking, or intervention recommendation."
+      ]
+    },
+    {
+      "id": "houston-landsat-summer-2024-inventory",
+      "role": "landsat_scene_inventory",
+      "provider": "Microsoft Planetary Computer mirror of USGS/NASA Landsat Collection 2",
+      "sourceUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+      "collection": "landsat-c2-l2",
+      "observationWindow": "2024-06-01T00:00:00Z/2024-09-30T23:59:59Z",
+      "queryBboxWgs84": [-95.90974868044084, 29.53713329821071, -95.01642395628241, 30.110355600436367],
+      "inventoryPath": "data/cities/houston/thermal/landsat_summer_2024_scene_inventory.json",
+      "path": "data/cities/houston/thermal/landsat_summer_2024_scene_inventory.json",
+      "sha256": "37e67acfd9d7868d20368c2d1c3c2f68b37fbbd83a01b9c0987b9be27f51da1f",
+      "sceneCount": 50,
+      "lowCloudCandidateCountAt25Pct": 20,
+      "truthStatus": "observed_source_inventory",
+      "limitations": [
+        "An inventory identifies source scenes; it is not a processed thermal surface.",
+        "Cloud percentage is scene metadata and does not establish valid pixels inside the municipal boundary.",
+        "No Houston thermal layer is active until scene-level QA, coverage, processing, and provenance checks pass."
+      ]
+    },
+    {
+      "id": "houston-landsat-summer-2024-median-candidate",
+      "role": "thermal_candidate",
+      "provider": "USGS/NASA Landsat Collection 2 via Microsoft Planetary Computer public mirror",
+      "sourceUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/search",
+      "inventoryPath": "data/cities/houston/thermal/landsat_summer_2024_scene_inventory.json",
+      "boundaryPath": "data/cities/houston/boundary/municipal_boundary.geojson",
+      "metadataPath": "data/cities/houston/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_houston_median_composite_metadata.json",
+      "arrayPath": "data/cities/houston/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_houston_median_composite_lst_celsius.npy",
+      "validSceneCountPath": "data/cities/houston/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_houston_median_composite_valid_scene_count.npy",
+      "path": "data/cities/houston/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_houston_median_composite_metadata.json",
+      "sha256": "01b0e77d6d48808e86f21db80e924fa0def8128c47fb1e18aca2af0e4bb59770",
+      "sceneIds": [
+        "LC09_L2SP_025039_20240908_02_T1",
+        "LC08_L2SP_026039_20240907_02_T1",
+        "LC09_L2SP_025039_20240807_02_T1"
+      ],
+      "units": "degrees Celsius",
+      "coverageFractionWithinBoundary": 0.9968643086314871,
+      "truthStatus": "observed_derived_composite",
+      "outputsPromoted": false,
+      "limitations": [
+        "This is a three-scene daytime land-surface-temperature composite, not near-surface air temperature or personal exposure.",
+        "It is a review candidate and is not active in the city map until canonical thermal metadata, overlay contracts, and domain review gates pass.",
+        "The composite does not establish a citywide exposure conclusion or an intervention recommendation."
+      ]
+    },
+    {
+      "id": "houston-componentwise-overlay-candidates",
+      "role": "spectral_and_action_candidates",
+      "inputThermalCandidateId": "houston-landsat-summer-2024-median-candidate",
+      "boundaryPath": "data/cities/houston/boundary/municipal_boundary.geojson",
+      "candidateDirectory": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate",
+      "candidateMetadataPath": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/overlay_candidate_metadata.json",
+      "path": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/overlay_candidate_metadata.json",
+      "sha256": "e254c8a8eb0ef7952d88aef13e3bd20c7a4700d941ff52f50fe1c0d339f650ba",
+      "overlayPaths": {
+        "heatmap": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/heatmap_candidate.geojson",
+        "cheeger": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/cheeger_candidate.geojson",
+        "coolingAccess": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/cooling_candidate.geojson",
+        "fiedlerPartition": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/fiedler_partition_candidate.geojson",
+        "actionReadiness": "data/cities/houston/overlays/landsat_summer_2024_componentwise_candidate/action_readiness_candidate.geojson"
+      },
+      "spectralComponentCount": 5,
+      "heatmapCellCount": 5437,
+      "cheegerBoundaryCellCount": 354,
+      "truthStatus": "observed_derived_candidate",
+      "outputsPromoted": false,
+      "citywide": false,
+      "limitations": [
+        "The graph is analyzed component-wise; no disconnected components are bridged.",
+        "The reduction retains only conservative blocks whose source pixels are all QA-valid.",
+        "Cheeger, cooling-access, Fiedler, and action-readiness surfaces are review candidates, not approved sites, citywide rankings, or impact forecasts."
+      ]
+    },
+    {
+      "id": "houston-componentwise-sensitivity-review",
+      "role": "sensitivity_diagnostic",
+      "reportPath": "data/cities/houston/metadata/componentwise_sensitivity_review.json",
+      "path": "data/cities/houston/metadata/componentwise_sensitivity_review.json",
+      "sha256": "9d00df7d89919a6b446fb959fa582cf3ff472941d3553d351a0c39dcc81e80e9",
+      "testedMaxAnalyzedDimensions": [60, 80, 100],
+      "minimumPixels": 1000,
+      "stableForPromotion": false,
+      "truthStatus": "diagnostic",
+      "promotionBlocked": true,
+      "finding": "Component identities recur, but reduction size materially changes spectral subcomponent counts and cut metrics; no canonical graph scale is justified yet."
+    },
+    {
+      "id": "houston-componentwise-graph-policy",
+      "role": "graph_policy_draft",
+      "reportPath": "data/cities/houston/metadata/componentwise_graph_policy_draft.json",
+      "path": "data/cities/houston/metadata/componentwise_graph_policy_draft.json",
+      "sha256": "b8c1bbe7c0ba72cd536f52f01c74d80d4ff43944ed800c99010fa5cbd5811335",
+      "status": "draft_for_technical_and_local_review",
+      "recommendedSafetyDefault": "component-wise",
+      "decisionRequired": true,
+      "outputsPromoted": false
+    },
+    {
+      "id": "houston-landsat-summer-2024-coverage-diagnostic",
+      "role": "coverage_diagnostic",
+      "inventoryPath": "data/cities/houston/thermal/landsat_summer_2024_scene_inventory.json",
+      "boundaryPath": "data/cities/houston/boundary/municipal_boundary.geojson",
+      "diagnosticPath": "data/cities/houston/metadata/landsat_acquisition_window_scan.json",
+      "path": "data/cities/houston/metadata/landsat_acquisition_window_scan.json",
+      "sha256": "f7ab29bf1633e7d9ca16aa8bd211a7f5b495c7ae74d9c4fb0e582487ffc05dbf",
+      "scannedSceneCount": 3,
+      "candidateCountAt25Pct": 20,
+      "truthStatus": "diagnostic",
+      "limitations": [
+        "The diagnostic reports source-window QA and does not promote a thermal surface.",
+        "The scan is bounded to the three clearest candidate scenes and is not a complete seasonal analysis."
+      ]
+    }
+  ]
+}

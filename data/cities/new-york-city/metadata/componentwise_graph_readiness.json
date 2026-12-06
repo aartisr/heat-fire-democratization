@@ -1,0 +1,29 @@
+{
+  "status": "diagnostic",
+  "sourceReport": "data/cities/new-york-city/metadata/thermal_component_coverage.json",
+  "connectivity": 8,
+  "componentCount": 153,
+  "componentWiseGraphEligibility": {
+    "2": {
+      "minimumPixels": 2,
+      "eligibleComponentCount": 92,
+      "validPixelsCovered": 828582,
+      "fractionOfValidPixelsCovered": 0.9999263856691
+    },
+    "100": {
+      "minimumPixels": 100,
+      "eligibleComponentCount": 28,
+      "validPixelsCovered": 827736,
+      "fractionOfValidPixelsCovered": 0.9989054393749781
+    },
+    "1000": {
+      "minimumPixels": 1000,
+      "eligibleComponentCount": 9,
+      "validPixelsCovered": 821110,
+      "fractionOfValidPixelsCovered": 0.9909092335300003
+    }
+  },
+  "policyStatus": "not_approved",
+  "spectralOutputsPromoted": false,
+  "interpretation": "Each eligible component may be analyzed independently under review; components must not be merged, bridged, or treated as a citywide graph without an approved policy."
+}

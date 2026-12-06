@@ -1,0 +1,28 @@
+{
+  "cityId": "houston",
+  "valid": true,
+  "validatedAt": "2026-12-04",
+  "sourceArtifact": "data/cities/houston/sources/houston_city_boundary.geojson",
+  "promotedArtifact": "data/cities/houston/boundary/municipal_boundary.geojson",
+  "features": 2,
+  "geometryTypes": [
+    "MultiPolygon",
+    "Polygon"
+  ],
+  "observedBoundsWgs84": [
+    -95.90974868044084,
+    29.53713329821071,
+    -95.01642395628241,
+    30.110355600436367
+  ],
+  "catalogBoundsWgs84": [
+    -95.90974868044084,
+    29.53713329821071,
+    -95.01642395628241,
+    30.110355600436367
+  ],
+  "crs": "EPSG:4326",
+  "notes": [
+    "Structural and catalog-envelope validation passed; thermal and spectral validation remain pending."
+  ]
+}

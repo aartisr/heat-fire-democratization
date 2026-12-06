@@ -1,0 +1,147 @@
+{
+  "cityId": "new-york-city",
+  "status": "diagnostic_not_promoted",
+  "arrayPath": "data/cities/new-york-city/thermal/processed/lc08_l2sp_014032_20240903_02_t1_lst_celsius.npy",
+  "connectivity": 8,
+  "minimumSourcePixels": 1000,
+  "maxComponents": 9,
+  "maxAnalyzedDimension": 120,
+  "sourceComponentCount": 153,
+  "components": [
+    {
+      "componentLabel": 34,
+      "sourcePixelCount": 456170,
+      "analyzedShape": [
+        73,
+        108
+      ],
+      "analyzedCellCount": 3996,
+      "graphNodeCount": 3996,
+      "graphEdgeCount": 14632,
+      "connected": false,
+      "spectralStatus": "blocked_disconnected_after_conservative_reduction"
+    },
+    {
+      "componentLabel": 91,
+      "sourcePixelCount": 161765,
+      "analyzedShape": [
+        81,
+        107
+      ],
+      "analyzedCellCount": 4288,
+      "graphNodeCount": 4288,
+      "graphEdgeCount": 16628,
+      "connected": false,
+      "spectralStatus": "blocked_disconnected_after_conservative_reduction"
+    },
+    {
+      "componentLabel": 1,
+      "sourcePixelCount": 115178,
+      "analyzedShape": [
+        85,
+        97
+      ],
+      "analyzedCellCount": 4194,
+      "graphNodeCount": 4194,
+      "graphEdgeCount": 15591,
+      "connected": false,
+      "spectralStatus": "blocked_disconnected_after_conservative_reduction"
+    },
+    {
+      "componentLabel": 4,
+      "sourcePixelCount": 56886,
+      "analyzedShape": [
+        112,
+        69
+      ],
+      "analyzedCellCount": 1986,
+      "graphNodeCount": 1986,
+      "graphEdgeCount": 7193,
+      "connected": false,
+      "spectralStatus": "blocked_disconnected_after_conservative_reduction"
+    },
+    {
+      "componentLabel": 124,
+      "sourcePixelCount": 22404,
+      "analyzedShape": [
+        37,
+        107
+      ],
+      "analyzedCellCount": 463,
+      "graphNodeCount": 463,
+      "graphEdgeCount": 1443,
+      "connected": true,
+      "spectralStatus": "computed_diagnostic_only",
+      "lambda2": 0.00016008755918383704,
+      "cheegerConductance": 0.002016675484058054,
+      "fiedlerCutSize": 262
+    },
+    {
+      "componentLabel": 100,
+      "sourcePixelCount": 4673,
+      "analyzedShape": [
+        72,
+        37
+      ],
+      "analyzedCellCount": 1061,
+      "graphNodeCount": 1061,
+      "graphEdgeCount": 3811,
+      "connected": false,
+      "spectralStatus": "blocked_disconnected_after_conservative_reduction"
+    },
+    {
+      "componentLabel": 35,
+      "sourcePixelCount": 1800,
+      "analyzedShape": [
+        41,
+        70
+      ],
+      "analyzedCellCount": 1800,
+      "graphNodeCount": 1800,
+      "graphEdgeCount": 6923,
+      "connected": true,
+      "spectralStatus": "computed_diagnostic_only",
+      "lambda2": 0.000968908271468018,
+      "cheegerConductance": 0.013132978276624078,
+      "fiedlerCutSize": 896
+    },
+    {
+      "componentLabel": 112,
+      "sourcePixelCount": 1139,
+      "analyzedShape": [
+        39,
+        47
+      ],
+      "analyzedCellCount": 1139,
+      "graphNodeCount": 1139,
+      "graphEdgeCount": 4334,
+      "connected": true,
+      "spectralStatus": "computed_diagnostic_only",
+      "lambda2": 0.0018554184445202444,
+      "cheegerConductance": 0.018882598210519366,
+      "fiedlerCutSize": 565
+    },
+    {
+      "componentLabel": 19,
+      "sourcePixelCount": 1095,
+      "analyzedShape": [
+        70,
+        35
+      ],
+      "analyzedCellCount": 1095,
+      "graphNodeCount": 1095,
+      "graphEdgeCount": 4025,
+      "connected": true,
+      "spectralStatus": "computed_diagnostic_only",
+      "lambda2": 0.0009003542674113854,
+      "cheegerConductance": 0.015021655728963895,
+      "fiedlerCutSize": 672
+    }
+  ],
+  "outputsPromoted": false,
+  "limitations": [
+    "Component-wise pilot only; no citywide metric is computed.",
+    "Conservative block reduction retains a cell only when every source pixel is QA-valid.",
+    "Metrics are diagnostic candidates pending technical and local review."
+  ]
+}

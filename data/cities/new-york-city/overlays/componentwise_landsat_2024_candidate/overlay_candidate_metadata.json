@@ -1,0 +1,176 @@
+{
+  "cityId": "new-york-city",
+  "status": "componentwise_candidate_not_promoted",
+  "inputMetadata": "data/cities/new-york-city/thermal/processed/lc08_l2sp_014032_20240903_02_t1_metadata.json",
+  "componentCountInSourceMask": 153,
+  "eligibleSourceComponents": 9,
+  "spectralComponents": [
+    {
+      "componentId": "source-34",
+      "spectralComponentId": "source-34-reduced-1",
+      "sourcePixelCount": 456170,
+      "reducedCellCount": 3937,
+      "lambda2": 0.00022207337921262358,
+      "cheegerConductance": 0.003561489947820582,
+      "fiedlerCutSize": 2388,
+      "factor": 10
+    },
+    {
+      "componentId": "source-34",
+      "spectralComponentId": "source-34-reduced-2",
+      "sourcePixelCount": 456170,
+      "reducedCellCount": 11,
+      "lambda2": 0.506102640278074,
+      "cheegerConductance": 0.4043276687776227,
+      "fiedlerCutSize": 6,
+      "factor": 10
+    },
+    {
+      "componentId": "source-34",
+      "spectralComponentId": "source-34-reduced-3",
+      "sourcePixelCount": 456170,
+      "reducedCellCount": 45,
+      "lambda2": 0.04364342593562405,
+      "cheegerConductance": 0.10647469608860806,
+      "fiedlerCutSize": 22,
+      "factor": 10
+    },
+    {
+      "componentId": "source-34",
+      "spectralComponentId": "source-34-reduced-4",
+      "sourcePixelCount": 456170,
+      "reducedCellCount": 3,
+      "lambda2": 1.3500577633156348,
+      "cheegerConductance": 1.0,
+      "fiedlerCutSize": 2,
+      "factor": 10
+    },
+    {
+      "componentId": "source-91",
+      "spectralComponentId": "source-91-reduced-1",
+      "sourcePixelCount": 161765,
+      "reducedCellCount": 4285,
+      "lambda2": 0.00039149903538491913,
+      "cheegerConductance": 0.009991459558360683,
+      "fiedlerCutSize": 2518,
+      "factor": 6
+    },
+    {
+      "componentId": "source-91",
+      "spectralComponentId": "source-91-reduced-2",
+      "sourcePixelCount": 161765,
+      "reducedCellCount": 3,
+      "lambda2": 1.2874251343444976,
+      "cheegerConductance": 1.0,
+      "fiedlerCutSize": 2,
+      "factor": 6
+    },
+    {
+      "componentId": "source-1",
+      "spectralComponentId": "source-1-reduced-1",
+      "sourcePixelCount": 115178,
+      "reducedCellCount": 4122,
+      "lambda2": 0.00046037423754876765,
+      "cheegerConductance": 0.006685694097641141,
+      "fiedlerCutSize": 2317,
+      "factor": 5
+    },
+    {
+      "componentId": "source-1",
+      "spectralComponentId": "source-1-reduced-4",
+      "sourcePixelCount": 115178,
+      "reducedCellCount": 69,
+      "lambda2": 0.015132729805712007,
+      "cheegerConductance": 0.03262959262960304,
+      "fiedlerCutSize": 35,
+      "factor": 5
+    },
+    {
+      "componentId": "source-4",
+      "spectralComponentId": "source-4-reduced-1",
+      "sourcePixelCount": 56886,
+      "reducedCellCount": 76,
+      "lambda2": 0.017540067171585325,
+      "cheegerConductance": 0.05159655728703707,
+      "fiedlerCutSize": 20,
+      "factor": 5
+    },
+    {
+      "componentId": "source-4",
+      "spectralComponentId": "source-4-reduced-2",
+      "sourcePixelCount": 56886,
+      "reducedCellCount": 1910,
+      "lambda2": 0.0004269117281642085,
+      "cheegerConductance": 0.006204657380045597,
+      "fiedlerCutSize": 1079,
+      "factor": 5
+    },
+    {
+      "componentId": "source-124",
+      "spectralComponentId": "source-124-reduced-1",
+      "sourcePixelCount": 22404,
+      "reducedCellCount": 463,
+      "lambda2": 0.00016204390727956388,
+      "cheegerConductance": 0.0020570218223394145,
+      "fiedlerCutSize": 262,
+      "factor": 6
+    },
+    {
+      "componentId": "source-100",
+      "spectralComponentId": "source-100-reduced-1",
+      "sourcePixelCount": 4673,
+      "reducedCellCount": 1057,
+      "lambda2": 0.00046532336834794423,
+      "cheegerConductance": 0.00931409909682239,
+      "fiedlerCutSize": 764,
+      "factor": 2
+    },
+    {
+      "componentId": "source-100",
+      "spectralComponentId": "source-100-reduced-2",
+      "sourcePixelCount": 4673,
+      "reducedCellCount": 3,
+      "lambda2": 1.4872493561715983,
+      "cheegerConductance": 1.0,
+      "fiedlerCutSize": 2,
+      "factor": 2
+    },
+    {
+      "componentId": "source-35",
+      "spectralComponentId": "source-35-reduced-1",
+      "sourcePixelCount": 1800,
+      "reducedCellCount": 1800,
+      "lambda2": 0.0009695360101942344,
+      "cheegerConductance": 0.013216673167755443,
+      "fiedlerCutSize": 907,
+      "factor": 1
+    },
+    {
+      "componentId": "source-112",
+      "spectralComponentId": "source-112-reduced-1",
+      "sourcePixelCount": 1139,
+      "reducedCellCount": 1139,
+      "lambda2": 0.0019398523994864616,
+      "cheegerConductance": 0.02000605048652756,
+      "fiedlerCutSize": 562,
+      "factor": 1
+    },
+    {
+      "componentId": "source-19",
+      "spectralComponentId": "source-19-reduced-1",
+      "sourcePixelCount": 1095,
+      "reducedCellCount": 1095,
+      "lambda2": 0.0009358870241604633,
+      "cheegerConductance": 0.015639926877711218,
+      "fiedlerCutSize": 671,
+      "factor": 1
+    }
+  ],
+  "overlayFiles": {
+    "heatmap": "data/cities/new-york-city/overlays/componentwise_landsat_2024_candidate/heatmap_candidate.geojson",
+    "cheeger": "data/cities/new-york-city/overlays/componentwise_landsat_2024_candidate/cheeger_candidate.geojson",
+    "cooling": "data/cities/new-york-city/overlays/componentwise_landsat_2024_candidate/cooling_candidate.geojson"
+  },
+  "outputsPromoted": false,
+  "interpretation": "All overlays are component-level candidates. Features carry component IDs and must not be interpreted as a citywide field or ranking."
+}

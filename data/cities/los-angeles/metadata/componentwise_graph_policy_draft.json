@@ -1,0 +1,45 @@
+{
+  "cityId": "los-angeles",
+  "status": "approved_with_limitations",
+  "basedOn": "data/cities/los-angeles/metadata/componentwise_graph_readiness.json",
+  "decisionRequired": false,
+  "approvalScope": "Promoted component-wise analysis only; no citywide aggregate metrics or single ranking.",
+  "recommendedSafetyDefault": "component-wise",
+  "options": [
+    {
+      "id": "component-wise",
+      "label": "Analyze connected components separately",
+      "scientificMeaning": "Each QA-valid connected component receives its own graph and metrics; results are never interpreted as a citywide network without an explicit aggregation design.",
+      "minimumPixelsForPilot": 1000,
+      "eligibleComponentCount": 1,
+      "validPixelsCovered": 1444381,
+      "validPixelCoverageFraction": 0.9999951536567737,
+      "status": "approved_with_local_review_required"
+    },
+    {
+      "id": "citywide-with-gap-treatment",
+      "label": "Use a citywide graph after approved gap treatment",
+      "scientificMeaning": "Requires a documented, validated treatment for missing pixels that does not fabricate connectivity and must be tested for sensitivity.",
+      "status": "not_implemented"
+    }
+  ],
+  "prohibitedShortcuts": [
+    "Do not bridge components with virtual edges.",
+    "Do not fill QA-invalid thermal pixels solely to force connectivity.",
+    "Do not report lambda-two, Cheeger conductance, cooling access, or intervention rankings as citywide Los Angeles values.",
+    "Do not combine component metrics into a single ranking without an approved aggregation design.",
+    "Do not treat the minimum-pixel threshold as evidence that small components are unimportant."
+  ],
+  "requiredReview": [
+    "Technical review remains required for adjacency, projected graph-cell construction, and sensitivity design.",
+    "Local/domain review remains required before interpreting a component as a neighborhood or intervention area.",
+    "Release review must confirm that the UI labels every result as component-level and preserves the coverage caveat."
+  ],
+  "outputsPromoted": true,
+  "promotionException": {
+    "type": "componentwise_graph_scope",
+    "coverageFraction": 0.997654346228443,
+    "localInterpretationReviewRequired": true,
+    "userApproved": true
+  }
+}

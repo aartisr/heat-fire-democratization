@@ -1,0 +1,15 @@
+{
+  "id": "new-york-city-research-draft",
+  "cityId": "new-york-city",
+  "version": "0.1.0-draft",
+  "status": "not_registered",
+  "artifactIds": ["nyc-boundary-2026c", "nyc-hvi-nta-2020", "nyc-thermal-metadata"],
+  "boundaryArtifactId": "nyc-boundary-2026c",
+  "bottleneckArtifactId": null,
+  "coolingArtifactId": null,
+  "thermalMetadataArtifactId": "nyc-thermal-metadata",
+  "methodVersion": "pending graph review",
+  "generatedAt": "2026-12-02",
+  "review": {"technical": "pending", "localInterpretation": "pending", "releaseDecision": "held"},
+  "releaseReason": "Thermal evidence and diagnostic component overlays exist; the spectral candidates remain non-promoted because coverage gaps, component sensitivity, cooling-sink proxy limitations, and release reviews must remain visible. ECOSTRESS is optional."
+}

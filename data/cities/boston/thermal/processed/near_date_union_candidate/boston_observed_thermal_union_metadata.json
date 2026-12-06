@@ -1,0 +1,37 @@
+{
+  "cityId": "boston",
+  "status": "candidate_not_promoted",
+  "sourcePreference": "ECOSTRESS where valid; Landsat fallback where ECOSTRESS is missing",
+  "sourceCodes": {
+    "0": "no_valid_observation",
+    "1": "landsat_only",
+    "2": "ecostress_only",
+    "3": "both_observed_ecostress_selected"
+  },
+  "landsatMetadata": "data/cities/boston/thermal/processed/landsat_near_ecostress_candidate/landsat_summer_boston_median_composite_metadata.json",
+  "ecostressMetadata": "data/cities/boston/thermal/ecostress_candidate_20240603/processed/ecostress_boston_candidate_metadata.json",
+  "shape": [
+    2775,
+    2016
+  ],
+  "validPixelCount": 29207,
+  "totalPixelCount": 5594400,
+  "studyAreaPixelCount": 29273,
+  "coverageFraction": 0.9977453626208451,
+  "landsatOnlyPixelCount": 1494,
+  "ecostressOnlyPixelCount": 245,
+  "bothObservedPixelCount": 27468,
+  "noObservationPixelCount": 5565193,
+  "overlapDifferenceMeanC": 2.272318124771118,
+  "overlapDifferenceMedianC": 2.2060413360595703,
+  "overlapDifferenceStdC": 2.9328577518463135,
+  "arrayPath": "data/cities/boston/thermal/processed/near_date_union_candidate/boston_observed_thermal_union_lst_celsius.npy",
+  "sourcePath": "data/cities/boston/thermal/processed/near_date_union_candidate/boston_observed_thermal_union_source.npy",
+  "truthStatus": "observed_derived_union",
+  "outputsPromoted": false,
+  "limitations": [
+    "Different acquisition times and spatial resolutions are preserved through source codes; values are not treated as one simultaneous measurement.",
+    "This union is not near-surface air temperature or personal exposure.",
+    "Graph overlays must remain blocked until overlap and sensitivity review passes."
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "status": "diagnostic",
+  "arrayPath": "data/cities/houston/thermal/processed/modis_terra_aqua_2023_2025_1km_citywide_candidate.npy",
+  "shape": [
+    69,
+    108
+  ],
+  "connectivity": 8,
+  "validPixelCount": 2076,
+  "componentCount": 12,
+  "largestComponentFractionOfValidPixels": 0.831888246628131,
+  "components": [
+    {
+      "label": 6,
+      "pixelCount": 1727,
+      "fractionOfValidPixels": 0.831888246628131,
+      "rowBounds": [
+        23,
+        68
+      ],
+      "columnBounds": [
+        19,
+        99
+      ]
+    },
+    {
+      "label": 1,
+      "pixelCount": 212,
+      "fractionOfValidPixels": 0.10211946050096339,
+      "rowBounds": [
+        1,
+        24
+      ],
+      "columnBounds": [
+        77,
+        97
+      ]
+    },
+    {
+      "label": 3,
+      "pixelCount": 94,
+      "fractionOfValidPixels": 0.04527938342967245,
+      "rowBounds": [
+        11,
+        21
+      ],
+      "columnBounds": [
+        64,
+        75
+      ]
+    },
+    {
+      "label": 4,
+      "pixelCount": 22,
+      "fractionOfValidPixels": 0.010597302504816955,
+      "rowBounds": [
+        16,
+        22
+      ],
+      "columnBounds": [
+        57,
+        62
+      ]
+    },
+    {
+      "label": 5,
+      "pixelCount": 10,
+      "fractionOfValidPixels": 0.004816955684007707,
+      "rowBounds": [
+        17,
+        20
+      ],
+      "columnBounds": [
+        42,
+        45
+      ]
+    },
+    {
+      "label": 7,
+      "pixelCount": 3,
+      "fractionOfValidPixels": 0.001445086705202312,
+      "rowBounds": [
+        25,
+        26
+      ],
+      "columnBounds": [
+        67,
+        68
+      ]
+    },
+    {
+      "label": 9,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 0.0009633911368015414,
+      "rowBounds": [
+        42,
+        43
+      ],
+      "columnBounds": [
+        98,
+        99
+      ]
+    },
+    {
+      "label": 10,
+      "pixelCount": 2,
+      "fractionOfValidPixels": 0.0009633911368015414,
+      "rowBounds": [
+        43,
+        43
+      ],
+      "columnBounds": [
+        88,
+        89
+      ]
+    },
+    {
+      "label": 2,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 0.0004816955684007707,
+      "rowBounds": [
+        10,
+        10
+      ],
+      "columnBounds": [
+        74,
+        74
+      ]
+    },
+    {
+      "label": 8,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 0.0004816955684007707,
+      "rowBounds": [
+        29,
+        29
+      ],
+      "columnBounds": [
+        89,
+        89
+      ]
+    },
+    {
+      "label": 11,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 0.0004816955684007707,
+      "rowBounds": [
+        44,
+        44
+      ],
+      "columnBounds": [
+        95,
+        95
+      ]
+    },
+    {
+      "label": 12,
+      "pixelCount": 1,
+      "fractionOfValidPixels": 0.0004816955684007707,
+      "rowBounds": [
+        45,
+        45
+      ],
+      "columnBounds": [
+        106,
+        106
+      ]
+    }
+  ],
+  "spectralOutputsPromoted": false,
+  "interpretation": "Component structure describes QA-valid coverage only; it does not justify bridging gaps or computing cross-component spectral metrics."
+}

@@ -1,0 +1,45 @@
+{
+  "name": "urban-heat-democratization",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Evidence-governed open-source software for transparent urban heat analysis and planning.",
+  "license": "MIT",
+  "author": "Aarti S Ravikumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aartisr/urban-heat-democratization.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0 <23",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "postinstall": "if [ ! -d web/node_modules/vite ]; then if command -v bun >/dev/null 2>&1; then bun install --cwd web --no-save; else npm install --prefix web --no-audit --no-fund; fi; fi",
+    "dev": "node scripts/dev-python.mjs",
+    "dev:node": "tsx server.ts",
+    "start": "uvicorn api.main:app --host 0.0.0.0 --port 8000",
+    "build": "cd web && npm run build",
+    "test": "make test",
+    "preview": "NODE_ENV=production tsx server.ts",
+    "clean": "rm -rf dist web/dist",
+    "lint": "cd web && ./node_modules/.bin/tsc -p tsconfig.json --noEmit && cd .. && npm run lint:server",
+    "lint:server": "./node_modules/.bin/tsc -p tsconfig.server.json --noEmit",
+    "test:server": "node --import tsx --test tests/server-contract.test.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2"
+  },
+  "overrides": {
+    "body-parser": "1.20.9",
+    "proxy-addr": "2.0.8",
+    "qs": "6.16.1"
+  }
+}

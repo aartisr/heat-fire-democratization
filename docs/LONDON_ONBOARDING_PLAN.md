@@ -1,0 +1,464 @@
+# London onboarding plan
+
+## Purpose and current status
+
+This plan defines a reusable, evidence-gated path for onboarding London,
+capital city of England, through the same architecture used by Boston, New
+York City, Chicago, Los Angeles, and Houston.
+
+London is currently **not registered in the city catalog** and must remain
+upload-first until an authoritative boundary and local evidence package are
+validated. No London boundary, thermal surface, spectral overlay,
+cooling-access layer, or action-readiness result should be inferred from
+another city or from a generic regional outline.
+
+The first jurisdiction decision is essential: “London” can mean the Greater
+London administrative area, the 32 London boroughs, the separate City of
+London, the London urban area, or a metropolitan planning region. This plan
+targets **Greater London** only. The City of London and each borough remain
+separate jurisdictions unless explicitly onboarded as separate city packages.
+
+The desired result is a package that is:
+
+- backed by an authoritative English administrative source;
+- explicit about Greater London versus borough and City of London scope;
+- reproducible across British National Grid and WGS84 representations;
+- driven by one canonical map manifest;
+- validated by the shared Python and Node contracts;
+- visible through the same UI from upload through release; and
+- honest about coverage, component structure, uncertainty, and review status.
+
+## Design principles
+
+### Canonical identity before data
+
+Use the stable canonical ID `london` for Greater London. Suggested aliases are
+`greater-london`, `london-uk`, and `london-england`. Do not use `city-of-london`
+as an alias for Greater London; it is a distinct administrative jurisdiction.
+
+### One source of truth
+
+Once the package exists,
+`data/cities/london/metadata/map_layers.json` is the runtime source of truth
+for boundary and active layer paths. The city catalog defines identity and
+geographic envelope. The artifact catalog inventories registered files. The
+map renderer, API, onboarding contract, lazy loader, and evidence ledger all
+consume the same manifest.
+
+### Configuration over branching
+
+London-specific work should add catalog metadata, manifests, provenance, and
+validated assets. It must not add London branches to the shared map renderer,
+upload flow, readiness logic, or truth-status components.
+
+### Jurisdiction and CRS are explicit
+
+Authoritative UK sources may use British National Grid (`EPSG:27700`), while
+browser GeoJSON should use WGS84 longitude/latitude (`EPSG:4326`). Preserve the
+source CRS, record the transformation, validate the transformed geometry, and
+never silently substitute a CRS.
+
+### Evidence states are explicit
+
+Each layer must declare whether it is observed, observed-derived, derived,
+estimated, illustrative, or synthetic fixture data. A technically validated
+candidate is encouraging evidence for scoped investigation, not automatically
+a citywide causal conclusion or an approved intervention.
+
+### Fail closed and never cross jurisdictions
+
+Missing, malformed, out-of-bounds, stale, or jurisdictionally ambiguous data
+must produce a visible blocked or partial state. The system must never fall
+back to a UK outline, another city, Greater London when City of London was
+requested, or a county/metro boundary when Greater London was requested.
+
+### Reproducibility and deterministic output
+
+The same source checksum, processing version, parameters, and manifest must
+produce the same feature IDs, geometry, score fields, counts, and readiness
+state. Any source or method change must invalidate the relevant cache.
+
+## Target package structure
+
+London should use the same directory convention as the other cities.
+
+```text
+data/cities/london/
+├── boundary/
+│   └── municipal_boundary.geojson       # promoted Greater London geometry
+├── context/
+│   └── ...                              # published context, if used
+├── guides/
+│   └── study_guide.md
+├── metadata/
+│   ├── map_layers.json                  # canonical runtime contract
+│   ├── source_manifest.json             # publisher, URL, date, license, hashes
+│   ├── boundary_provenance.json         # jurisdiction, CRS, QA, transformation
+│   ├── thermal_sources.json             # thermal source metadata
+│   ├── graph_readiness.json             # coverage and components
+│   └── ui_upload_manifest.json          # UI registration state, when applicable
+├── overlays/
+│   ├── cheeger_bottleneck.geojson
+│   ├── cooling_access.geojson
+│   ├── fiedler_partition.geojson        # optional, if produced
+│   └── action_readiness.geojson         # explicit or deterministic derivation
+├── sources/
+│   └── ...                              # immutable source-preserved downloads
+└── thermal/
+    ├── inventory/
+    └── processed/                       # reproducible registered outputs
+```
+
+Candidate outputs belong under an explicit run directory such as
+`overlays/landsat_summer_2024_componentwise_candidate/`. Candidate metadata
+must include `outputsPromoted: false`, source checksums, processing parameters,
+coverage, component counts, and interpretation limitations.
+
+## User journey: zero to complete
+
+The ordinary user should be able to complete onboarding through the UI. A
+shell, path string, or manual database edit is not required.
+
+### London-0: discover
+
+- London appears only after the catalog identity is added.
+- The card says **Needs local data** and identifies the scope as **Greater
+  London**.
+- The card warns that City of London and borough packages are separate.
+- No map evidence is displayed until a validated boundary is available.
+
+### London-1: choose and validate jurisdiction
+
+- The user selects London and chooses **Start onboarding**.
+- The UI explains the required target: Greater London administrative boundary.
+- The upload accepts GeoJSON `Feature` or `FeatureCollection`.
+- The preview displays geometry type, feature count, coordinate extent, CRS
+  declaration, and jurisdiction notes.
+- The server validates that the geometry is not merely the City of London, a
+  borough, a county, or a metropolitan approximation.
+
+### London-2: register boundary provenance
+
+- Record publisher, direct source URL, retrieval date, license, source CRS,
+  transformation details, checksum, feature count, and expected bounds.
+- Preserve the source download under `sources/` and a browser-ready WGS84 copy
+  under `boundary/`.
+- Show the boundary on the map before accepting thermal or derived layers.
+
+### London-3: register evidence package
+
+- Register the source manifest and artifact inventory.
+- Display source roles, generation method, processing version, checksums,
+  limitations, and declared study scope.
+- Treat package registration as traceability, not scientific validation.
+
+### London-4: register thermal evidence
+
+- Register a source-backed thermal inventory or processed surface.
+- Display sensor/product, acquisition dates, QA/cloud mask, resolution, units,
+  CRS, coverage fraction, missing-data behavior, and processing version.
+- Label land-surface temperature as land-surface temperature; never label it
+  air temperature, personal exposure, health risk, or live telemetry.
+
+### London-5: register spectral and cooling layers
+
+- Register or reproducibly generate Cheeger, cooling-access, and optional
+  Fiedler partition layers from the same declared study scope.
+- Preserve stable cell IDs and component IDs.
+- Keep a full Fiedler partition distinct from the smaller Cheeger boundary seam.
+- If thermal coverage is disconnected, analyze components separately unless an
+  approved gap-treatment policy exists.
+
+### London-6: register action readiness
+
+- Prefer a source-backed action-readiness layer when available.
+- Otherwise derive it only from aligned graph-cell temperature and
+  cooling-access layers using the shared documented formula.
+- Present it as an evidence-linked investigation signal, not a project site,
+  engineering design, procurement decision, or impact forecast.
+
+### London-7: validate and release
+
+- Re-run the shared onboarding contract.
+- Validate all manifest paths and deployment assets.
+- Compare Python and Node map payloads.
+- Verify UI refresh, lazy-load, error, and no-fallback behavior.
+- Report **Validated for scoped review** only when the declared scoped gates
+  pass. Report **Ready for full study** or **Promoted citywide analysis** only
+  after stronger scientific and domain-review gates pass.
+
+## Canonical contracts
+
+### Catalog entry
+
+The initial catalog entry should be conservative and contain no unverified
+paths:
+
+```json
+{
+  "id": "london",
+  "name": "London",
+  "region": "England, UK",
+  "defaultCrs": "EPSG:27700",
+  "aliases": ["greater-london", "london-uk", "london-england"],
+  "boundaryCandidates": [],
+  "requiresUploadedBoundary": true,
+  "bundled": false
+}
+```
+
+`EPSG:27700` describes the preferred authoritative UK source CRS. Browser
+GeoJSON remains WGS84 unless the shared contract explicitly supports another
+interchange CRS.
+
+### Map-layer manifest
+
+After validation, the manifest should look like this, with paths changed only
+when real assets exist:
+
+```json
+{
+  "schemaVersion": 1,
+  "cityId": "london",
+  "boundary": "data/cities/london/boundary/municipal_boundary.geojson",
+  "layers": {
+    "cheeger": "data/cities/london/overlays/cheeger_bottleneck.geojson",
+    "coolingAccess": "data/cities/london/overlays/cooling_access.geojson",
+    "actionReadiness": "data/cities/london/overlays/action_readiness.geojson"
+  },
+  "thermalMetadata": "data/cities/london/metadata/thermal_sources.json",
+  "reviewOnly": true,
+  "releaseStatus": "technically validated, scope-limited; promotion pending"
+}
+```
+
+The manifest must validate `cityId`, schema version, repo-contained paths,
+file existence, GeoJSON structure, required fields, and declared scope. It is
+the only runtime layer-path source.
+
+### Artifact catalog
+
+Every active asset receives a stable artifact ID, kind, description, relative
+path, source role, truth status, and limitation text. The artifact catalog is
+an inventory, not a second map configuration mechanism.
+
+### GeoJSON contract
+
+Every active overlay must be a non-empty `FeatureCollection` with valid
+geometry, finite coordinates, stable IDs, declared CRS convention, boundary
+clipping or documented study footprint, finite numeric scores, and component
+IDs when component-wise analysis is used.
+
+Role-specific semantic requirements:
+
+| Role | Required semantic fields |
+| --- | --- |
+| Cheeger | stable ID, component ID, priority, priority class, Fiedler/Cheeger provenance |
+| Cooling access | stable ID, component ID where applicable, access score/class |
+| Fiedler partition | stable ID, component ID, Fiedler side, seam marker when available |
+| Action readiness | stable ID, street intervention signal, supporting thermal/access fields |
+
+No synthetic cells may be added to make London look denser or more like
+another city.
+
+## Reusable architecture
+
+London must use the existing shared services rather than forks:
+
+- `core/city_onboarding_contract.py` for deterministic readiness;
+- `server/cityData.ts` for catalog, manifest, artifact, and registration state;
+- `core/city_maps.py` and `server/cityMaps.ts` for map payloads;
+- the shared secure `/city-data/:cityId/...` route with path containment;
+- shared upload validation and persisted UI registration;
+- shared evidence ledger, truth status, onboarding pipeline, and map controls;
+- shared render-contract bounds and lazy-loaded full overlays; and
+- shared cross-runtime and deployment tests.
+
+London-specific implementation should be limited to catalog metadata,
+provenance, manifests, artifact records, and validated data. No London branch
+should be added to the renderer, upload API, readiness algorithm, lazy loader,
+or truth-status components.
+
+## London data validation plan
+
+### Administrative boundary
+
+Use an authoritative Greater London administrative boundary source. Verify the
+publisher's jurisdiction definition and preserve the exact source. Explicitly
+record whether the boundary includes the 32 boroughs and the City of London.
+Do not substitute the ceremonial county, urban area, travel-to-work area, or
+an individual borough.
+
+Validate source CRS, transformation to WGS84, non-empty geometry, finite
+coordinates, expected envelope, self-intersections, duplicate geometry, and
+stable feature IDs. Preserve the source checksum and retrieval date.
+
+### Thermal evidence
+
+Prefer source-backed Landsat Collection 2 Level-2 surface-temperature inputs or
+another documented public source. Record scene IDs, dates, QA rules,
+resolution, units, coverage, missing pixels, processing version, and source
+URLs. A multi-scene composite must preserve the individual acquisitions and
+the composite method.
+
+### Spectral analysis
+
+Document cell construction, graph adjacency, weighting, normalization,
+connected components, parameter choices, and boundary clipping. Run at least
+two reasonable parameter configurations and record stability of the dominant
+partition and bottleneck.
+
+If London has disconnected valid thermal components, use component-wise
+analysis by default. Do not bridge components with virtual edges, fill QA gaps
+solely to force connectivity, or report citywide lambda-two/conductance values
+without an approved aggregation policy.
+
+### Cooling access
+
+Define whether the layer is a least-cost proxy, inferred sink linkage, or
+measured service-access surface. Record parks, cooling centers, network,
+barriers, travel assumptions, capacity, hours, accessibility, and missing
+inputs where applicable. Do not call a proxy measured human access.
+
+### Action readiness
+
+The formula, source fields, score direction, thresholds, and version must be
+declared. Action readiness remains a planning-screen signal and must not be
+described as an approved project, engineering recommendation, guaranteed
+benefit, or health impact forecast.
+
+## Release levels
+
+| Level | UI status | Capability | Prohibited interpretation |
+| --- | --- | --- | --- |
+| London-0 | Needs local data | Discover Greater London and start onboarding | No local finding |
+| London-1 | Boundary registered | Inspect administrative scope and register evidence | No complete study claim |
+| London-2 | Evidence staged | Review source-backed inputs and limitations | No derived citywide ranking |
+| London-3 | Validated for scoped review | Use aligned, coverage-constrained layers for investigation | No citywide causal or project-approval claim |
+| London-4 | Ready for full study | Enter the released study workflow | No guarantee of safety, health outcome, or procurement result |
+| London-5 | Promoted citywide analysis | Use only after approved aggregation, sensitivity, independent comparison, and domain review | No causal claim beyond validated evidence |
+
+Positive status language should remain precise: **Validated for scoped review**
+is better than a generic success badge that implies a citywide conclusion.
+
+## Failure handling and resilience
+
+- Ambiguous jurisdiction: block release and ask the user to choose Greater
+  London, City of London, or a named borough.
+- Missing manifest: show upload-first state; never fall back to another city.
+- Invalid GeoJSON: preserve the rejected file record and show actionable
+  errors without activating it.
+- Partial registration: preserve accepted roles and show only the next missing
+  role.
+- CRS mismatch: block activation until the source CRS and transformation are
+  declared and validated.
+- Stale upload: compare checksum and processing version before replacement.
+- Lazy-load failure: retain the bounded preview and expose retry plus full
+  counts.
+- Deployment omission: fail release if any manifest-referenced asset is absent
+  from the build artifact.
+- Cross-runtime mismatch: block promotion if Python and Node disagree on ID,
+  paths, counts, truth status, or scope.
+- Security failure: reject arbitrary paths, executable uploads, unsafe HTML,
+  and files outside the approved city or upload root.
+
+## Test strategy
+
+### Contract tests
+
+Cover London identity and aliases, jurisdiction scope, CRS transformation,
+boundary geometry, manifest path containment, artifact existence, checksums,
+role-specific fields, finite scores, components, coverage, action derivation,
+deterministic IDs, cache invalidation, bounded previews, lazy assets, and safe
+upload-first behavior.
+
+### Cross-runtime tests
+
+Compare Python and Node for city ID, boundary path, manifest paths, thermal
+source count, Cheeger/cooling/Fiedler/action counts, full versus bounded
+counts, truth status, caution text, readiness, evidence scope, warnings, and
+next steps.
+
+### UI tests
+
+Test that:
+
+1. London starts as **Needs local data**.
+2. The UI identifies Greater London and warns about jurisdiction ambiguity.
+3. Boundary upload previews CRS, geometry, count, and extent.
+4. Registration survives refresh and server restart as designed.
+5. Each evidence role reports its own state.
+6. Progress reaches 100% only after server validation.
+7. No other city’s data is displayed.
+8. Full partition and Cheeger seam remain distinct controls.
+9. Lazy-load failures preserve preview and provide retry.
+10. Review-only and scope-limited language remains visible.
+
+### Deployment tests
+
+Build from a clean checkout and verify every manifest asset is included. Run
+Python contracts, web tests, Node server contracts, TypeScript checks,
+security/path tests, asset checks, and `git diff --check`.
+
+## Implementation sequence
+
+1. Add generic London contract fixtures while keeping the city upload-first.
+2. Confirm canonical ID and Greater London jurisdiction semantics.
+3. Obtain and preserve the authoritative Greater London boundary source.
+4. Add source provenance, CRS transformation, checksum, geometry QA, and the
+   promoted WGS84 boundary copy.
+5. Add London catalog and artifact entries only for real validated files.
+6. Add `map_layers.json` only after every declared path exists and validates.
+7. Register source-backed thermal metadata and reproducible processed inputs.
+8. Generate component-wise spectral and cooling candidates without synthetic
+   gap filling.
+9. Add Fiedler partition and separate Cheeger seam artifacts when produced.
+10. Add or derive action readiness from aligned inputs.
+11. Run Python, Node, UI, security, and clean-checkout deployment contracts.
+12. Mark London **Validated for scoped review** when scoped gates pass.
+13. Promote to **Ready for full study** or **Promoted citywide analysis** only
+    after sensitivity, independent evidence, domain review, and approved
+    aggregation/gap-treatment gates pass.
+
+## Maintainer acceptance checklist
+
+- [ ] Canonical ID is `london` and scope is explicitly Greater London.
+- [ ] City of London and borough boundaries are not confused with Greater
+  London.
+- [ ] Authoritative source, URL, date, license, CRS, transformation, checksum,
+  and jurisdiction are recorded.
+- [ ] Boundary geometry passes structural, bounds, CRS, and coordinate checks.
+- [ ] Catalog and artifact catalog contain only real validated paths.
+- [ ] Canonical `map_layers.json` exists and all paths remain inside the London
+  city root.
+- [ ] Thermal metadata records source, dates, units, resolution, QA,
+  processing, coverage, and limitations.
+- [ ] Every active GeoJSON is non-empty, valid, stable-ID, clipped, and role
+  contract compliant.
+- [ ] Components, coverage gaps, and unavailable pixels are reported.
+- [ ] No synthetic cells or virtual edges were added.
+- [ ] Action readiness is explicit or deterministically derived from aligned
+  inputs.
+- [ ] Candidate and promoted artifacts are separate and truth-labelled.
+- [ ] Python and Node contracts agree on scope, paths, counts, and status.
+- [ ] UI upload state survives refresh and restart as designed.
+- [ ] Bounded and lazy-loaded layers expose accurate counts.
+- [ ] Security/path containment tests pass.
+- [ ] Clean-checkout build includes every manifest asset.
+- [ ] Status language is encouraging but scope-limited.
+- [ ] Sensitivity, independent evidence, domain review, and promotion approval
+  are recorded before any citywide conclusion is shown.
+
+## Definition of done
+
+London is **fully integrated for scoped review** when the UI can onboard or
+open Greater London, display the registered boundary and every released
+evidence layer, show provenance and limitations, preserve registration state,
+pass the shared Python and Node contracts, pass UI and security tests, and
+build from a clean checkout with all manifest assets present.
+
+London is **promoted for citywide analysis** only when it has a documented
+aggregation or gap-treatment policy, stable sensitivity results, independent
+evidence comparison, local/domain review, and an approved release record.
+Successful upload or schema validation alone must never imply that stronger
+claim.

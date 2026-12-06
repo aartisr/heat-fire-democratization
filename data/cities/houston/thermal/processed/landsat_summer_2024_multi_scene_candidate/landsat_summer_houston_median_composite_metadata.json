@@ -1,0 +1,114 @@
+{
+  "cityId": "houston",
+  "source": "Landsat Collection 2 Level-2 Surface Temperature multi-scene median composite",
+  "provider": "USGS/NASA via Microsoft Planetary Computer public mirror",
+  "sceneIds": [
+    "LC09_L2SP_025039_20240908_02_T1",
+    "LC08_L2SP_026039_20240907_02_T1",
+    "LC09_L2SP_025039_20240807_02_T1"
+  ],
+  "sceneMetadata": [
+    {
+      "sceneId": "LC09_L2SP_025039_20240908_02_T1",
+      "capturedAt": "2024-09-08T16:50:24.152565Z",
+      "sourceCrs": "EPSG:32615",
+      "qaMaskBitsExcluded": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "coverageFraction": 0.2663056835675059,
+      "bounds_wgs84": [
+        -95.910011568793,
+        29.52293427294176,
+        -95.01304468678262,
+        30.126336095538193
+      ]
+    },
+    {
+      "sceneId": "LC08_L2SP_026039_20240907_02_T1",
+      "capturedAt": "2024-09-07T16:56:43.541025Z",
+      "sourceCrs": "EPSG:32614",
+      "qaMaskBitsExcluded": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "coverageFraction": 0.08181634268313026,
+      "bounds_wgs84": [
+        -95.92689634133686,
+        29.537539119205302,
+        -95.1545327272454,
+        30.130184591578182
+      ]
+    },
+    {
+      "sceneId": "LC09_L2SP_025039_20240807_02_T1",
+      "capturedAt": "2024-08-07T16:50:09.066821Z",
+      "sourceCrs": "EPSG:32615",
+      "qaMaskBitsExcluded": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "coverageFraction": 0.25170098648164446,
+      "bounds_wgs84": [
+        -95.910011568793,
+        29.52293427294176,
+        -95.01304468678262,
+        30.126336095538193
+      ]
+    }
+  ],
+  "compositeRule": "per-pixel median of QA-valid Celsius LST values; pixels invalid in every scene remain NaN",
+  "units": "degrees Celsius",
+  "conversion": "C = DN * 0.00341802 + 149.0 - 273.15, applied before the per-pixel median",
+  "sourceResolutionM": 100,
+  "resampling": "nearest for reprojection; median across scenes",
+  "qaMaskBitsExcluded": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "crs": "EPSG:4326",
+  "transform_wgs84": [
+    0.00029240297686242134,
+    0.0,
+    -95.92689634133686,
+    0.0,
+    -0.00029240297686242134,
+    30.130184591578182,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "shape": [
+    2077,
+    3126
+  ],
+  "validPixelCount": 1688693,
+  "totalPixelCount": 6492702,
+  "coverageFraction": 0.9968643086314871,
+  "studyAreaPixelCount": 1691493,
+  "validSceneCountPath": "data/cities/houston/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_houston_median_composite_valid_scene_count.npy",
+  "arrayPath": "data/cities/houston/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_houston_median_composite_lst_celsius.npy",
+  "truthStatus": "observed_derived_composite",
+  "outputsPromoted": false,
+  "limitations": [
+    "Land-surface temperature is not near-surface air temperature or personal exposure.",
+    "A multi-scene median reduces single-scene gaps but is not a seasonal or citywide exposure estimate.",
+    "Scene dates and per-pixel valid-scene counts must remain visible in downstream interpretation."
+  ]
+}

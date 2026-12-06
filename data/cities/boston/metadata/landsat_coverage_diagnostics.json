@@ -1,0 +1,44 @@
+{
+  "cityId": "boston",
+  "status": "diagnostic",
+  "scenes": [
+    {
+      "sceneId": "LC08_L2SP_012030_20240905_02_T1",
+      "sourceWindowShape": [618, 895],
+      "validPixelsBeforeReprojection": 70357,
+      "validFractionBeforeReprojection": 0.12720254560575653,
+      "validRowRangeBeforeReprojection": [0, 332],
+      "qaInvalidByBit": {"0": 70070, "1": 102, "2": 0, "3": 164, "4": 60, "5": 0},
+      "finding": "Large fill/invalid region truncates valid coverage in the lower source rows."
+    },
+    {
+      "sceneId": "LC08_L2SP_012031_20240905_02_T1",
+      "sourceWindowShape": [618, 895],
+      "validPixelsBeforeReprojection": 140464,
+      "validFractionBeforeReprojection": 0.25395310155303646,
+      "validRowRangeBeforeReprojection": [0, 616],
+      "qaInvalidByBit": {"0": 0, "1": 96, "2": 0, "3": 164, "4": 67, "5": 0},
+      "finding": "Valid pixels span the full source row range and provide a better composite anchor."
+    },
+    {
+      "sceneId": "LC09_L2SP_011031_20240602_02_T1",
+      "sourceWindowShape": [618, 895],
+      "validPixelsBeforeReprojection": 0,
+      "validFractionBeforeReprojection": 0.0,
+      "validRowRangeBeforeReprojection": null,
+      "qaInvalidByBit": {"0": 140737, "1": 0, "2": 0, "3": 0, "4": 0, "5": 0},
+      "finding": "Entire clipped window is fill/invalid; cannot contribute Boston thermal coverage."
+    },
+    {
+      "sceneId": "LC09_L2SP_011031_20240821_02_T1",
+      "sourceWindowShape": [618, 895],
+      "validPixelsBeforeReprojection": 0,
+      "validFractionBeforeReprojection": 0.0,
+      "validRowRangeBeforeReprojection": null,
+      "qaInvalidByBit": {"0": 140737, "1": 0, "2": 0, "3": 0, "4": 0, "5": 0},
+      "finding": "Entire clipped window is fill/invalid; cannot contribute Boston thermal coverage."
+    }
+  ],
+  "conclusion": "The lower-half gap in the currently displayed Boston layer is caused by the selected 012030 scene's source QA/fill pattern. It must not be repaired by interpolation or synthetic filling; the registered product should use a documented multi-scene/path composite.",
+  "outputsPromoted": false
+}

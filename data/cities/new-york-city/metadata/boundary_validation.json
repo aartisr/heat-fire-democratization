@@ -1,0 +1,16 @@
+{
+  "cityId": "new-york-city",
+  "valid": true,
+  "validatedAt": "2026-12-02",
+  "sourceArtifact": "data/cities/new-york-city/boundary/municipal_boundary.geojson",
+  "features": 5,
+  "geometryTypes": ["MultiPolygon"],
+  "namedFeatures": ["Bronx", "Brooklyn", "Manhattan", "Queens", "Staten Island"],
+  "observedBoundsWgs84": [-74.25559136315213, 40.49613398761199, -73.70000906387347, 40.91553277650281],
+  "catalogBoundsWgs84": [-74.35, 40.45, -73.65, 40.95],
+  "crs": "EPSG:4326",
+  "notes": [
+    "Official borough source states that water areas are excluded.",
+    "This validation confirms geometry and envelope only; it is not a thermal or spectral validation."
+  ]
+}

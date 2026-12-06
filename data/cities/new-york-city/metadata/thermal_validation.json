@@ -1,0 +1,12 @@
+{
+  "cityId": "new-york-city",
+  "validatedAt": "2026-12-02",
+  "valid": true,
+  "sourceId": "landsat-2024-09-03",
+  "sceneId": "LC08_L2SP_014032_20240903_02_T1",
+  "qa": {"mask": "QA_PIXEL bits 0-5 excluded", "validPixelCount": 828643, "totalPixelCount": 2415882, "coverageFraction": 0.34299812656412854},
+  "georeferencing": {"sourceCrs": "EPSG:32618", "outputCrs": "EPSG:4326", "resampling": "nearest", "boundsWgs84": [-74.2558921390133, 40.49130255995813, -73.6965732476724, 40.91827710124897]},
+  "temperature": {"units": "degrees Celsius", "conversion": "C = DN * 0.00341802 + 149.0 - 273.15", "min": 20.7706298828125, "max": 51.067962646484375, "mean": 30.467378616333008, "std": 3.123368501663208},
+  "truthStatus": "observed",
+  "limitations": ["Land-surface temperature is not near-surface air temperature or personal exposure.", "One daytime scene; not a seasonal or citywide average.", "Cloud and QA-invalid pixels are absent from valid coverage."]
+}

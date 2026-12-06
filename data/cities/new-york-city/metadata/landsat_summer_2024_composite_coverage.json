@@ -1,0 +1,23 @@
+{
+  "cityId": "new-york-city",
+  "metadataPath": "data/cities/new-york-city/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_new-york-city_median_composite_metadata.json",
+  "sceneIds": [
+    "LC08_L2SP_014032_20240903_02_T1",
+    "LC09_L2SP_013032_20240904_02_T1",
+    "LC08_L2SP_013032_20240827_02_T1",
+    "LC09_L2SP_014032_20240826_02_T1",
+    "LC09_L2SP_014031_20240826_02_T1"
+  ],
+  "rasterPixelCount": 2415882,
+  "rasterValidPixelCount": 840539,
+  "studyAreaPixelCount": 843334,
+  "validStudyAreaPixelCount": 839912,
+  "coverageFractionOfRaster": 0.347922208121092,
+  "coverageFractionOfStudyArea": 0.9959422956977899,
+  "truthStatus": "observed_derived_composite",
+  "limitations": [
+    "Coverage is measured against the registered municipal boundary, not the rectangular raster extent.",
+    "Valid land-surface temperature is not air temperature or personal exposure.",
+    "A multi-scene median is an observed-derived composite, not a seasonal exposure estimate."
+  ]
+}

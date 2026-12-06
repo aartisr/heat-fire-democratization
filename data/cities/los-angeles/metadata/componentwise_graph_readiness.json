@@ -1,0 +1,29 @@
+{
+  "status": "diagnostic",
+  "sourceReport": "data/cities/los-angeles/metadata/thermal_components.json",
+  "connectivity": 8,
+  "componentCount": 7,
+  "componentWiseGraphEligibility": {
+    "2": {
+      "minimumPixels": 2,
+      "eligibleComponentCount": 2,
+      "validPixelsCovered": 1444383,
+      "fractionOfValidPixelsCovered": 0.9999965383262669
+    },
+    "100": {
+      "minimumPixels": 100,
+      "eligibleComponentCount": 1,
+      "validPixelsCovered": 1444381,
+      "fractionOfValidPixelsCovered": 0.9999951536567737
+    },
+    "1000": {
+      "minimumPixels": 1000,
+      "eligibleComponentCount": 1,
+      "validPixelsCovered": 1444381,
+      "fractionOfValidPixelsCovered": 0.9999951536567737
+    }
+  },
+  "policyStatus": "not_approved",
+  "spectralOutputsPromoted": false,
+  "interpretation": "Each eligible component may be analyzed independently under review; components must not be merged, bridged, or treated as a citywide graph without an approved policy."
+}

@@ -1,0 +1,37 @@
+{
+  "cityId": "chicago",
+  "status": "componentwise_component_release",
+  "inputMetadata": "data/cities/chicago/thermal/processed/landsat_summer_2024_multi_scene_candidate/landsat_summer_chicago_median_composite_metadata.json",
+  "sourceCandidateDirectory": "data/cities/chicago/overlays/landsat_summer_2024_componentwise_candidate",
+  "promotedDirectory": "data/cities/chicago/overlays/landsat_summer_2024_componentwise",
+  "componentCountInSourceMask": 5,
+  "eligibleSourceComponents": 1,
+  "spectralComponents": [
+    {
+      "componentId": "source-1",
+      "spectralComponentId": "source-1-reduced-1",
+      "sourcePixelCount": 672329,
+      "reducedCellCount": 12635,
+      "lambda2": 0.00010039148684981149,
+      "cheegerConductance": 0.0033842880217482135,
+      "fiedlerCutSize": 5786,
+      "factor": 7
+    },
+    {
+      "componentId": "source-1",
+      "spectralComponentId": "source-1-reduced-2",
+      "sourcePixelCount": 672329,
+      "reducedCellCount": 567,
+      "lambda2": 0.0057248155125967926,
+      "cheegerConductance": 0.030162792780267837,
+      "fiedlerCutSize": 311,
+      "factor": 7
+    }
+  ],
+  "truthStatus": "observed_derived_componentwise",
+  "limitations": [
+    "Overlays are derived from QA-valid Landsat land-surface temperature, not air temperature or personal exposure.",
+    "Cooling access is a low-temperature-sink linkage proxy, not verified cooling infrastructure or pedestrian accessibility.",
+    "The graph is component-wise; no citywide Cheeger score or citywide priority ranking is released."
+  ]
+}

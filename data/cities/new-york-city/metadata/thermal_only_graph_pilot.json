@@ -1,0 +1,11 @@
+{
+  "cityId": "new-york-city",
+  "pilotId": "nyc-thermal-only-2024-09-03-v0",
+  "status": "blocked_by_disconnected_graph",
+  "input": "data/cities/new-york-city/thermal/processed/lc08_l2sp_014032_20240903_02_t1_metadata.json",
+  "command": "run_pipeline(max_size=120, reliability_trials=8, city=new-york-city, boundary=municipal_boundary.geojson)",
+  "observedError": "Input rasters produce a disconnected graph; mask gaps or analyze connected components separately.",
+  "outputsPromoted": false,
+  "requiredDecision": "Choose and document a connected-component policy that does not bridge QA-invalid gaps: component-wise spectral analysis, a declared coverage threshold, or a scientifically justified gap treatment.",
+  "limitations": ["This is a method-readiness pilot, not a released NYC spectral study.", "No Cheeger, cooling-access, spectral-gap, or intervention claim was generated."]
+}

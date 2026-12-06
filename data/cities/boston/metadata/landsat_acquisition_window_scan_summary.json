@@ -1,0 +1,19 @@
+{
+  "cityId": "boston",
+  "status": "diagnostic",
+  "inventoryCandidateCount": 17,
+  "scannedCount": 12,
+  "bestObservedWindow": {
+    "sceneId": "LC08_L2SP_012031_20240905_02_T1",
+    "reportedCloudCover": 0.3,
+    "validFractionBeforeReprojection": 0.25395310155303646,
+    "validPixelsBeforeReprojection": 140464,
+    "validRowRangeBeforeReprojection": [0, 616]
+  },
+  "bestPath": "012031",
+  "path011031Result": "The scanned 011031 candidates had zero valid pixels inside the Boston boundary.",
+  "path012030Result": "The scanned 012030 candidates ranged from 8.22% to 12.93% valid source-window coverage and had truncated valid row ranges.",
+  "path012031Result": "The scanned 012031 candidates ranged from 24.28% to 25.40% valid source-window coverage with full source row ranges.",
+  "outputsPromoted": false,
+  "interpretation": "The current inventory does not contain a single near-complete Boston thermal acquisition. A multi-scene composite anchored on 012031 is the strongest available Landsat candidate, but remains partial."
+}
