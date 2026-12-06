@@ -130,6 +130,47 @@ export function createApiApp(
       }
       const plugins = await pluginRegistry.describeAll(parsed.data, repo);
       return c.json({ plugins });
+    })
+    .get('/cities/:cityId/alerts', async (c) => {
+      const parsed = CityIdSchema.safeParse(c.req.param('cityId'));
+      if (!parsed.success) {
+        return c.json({ error: 'Invalid city identifier' }, 400);
+      }
+      const cityId = parsed.data;
+      const reports = await repo.listReportsByCity(cityId);
+      const analytics = await repo.getCityAnalytics(cityId);
+
+      const alerts = [];
+      if (analytics.maxSurfaceTempC > 40) {
+        alerts.push({
+          id: `alert-heat-${cityId}`,
+          type: 'heat_warning' as const,
+          title: 'Extreme Heat & Fire Risk Advisory',
+          description: `Metropolitan surface temperature peaking at ${analytics.maxSurfaceTempC.toFixed(1)}°C with elevated thermal stress.`,
+          severity: 'extreme' as const,
+          timestamp: new Date().toISOString(),
+        });
+      }
+
+      const extremeReports = reports.filter(
+        (r) => r.severity === 'extreme' || r.severity === 'high',
+      );
+      for (const rep of extremeReports.slice(0, 3)) {
+        alerts.push({
+          id: `alert-report-${rep.id}`,
+          type: 'fire_hazard' as const,
+          title: `Flash Hotspot / Fire Hazard: ${rep.neighborhood}`,
+          description: rep.description,
+          severity:
+            rep.severity === 'extreme'
+              ? ('extreme' as const)
+              : ('high' as const),
+          timestamp: rep.reportedAt,
+          tractName: rep.neighborhood,
+        });
+      }
+
+      return c.json({ alerts });
     });
 
   return routes;

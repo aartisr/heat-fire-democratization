@@ -12,6 +12,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect } from 'react';
 import { useAtlasStore } from '../entities/city/model/use-atlas-store.ts';
 import { ReportSubmitDialog } from '../features/citizen-reporting/ReportSubmitDialog.tsx';
+import { EmergencyAlertWidget } from '../features/emergency-alerts/EmergencyAlertWidget.tsx';
 import { EquityGridPage } from '../pages/EquityGridPage.tsx';
 import { ExplorerPage } from '../pages/ExplorerPage.tsx';
 import { ReportsPage } from '../pages/ReportsPage.tsx';
@@ -80,6 +81,7 @@ function RootLayout() {
         <Outlet />
       </div>
       <ReportSubmitDialog />
+      <EmergencyAlertWidget />
 
       <AnimatePresence>
         {toastMessage && (
