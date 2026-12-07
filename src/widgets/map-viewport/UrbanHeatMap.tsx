@@ -200,6 +200,9 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
     null,
   );
   const [wildfirePanelOpen, setWildfirePanelOpen] = useState(false);
+  const [wildfireScreenPositions, setWildfireScreenPositions] = useState<
+    Record<string, { x: number; y: number }>
+  >({});
 
   const selectedTractId = useAtlasStore((s) => s.selectedTractId);
   const hoveredTractId = useAtlasStore((s) => s.hoveredTractId);
@@ -229,6 +232,35 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
       essential: true,
     });
   };
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+
+    let frame = 0;
+    const updatePositions = () => {
+      frame = 0;
+      const nextPositions: Record<string, { x: number; y: number }> = {};
+      for (const event of wildfires) {
+        const point = map.project([event.lng, event.lat]);
+        nextPositions[event.id] = { x: point.x, y: point.y };
+      }
+      setWildfireScreenPositions(nextPositions);
+    };
+    const scheduleUpdate = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(updatePositions);
+    };
+
+    updatePositions();
+    map.on('move', scheduleUpdate);
+    map.on('resize', scheduleUpdate);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      map.off('move', scheduleUpdate);
+      map.off('resize', scheduleUpdate);
+    };
+  }, [mapReady, wildfires]);
 
   // Initialize MapLibre GL + deck.gl MapboxOverlay once
   useEffect(() => {
@@ -682,6 +714,27 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
   return (
     <div className="relative h-full w-full overflow-hidden bg-slate-100">
       <div ref={containerRef} className="h-full w-full" />
+
+      {wildfires.map((event) => {
+        const position = wildfireScreenPositions[event.id];
+        if (!position) return null;
+        return (
+          <button
+            key={event.id}
+            type="button"
+            onClick={() => focusWildfire(event)}
+            aria-label={`Focus ${event.name} wildfire scenario`}
+            title={`Focus ${event.name}`}
+            className="absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+            style={{ left: position.x, top: position.y }}
+          >
+            <span className="absolute inset-0 animate-ping rounded-full bg-red-400/35" aria-hidden="true" />
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-red-700 text-white shadow-lg shadow-red-950/30">
+              <Flame className="h-5 w-5 animate-[wildfire-flame_1.1s_ease-in-out_infinite]" aria-hidden="true" />
+            </span>
+          </button>
+        );
+      })}
 
       {wildfires.length > 0 && !pickPinOnMapMode && (
         <div className="absolute left-3 top-3 z-20 w-[min(320px,calc(100vw-1.5rem))] sm:left-4">

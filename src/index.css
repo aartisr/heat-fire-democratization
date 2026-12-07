@@ -56,6 +56,22 @@
   }
 }
 
+@keyframes wildfire-flame {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg) scale(1);
+    filter: drop-shadow(0 0 4px rgb(239 68 68 / 0.55));
+  }
+  35% {
+    transform: translateY(-2px) rotate(4deg) scale(1.08);
+    filter: drop-shadow(0 0 8px rgb(249 115 22 / 0.8));
+  }
+  68% {
+    transform: translateY(1px) rotate(-5deg) scale(0.94);
+    filter: drop-shadow(0 0 5px rgb(239 68 68 / 0.7));
+  }
+}
+
 .maplibregl-ctrl-attrib {
   font-size: 10px !important;
   background: rgba(255, 255, 255, 0.85) !important;

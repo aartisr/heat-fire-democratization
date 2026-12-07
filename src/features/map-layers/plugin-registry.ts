@@ -1,11 +1,6 @@
 import { HeatmapLayer } from '@deck.gl/aggregation-layers';
 import type { Layer, PickingInfo } from '@deck.gl/core';
-import {
-  ColumnLayer,
-  PolygonLayer,
-  ScatterplotLayer,
-  TextLayer,
-} from '@deck.gl/layers';
+import { ColumnLayer, PolygonLayer, ScatterplotLayer } from '@deck.gl/layers';
 import type {
   CitizenReport,
   CityProfile,
@@ -392,8 +387,8 @@ class WildfireEventLayerPlugin implements MapLayerPlugin {
   readonly defaultVisible = true;
   readonly legendSummary = 'Red zone = active or monitored wildfire scenario';
 
-  createLayer(ctx: MapLayerContext): Layer[] {
-    const zones = new ScatterplotLayer<WildfireEvent>({
+  createLayer(ctx: MapLayerContext): Layer {
+    return new ScatterplotLayer<WildfireEvent>({
       id: 'wildfire-events-layer',
       data: ctx.wildfires,
       pickable: true,
@@ -423,23 +418,6 @@ class WildfireEventLayerPlugin implements MapLayerPlugin {
         }
       },
     });
-    const markers = new TextLayer<WildfireEvent>({
-      id: 'wildfire-events-markers-layer',
-      data: ctx.wildfires,
-      pickable: false,
-      getPosition: (event) => [event.lng, event.lat],
-      getText: () => '🔥',
-      getSize: 24,
-      getColor: [127, 29, 29, 255],
-      sizeUnits: 'pixels',
-      billboard: true,
-      getTextAnchor: 'middle',
-      getAlignmentBaseline: 'center',
-      updateTriggers: {
-        getPosition: [ctx.wildfires],
-      },
-    });
-    return [zones, markers];
   }
 }
 
