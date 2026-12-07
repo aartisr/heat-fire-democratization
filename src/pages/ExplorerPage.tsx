@@ -61,7 +61,7 @@ export function ExplorerPage() {
     <div
       role="group"
       aria-label="Dashboard workspace layout"
-      className="inline-flex items-center gap-0.5 rounded-md border border-slate-200 bg-slate-100 p-0.5"
+      className="flex w-full items-center gap-0.5 rounded-md border border-slate-200 bg-slate-100 p-0.5 sm:w-auto"
     >
       {(
         [
@@ -76,7 +76,7 @@ export function ExplorerPage() {
             key={id}
             type="button"
             onClick={() => setViewMode(id)}
-            className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 rounded px-2.5 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${
+            className={`inline-flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 truncate rounded px-2 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:flex-none sm:px-2.5 ${
               active
                 ? 'bg-white text-slate-900 shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -91,7 +91,7 @@ export function ExplorerPage() {
   );
 
   return (
-    <div className="flex h-[calc(100vh-3.5rem)] flex-col overflow-hidden">
+    <div className="flex min-h-[calc(100dvh-6rem)] flex-col overflow-visible md:h-[calc(100dvh-3.5rem)] md:min-h-0 md:overflow-hidden">
       <CityToolbar
         cities={cities}
         showExtrusionToggle={viewMode !== 'grid'}
@@ -99,7 +99,7 @@ export function ExplorerPage() {
       />
 
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        <aside className="w-full shrink-0 max-h-[36vh] overflow-y-auto border-b border-slate-200 bg-white p-4 sm:p-5 md:max-h-none md:w-[320px] lg:w-[360px] md:border-b-0 md:border-r">
+        <aside className="min-w-0 w-full max-h-[38dvh] shrink-0 overflow-y-auto border-b border-slate-200 bg-white p-3 sm:p-5 md:max-h-none md:w-[320px] md:border-b-0 md:border-r lg:w-[360px]">
           {analytics ? (
             <motion.div
               key={activeCityId}
@@ -153,10 +153,10 @@ export function ExplorerPage() {
           </div>
         </aside>
 
-        <main className="flex min-h-0 flex-1 flex-col overflow-hidden bg-slate-100">
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-visible bg-slate-100 md:overflow-hidden">
           {viewMode !== 'grid' && (
             <div
-              className={`relative min-h-[320px] flex-1 ${
+              className={`relative min-h-[360px] flex-1 md:min-h-[320px] ${
                 viewMode === 'split' ? 'border-b border-slate-200' : ''
               }`}
             >
@@ -217,8 +217,8 @@ export function ExplorerPage() {
                 onHoverTract={setHoveredTract}
                 heightClassName={
                   viewMode === 'grid'
-                    ? 'h-[calc(100vh-12.5rem)]'
-                    : 'h-[216px]'
+                    ? 'h-[calc(100dvh-10.5rem)] sm:h-[calc(100dvh-12.5rem)]'
+                    : 'h-[300px] sm:h-[320px] md:h-[216px]'
                 }
                 className="border-0"
               />

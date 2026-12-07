@@ -35,17 +35,17 @@ export function TopBar() {
   };
 
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between gap-6 border-b border-slate-200 bg-white px-6">
-      <div className="flex items-center gap-4">
+    <header className="flex min-h-14 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-3 py-2 sm:px-4 md:h-14 md:flex-nowrap md:gap-6 md:px-6 md:py-0">
+      <div className="flex min-w-0 flex-1 items-center gap-3 md:gap-4">
         <Link
           to="/explorer"
-          className="text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          className="min-w-0 truncate text-sm font-bold tracking-tight text-slate-900 sm:text-base md:shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         >
           Urban Heat Commons
         </Link>
 
         {/* Persistent City Switcher Dropdown */}
-        <div className="relative flex items-center">
+        <div className="relative hidden items-center md:flex">
           <div className="pointer-events-none absolute left-2.5 flex items-center text-slate-500">
             <Building2 className="h-3.5 w-3.5" />
           </div>
@@ -101,7 +101,7 @@ export function TopBar() {
         <button
           type="button"
           onClick={() => openReportDialog('report')}
-          className="cursor-pointer whitespace-nowrap shrink-0 rounded-md bg-blue-700 px-4 py-2 text-xs font-medium text-white transition-colors duration-150 hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          className="cursor-pointer whitespace-nowrap rounded-md bg-blue-700 px-3 py-2 text-xs font-medium text-white transition-colors duration-150 hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:px-4"
         >
           Report Heat
         </button>

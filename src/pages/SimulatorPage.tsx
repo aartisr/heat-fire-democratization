@@ -47,12 +47,12 @@ export function SimulatorPage() {
     <div
       role="group"
       aria-label="Simulator view mode"
-      className="inline-flex items-center gap-0.5 rounded-md border border-slate-200 bg-slate-100 p-0.5"
+      className="flex w-full items-center gap-0.5 rounded-md border border-slate-200 bg-slate-100 p-0.5 sm:w-auto"
     >
       <button
         type="button"
         onClick={() => setViewMode('dashboard')}
-        className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 rounded px-2.5 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-blue-700 ${
+        className={`inline-flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 truncate rounded px-2 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-blue-700 sm:flex-none sm:px-2.5 ${
           viewMode === 'dashboard'
             ? 'bg-white text-slate-900 shadow-xs'
             : 'text-slate-600 hover:text-slate-900'
@@ -64,7 +64,7 @@ export function SimulatorPage() {
       <button
         type="button"
         onClick={() => setViewMode('map')}
-        className={`inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 rounded px-2.5 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-blue-700 ${
+        className={`inline-flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 truncate rounded px-2 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-blue-700 sm:flex-none sm:px-2.5 ${
           viewMode === 'map'
             ? 'bg-white text-slate-900 shadow-xs'
             : 'text-slate-600 hover:text-slate-900'
@@ -77,14 +77,14 @@ export function SimulatorPage() {
   );
 
   return (
-    <div className="flex min-h-[calc(100vh-3.5rem)] flex-col bg-slate-50">
+    <div className="flex min-h-[calc(100dvh-6rem)] flex-col bg-slate-50 md:min-h-[calc(100dvh-3.5rem)]">
       <CityToolbar
         cities={cities}
         showExtrusionToggle={viewMode === 'map'}
         rightActions={viewSwitcher}
       />
 
-      <div className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6">
+      <div className="mx-auto w-full max-w-[1440px] flex-1 p-3 sm:p-6">
         {viewMode === 'dashboard' ? (
           activeCity && tracts.length > 0 ? (
             <CoolingInterventionDashboard
@@ -101,7 +101,7 @@ export function SimulatorPage() {
           )
         ) : (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <section className="rounded-lg border border-slate-200 bg-white p-6 lg:col-span-5">
+            <section className="rounded-lg border border-slate-200 bg-white p-4 sm:p-6 lg:col-span-5">
               {activeCity && tracts.length > 0 ? (
                 <CoolingSimulatorWorkbench
                   city={activeCity}

@@ -218,7 +218,7 @@ export function ReportSubmitDialog() {
 
         <RadixTabs.Content value="report" className="mt-4">
           <form onSubmit={handleSubmitReport} className="space-y-4">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className="mb-1.5 block text-xs font-medium text-slate-700">
                   Severity
@@ -257,7 +257,7 @@ export function ReportSubmitDialog() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="ambient-est-input"
@@ -310,18 +310,18 @@ export function ReportSubmitDialog() {
               />
             </div>
 
-            <div className="flex justify-end gap-3 border-t border-slate-200 pt-4">
+            <div className="flex flex-col-reverse gap-2 border-t border-slate-200 pt-4 sm:flex-row sm:justify-end sm:gap-3">
               <button
                 type="button"
                 onClick={closeReportDialog}
-                className="cursor-pointer whitespace-nowrap shrink-0 rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="w-full cursor-pointer whitespace-nowrap rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 sm:w-auto"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={createReport.isPending}
-                className="cursor-pointer whitespace-nowrap shrink-0 rounded-md bg-blue-700 px-4 py-2 text-xs font-medium text-white hover:bg-blue-800 disabled:opacity-50"
+                className="w-full cursor-pointer whitespace-nowrap rounded-md bg-blue-700 px-4 py-2 text-xs font-medium text-white hover:bg-blue-800 disabled:opacity-50 sm:w-auto"
               >
                 {createReport.isPending ? 'Saving...' : 'Submit Report'}
               </button>
@@ -331,7 +331,7 @@ export function ReportSubmitDialog() {
 
         <RadixTabs.Content value="sensor" className="mt-4">
           <form onSubmit={handleSubmitSensor} className="space-y-4">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="sensor-label"
@@ -367,7 +367,7 @@ export function ReportSubmitDialog() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="sensor-temp"
@@ -423,18 +423,18 @@ export function ReportSubmitDialog() {
               />
             </div>
 
-            <div className="flex justify-end gap-3 border-t border-slate-200 pt-4">
+            <div className="flex flex-col-reverse gap-2 border-t border-slate-200 pt-4 sm:flex-row sm:justify-end sm:gap-3">
               <button
                 type="button"
                 onClick={closeReportDialog}
-                className="cursor-pointer whitespace-nowrap shrink-0 rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="w-full cursor-pointer whitespace-nowrap rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 sm:w-auto"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={createSensor.isPending}
-                className="cursor-pointer whitespace-nowrap shrink-0 rounded-md bg-blue-700 px-4 py-2 text-xs font-medium text-white hover:bg-blue-800 disabled:opacity-50"
+                className="w-full cursor-pointer whitespace-nowrap rounded-md bg-blue-700 px-4 py-2 text-xs font-medium text-white hover:bg-blue-800 disabled:opacity-50 sm:w-auto"
               >
                 {createSensor.isPending ? 'Registering...' : 'Register Sensor'}
               </button>

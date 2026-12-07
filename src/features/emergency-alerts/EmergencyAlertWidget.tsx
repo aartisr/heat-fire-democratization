@@ -57,7 +57,7 @@ export function EmergencyAlertWidget() {
     <div
       role="region"
       aria-label="Active emergency heat and fire warnings"
-      className="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"
+      className="fixed bottom-3 left-3 right-3 z-50 flex w-auto max-w-sm flex-col gap-2.5 pointer-events-none sm:bottom-6 sm:left-auto sm:right-6 sm:w-full"
     >
       {activeAlerts.map((alert) => {
         const isExtreme = alert.severity === 'extreme';

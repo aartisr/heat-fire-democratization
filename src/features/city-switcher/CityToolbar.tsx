@@ -28,12 +28,12 @@ export function CityToolbar({
   const activeCity = cities?.find((c) => c.id === activeCityId);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-6 py-3">
-      <div className="flex flex-wrap items-center gap-4">
+    <div className="flex flex-col gap-2 border-b border-slate-200 bg-white px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-3">
+      <div className="flex min-w-0 w-full flex-wrap items-center gap-2 sm:w-auto sm:gap-4">
         <div
           role="group"
           aria-label="Select metropolitan atlas"
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 p-1"
+          className="grid w-full grid-cols-3 items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 p-1 sm:inline-flex sm:w-auto"
         >
           {CITY_OPTIONS.map((opt) => {
             const active = activeCityId === opt.id;
@@ -42,7 +42,7 @@ export function CityToolbar({
                 key={opt.id}
                 type="button"
                 onClick={() => setActiveCity(opt.id)}
-                className={`cursor-pointer whitespace-nowrap shrink-0 rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${
+                  className={`min-w-0 cursor-pointer truncate rounded-md px-1.5 py-2 text-[11px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:shrink-0 sm:px-3 sm:py-1.5 sm:text-xs ${
                   active
                     ? 'bg-white text-slate-900 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -65,8 +65,10 @@ export function CityToolbar({
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
-        {rightActions}
+      <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-3">
+        {rightActions && (
+          <div className="w-full min-w-0 max-w-full sm:w-auto">{rightActions}</div>
+        )}
         {showExtrusionToggle && (
           <button
             type="button"
