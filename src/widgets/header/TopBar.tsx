@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { to: '/simulator', label: 'Simulator' },
   { to: '/equity-grid', label: 'Equity Grid' },
   { to: '/reports', label: 'Reports' },
+  { to: '/methods', label: 'Methods & Impact' },
 ] as const;
 
 export function TopBar() {

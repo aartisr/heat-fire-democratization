@@ -9,7 +9,13 @@ import {
   useRouterState,
 } from '@tanstack/react-router';
 import { AnimatePresence, motion } from 'motion/react';
-import { BarChart3, FileText, Grid3X3, Map as MapIcon } from 'lucide-react';
+import {
+  BarChart3,
+  FileText,
+  Grid3X3,
+  Map as MapIcon,
+  ShieldCheck,
+} from 'lucide-react';
 import { lazy, Suspense, useEffect } from 'react';
 import { ApiClientError } from '../shared/api/client.ts';
 import { useAtlasStore } from '../entities/city/model/use-atlas-store.ts';
@@ -38,6 +44,11 @@ const SimulatorPage = lazy(() =>
     default: SimulatorPage,
   })),
 );
+const MethodsPage = lazy(() =>
+  import('../pages/MethodsPage.tsx').then(({ MethodsPage }) => ({
+    default: MethodsPage,
+  })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -58,6 +69,7 @@ function MobileNavStrip() {
     { to: '/simulator', label: 'Simulate', Icon: BarChart3 },
     { to: '/equity-grid', label: 'Equity', Icon: Grid3X3 },
     { to: '/reports', label: 'Reports', Icon: FileText },
+    { to: '/methods', label: 'Methods', Icon: ShieldCheck },
   ] as const;
 
   return (
@@ -181,6 +193,12 @@ const reportsRoute = createRoute({
   component: ReportsPage,
 });
 
+const methodsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/methods',
+  component: MethodsPage,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   explorerRoute,
@@ -188,6 +206,7 @@ const routeTree = rootRoute.addChildren([
   coolingDashboardRoute,
   equityGridRoute,
   reportsRoute,
+  methodsRoute,
 ]);
 
 export const router = createRouter({ routeTree });

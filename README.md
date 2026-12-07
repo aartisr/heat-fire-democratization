@@ -19,6 +19,30 @@ The project runs in three environments without changing application behavior:
 
 The included dataset is deterministic demonstration data. It is not a live emergency-response system and should not replace official weather, fire, medical, or public-safety guidance.
 
+## GENIUS Olympiad judging story
+
+The product is designed to make the project easy to understand, question, and evaluate during a short presentation. The recommended demonstration sequence is:
+
+1. **Frame the problem** in [Methods & Impact](/methods): explain heat inequity, the evidence chain, the decision loop, and the project’s limitations.
+2. **Show the evidence** in [Explorer](/explorer): select a city, identify a priority tract, inspect its heat, canopy, vulnerability, and cooling-access signals.
+3. **Test a solution** in [Simulator](/simulator): change intervention assumptions and compare projected temperature, HVI, residents protected, cost, and energy effects.
+4. **Defend the data** in [Equity Grid](/equity-grid): filter, sort, inspect, and export the neighborhood-level records.
+5. **Close the loop** in [Reports](/reports): show community observations and sensor records as a feedback mechanism for field validation.
+
+This maps directly to the rubric themes published by GENIUS Olympiad:
+
+| Rubric theme | Evidence in the project |
+| --- | --- |
+| Presentation and organization | A guided four-step decision loop, focused route names, explainable metrics, and a dedicated Methods & Impact narrative. |
+| Technical knowledge | Typed React/TypeScript frontend, Hono API, React Query, MapLibre/deck.gl, D3, Zod contracts, and documented architecture boundaries. |
+| Development methodology | Pure domain simulation, ports and adapters, swappable repositories, deterministic seed data, resilient Vercel adapter, and production quality gates. |
+| Research and data management | Explicit plugin registry for Landsat-9 TIRS, NAIP/LiDAR canopy, ACS/CDC equity data, community sensors, and citizen observations. |
+| Analysis and critical thinking | Transparent HVI/heat/canopy comparisons, intervention tradeoffs, scenario controls, exportable records, and responsible-interpretation guidance. |
+| End-product quality | Responsive adaptive navigation, virtualized data grid, resilient loading/error states, accessible controls, map stability, and progressive disclosure for overlays. |
+| Novelty and environmental value | A single evidence-to-action loop that connects geospatial exposure, inequity, community validation, and intervention simulation. |
+
+The site is a decision-support prototype. Its simulations are directional estimates and should be validated with local measurements, community expertise, and public process before implementation.
+
 ## Quick start
 
 Requirements:
