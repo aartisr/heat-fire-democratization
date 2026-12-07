@@ -1,39 +1,15 @@
-import { useIsFetching, useIsMutating } from '@tanstack/react-query';
 import { Check, LoaderCircle } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useRequestStatus } from '../../shared/api/request-status.ts';
 
 /**
- * A small, global acknowledgement for asynchronous work.
- * It stays out of the way when idle, but makes background requests visible
- * so users never have to infer whether a city change or refresh was received.
+ * Platform-level presentation for the application's async status contract.
+ * Request lifecycle logic lives in shared/api/request-status.ts so every
+ * surface gets the same behavior automatically.
  */
 export function RequestStatus() {
-  const fetchingCount = useIsFetching();
-  const mutatingCount = useIsMutating();
-  const isWorking = fetchingCount > 0 || mutatingCount > 0;
-  const [showCompleted, setShowCompleted] = useState(false);
+  const { phase, isWorking, label } = useRequestStatus();
 
-  useEffect(() => {
-    if (isWorking) {
-      setShowCompleted(false);
-      return;
-    }
-
-    const timer = window.setTimeout(() => setShowCompleted(true), 120);
-    const hideTimer = window.setTimeout(() => setShowCompleted(false), 1700);
-    return () => {
-      window.clearTimeout(timer);
-      window.clearTimeout(hideTimer);
-    };
-  }, [isWorking]);
-
-  if (!isWorking && !showCompleted) return null;
-
-  const label = isWorking
-    ? mutatingCount > 0
-      ? 'Saving your changes…'
-      : 'Loading the latest city data…'
-    : 'Data is up to date';
+  if (phase === 'idle') return null;
 
   return (
     <div
