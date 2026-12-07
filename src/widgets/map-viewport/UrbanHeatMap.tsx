@@ -667,7 +667,7 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
       <div ref={containerRef} className="h-full w-full" />
 
       {showInteractiveLegend && !pickPinOnMapMode && (
-        <div className="absolute bottom-4 left-4 z-10 max-h-[calc(100%-2rem)] overflow-y-auto rounded-lg">
+        <div className="absolute bottom-[calc(8rem+env(safe-area-inset-bottom))] left-3 z-10 max-h-[calc(100%-10rem)] overflow-y-auto rounded-lg sm:bottom-4 sm:left-4 sm:max-h-[calc(100%-2rem)]">
           <InteractiveMapLegend
             city={city}
             tracts={tracts}

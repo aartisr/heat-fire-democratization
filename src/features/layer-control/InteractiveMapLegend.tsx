@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Info, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronUp, Info, Layers3, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -41,7 +41,11 @@ export function InteractiveMapLegend({
   sensors: SensorNode[];
   reports: CitizenReport[];
 }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(() =>
+    typeof window === 'undefined'
+      ? true
+      : window.matchMedia('(min-width: 640px)').matches,
+  );
 
   const visibleLayerIds = useAtlasStore((s) => s.visibleLayerIds);
   const toggleLayer = useAtlasStore((s) => s.toggleLayer);
@@ -95,13 +99,14 @@ export function InteractiveMapLegend({
     <TooltipProvider>
       <Card
         size="sm"
-        className="w-[320px] max-w-[calc(100vw-2rem)] gap-0 rounded-lg border border-slate-200 bg-white/95 py-0 shadow-md ring-0 backdrop-blur-xs"
+        className="w-[calc(100vw-1.5rem)] max-w-[320px] gap-0 rounded-lg border border-slate-200 bg-white/95 py-0 shadow-md ring-0 backdrop-blur-xs sm:w-[320px]"
       >
         <Collapsible open={open} onOpenChange={setOpen}>
-          <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-slate-200 px-3.5 py-2.5">
+          <CardHeader className={`flex flex-row items-center justify-between gap-2 px-3.5 py-2.5 ${open ? 'border-b border-slate-200' : ''}`}>
             <div className="min-w-0">
-              <CardTitle className="text-xs font-semibold tracking-tight text-slate-900">
-                Geospatial Layers &amp; Legend
+              <CardTitle className="flex items-center gap-1.5 text-xs font-semibold tracking-tight text-slate-900">
+                <Layers3 className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
+                <span>{open ? 'Geospatial Layers & Legend' : 'Map layers'}</span>
               </CardTitle>
               <div className="mt-0.5 text-[11px] font-mono tabular-nums text-slate-500">
                 {stats.visibleTracts}/{tracts.length} tracts · {sensors.length}{' '}
