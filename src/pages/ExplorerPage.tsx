@@ -30,6 +30,7 @@ export function ExplorerPage() {
   const {
     data: cities = [],
     isError: citiesError,
+    isLoading: citiesLoading,
     refetch: refetchCities,
   } = useCitiesQuery();
   const {
@@ -47,6 +48,9 @@ export function ExplorerPage() {
     () => cities.find((c) => c.id === activeCityId) ?? cities[0],
     [cities, activeCityId],
   );
+
+  const telemetryError =
+    citiesError || tractsError || (!citiesLoading && cities.length === 0);
 
   const selectedTract = useMemo(
     () => tracts.find((t) => t.id === selectedTractId) ?? null,
@@ -156,7 +160,7 @@ export function ExplorerPage() {
                 viewMode === 'split' ? 'border-b border-slate-200' : ''
               }`}
             >
-              {citiesError || tractsError ? (
+              {telemetryError ? (
                 <div className="flex h-full flex-col items-center justify-center gap-3 bg-slate-100 p-6 text-center">
                   <p className="text-sm font-medium text-slate-900">
                     Unable to load geospatial telemetry

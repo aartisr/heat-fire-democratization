@@ -66,6 +66,13 @@ async function parseJsonOrThrow<T>(res: Response): Promise<T> {
 export async function fetchCities(signal?: AbortSignal): Promise<CityProfile[]> {
   const res = await apiClient.api.cities.$get(undefined, withSignal(signal));
   const data = await parseJsonOrThrow<{ cities: CityProfile[] }>(res);
+  if (!Array.isArray(data.cities) || data.cities.length === 0) {
+    throw new ApiClientError(
+      'The API returned no supported cities.',
+      502,
+      true,
+    );
+  }
   return data.cities;
 }
 
