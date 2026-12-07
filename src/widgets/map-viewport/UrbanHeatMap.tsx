@@ -10,7 +10,7 @@ import {
   type MapMouseEvent,
 } from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useAtlasStore } from '../../entities/city/model/use-atlas-store.ts';
 import { InteractiveMapLegend } from '../../features/layer-control/InteractiveMapLegend.tsx';
 import { MapOrientationControl } from '../../components/map/MapControl.tsx';
@@ -168,7 +168,7 @@ function buildFallbackReportsGeoJson(reports: CitizenReport[]): FeatureCollectio
   };
 }
 
-export function UrbanHeatMap({
+export const UrbanHeatMap = memo(function UrbanHeatMap({
   city,
   tracts,
   sensors,
@@ -787,4 +787,4 @@ export function UrbanHeatMap({
       )}
     </div>
   );
-}
+});

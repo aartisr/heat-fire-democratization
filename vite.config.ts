@@ -5,6 +5,8 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const projectRoot = import.meta.dirname;
+
   return {
     plugins: [
       react(),
@@ -19,8 +21,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(projectRoot, 'dist');
+          const srcAssets = path.resolve(projectRoot, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -30,7 +32,29 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(projectRoot, '.'),
+      },
+    },
+    build: {
+      // MapLibre and deck.gl are large, intentionally lazy-loaded rendering engines.
+      // Keep them in cacheable vendor chunks and warn only above their combined size.
+      chunkSizeWarningLimit: 1200,
+      rollupOptions: {
+        output: {
+          manualChunks(id: string): string | undefined {
+            if (id.includes('/node_modules/maplibre-gl/')) {
+              return 'maplibre';
+            }
+            if (
+              id.includes('/node_modules/@deck.gl/') ||
+              id.includes('/node_modules/@math.gl/') ||
+              id.includes('/node_modules/luma.gl/')
+            ) {
+              return 'deck-gl';
+            }
+            return undefined;
+          },
+        },
       },
     },
     server: {

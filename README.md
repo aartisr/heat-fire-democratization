@@ -1,69 +1,192 @@
-# Urban Heat Commons: Democratizing Climate Resilience & Thermal Equity
+# Urban Heat Commons
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue)](https://www.typescriptlang.org/)
-[![React 19](https://img.shields.io/badge/React-19-cyan)](https://react.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-teal)](https://tailwindcss.com/)
+Urban Heat Commons is a fast, open, multi-city workspace for understanding heat inequity and evaluating practical cooling interventions. It combines an interactive MapLibre/deck.gl map, a virtualized equity table, a cooling simulator, and community heat/sensor reporting in one installable TypeScript application.
 
-> *"Extreme urban heat is not merely a weather phenomenon; it is the deadliest and most inequitable consequence of modern urbanization. Urban Heat Commons was forged to strip away the monopoly on climate intelligence and return the power of survival to the neighborhoods bearing the heaviest thermal burden."*
+The project runs in three environments without changing application behavior:
 
----
+- local development with the integrated Vite + Express server;
+- a traditional Node deployment with the production server;
+- Vercel, with the same Hono API mounted as a serverless function.
 
-## The Core Thesis: Why Democratizing Heat & Fire Mitigation is a Moral Imperative
+## What it does
 
-For decades, high-resolution thermal infrared satellite telemetry, LiDAR canopy models, and climate microclimate simulations have been locked behind expensive enterprise GIS software, academic gatekeepers, and municipal silos. Meanwhile, low-income neighborhoods and historically marginalized communities—often starved of tree canopy and paved over with asphalt—absorb up to **5°C to 8°C higher surface temperatures** during heatwaves, triggering a cascade of heat stroke, cardiovascular crises, and wildfire vulnerability.
+- Explore Phoenix, New York City, and Los Angeles heat and equity indicators.
+- Toggle thermal, canopy, sensor, report, and cartographic layers.
+- Inspect neighborhood vulnerability, population, canopy, income, and surface-temperature metrics.
+- Simulate canopy, cool-roof, pavement, and cooling-center interventions.
+- Submit citizen heat reports and community sensor observations.
+- Expose typed API routes backed by a swappable spatial repository.
 
-**Urban Heat Commons** shatters these barriers. By fusing NASA/Landsat satellite observations, USDA NAIP/LiDAR vegetation models, and crowdsourced IoT sensor telemetry into an open-source, lightning-fast geospatial platform, we put institutional-grade climate modeling directly into the hands of community organizers, frontline residents, urban planners, and global researchers. Heat mitigation is no longer a top-down luxury; it is a democratized public commons.
+The included dataset is deterministic demonstration data. It is not a live emergency-response system and should not replace official weather, fire, medical, or public-safety guidance.
 
----
+## Quick start
 
-## Key Features & Capabilities
+Requirements:
 
-### 1. Multi-City Geospatial Thermal Explorer
-- **Interactive 3D Mapbox/MapLibre Engine**: Explore metropolitan heat islands across **Phoenix (AZ)**, **New York City (NY)**, and **Los Angeles (CA)** with smooth 3D building extrusions and terrain tilt.
-- **Dynamic Layer Legend & Granular Opacity Sliders**: Toggle and blend thermal surface anomalies, tree canopy coverage, and IoT sensor nodes with real-time visual fidelity.
-- **Interactive Methodology Popovers**: Every layer features rich informational popovers explaining exact data origins—from Landsat-9 TIRS thermal infrared calibration to airborne LiDAR canopy height models.
-- **URL State Persistence**: Share exact views instantly. Every zoom level, metropolitan selection, and active layer combination is synchronized directly to shareable URL search parameters.
+- Node.js `22.12.0` or newer
+- npm `10+` (Bun is also usable for local development)
 
-### 2. Cooling Intervention Simulator & D3 Bar Chart
-- **Real-Time Physics Domain Engine**: Simulate neighborhood-level microclimate cooling by dragging tree canopy expansion sliders (0% to +40%) alongside cool roof and reflective pavement retrofits.
-- **Diminishing Marginal Returns Physics**: Modeled mathematically so that low-canopy industrial and frontline tracts achieve significantly higher cooling drops (-2°C) than already verdant neighborhoods.
-- **Dynamic D3.2+ Bar Chart**: Responsive SVG bar chart featuring animated scales, gradient fills, top value labels with stroke halos, floating tooltips, and an instant toggle between **Cooling Drop (ΔT)** and **Before/After Surface Temperatures**.
+```bash
+npm install
+npm run dev
+```
 
-### 3. Heat Vulnerability & Equity Priority Grid
-- **Composite Heat Vulnerability Index (HVI)**: Ranks neighborhoods by combining surface temperature anomalies, lack of tree canopy, elderly/low-income population density, and baseline energy burden.
-- **Virtualized High-Performance Data Table**: Built with TanStack Table for lightning-fast sorting, multi-tier priority filtering (Critical, Elevated, Moderate), and instant CSV dataset exports.
+Open `http://localhost:3000`.
 
-### 4. Citizen Science & IoT Sensor Reporting
-- **Crowdsourced Thermal Observations**: Enable community residents to drop map pins, report extreme microclimate hot spots, upload ambient temperature estimates, and document vulnerable surface contexts (asphalt parking lots, barren bus stops).
-- **LoRaWAN & Municipal Sensor Grid**: Monitor live microclimate nodes streaming ambient temperature, relative humidity, and battery health across neighborhoods.
+The development server hosts the Vite application and forwards `/api/*` to the Hono API. The first API request initializes the local DuckDB data store. Local writes are stored under `.data/`, which is intentionally ignored by Git.
 
----
+## Production build
 
-## Architecture & Technology Stack
+```bash
+npm run lint
+npm run build
+NODE_ENV=production npm start
+```
 
-- **Frontend Framework**: React 19, TypeScript, Vite, Tailwind CSS v4.
-- **Geospatial Visualization**: MapLibre GL JS & deck.gl (`@deck.gl/mapbox`, `@deck.gl/aggregation-layers`) for high-performance vector polygons and WebGL heatmaps.
-- **Data Visualization**: D3.js (`d3-scale`, `d3-shape`, `d3-axis`) driving responsive, custom-styled SVG analytics.
-- **State Management & Routing**: Zustand global store with TanStack Router and seamless browser history search parameter synchronization.
-- **Backend & Persistence**: Node.js, Express, and spatial DuckDB database engine delivering lightning-fast geospatial queries.
+The build output is written to `dist/`. The production Node server serves that directory and exposes the same API routes.
 
----
+## Deploy to Vercel
 
-## Join the Movement: Contributing to the Commons
+This repository includes [`vercel.json`](./vercel.json) and [`api/[...path].ts`](./api/[...path].ts). Vercel will:
 
-Climate resilience cannot be built in isolation. Whether you are a frontline community organizer, a GIS scientist, a frontend developer, or a public health advocate, your voice and code make this platform stronger.
+1. install dependencies with npm;
+2. run `npm run build`;
+3. serve the Vite output from `dist/`;
+4. route `/api/*` to the Hono catch-all function;
+5. serve client-side routes through the SPA fallback.
 
-### How to Get Involved
-1. **Fork the Repository**: Clone [heat-fire-democratization](https://github.com/aartisr/heat-fire-democratization) to your local environment.
-2. **Install Dependencies**: Run `bun install` or `npm install`.
-3. **Launch Development Server**: Run `npm run dev` to start the live Vite server on port 3000.
-4. **Submit Pull Requests**: Add new city datasets, refine microclimate cooling algorithms, or enhance accessibility features.
+### Dashboard deployment
 
----
+Import the project into Vercel and keep these settings:
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | Vite |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Node.js version | `22.x` |
+
+No private registry, repository, token, or organization setting is required by the project. The committed npm lockfile uses the public npm registry.
+
+### CLI deployment
+
+```bash
+npx vercel
+npx vercel --prod
+```
+
+### Persistence on Vercel
+
+Vercel functions have ephemeral filesystems and may be recreated between invocations. The demo repository therefore falls back to an in-memory DuckDB database when a writable `.data/` directory is unavailable. Demo submissions are durable only for the lifetime of a warm function instance.
+
+For durable production submissions, implement `SpatialRepositoryPort` with a managed database adapter and inject it into `createApiApp`. The API contract and domain services do not need to change. Suitable adapters include hosted PostgreSQL/PostGIS or another managed datastore with a serverless-safe client.
+
+## Architecture
+
+The codebase follows a lightweight hexagonal architecture:
+
+```text
+UI routes and widgets
+        │
+TanStack Router + React Query + Zustand
+        │
+Typed API client ───── Hono route application
+                             │
+              domain services + port interfaces
+                             │
+             DuckDB adapter / future DB adapter
+```
+
+### Frontend boundaries
+
+- `src/pages/` — route-level composition only.
+- `src/features/` — user-facing workflows such as reporting, layer control, and simulation.
+- `src/widgets/` — reusable page-scale visual modules.
+- `src/entities/` — domain data access and client-side entity state.
+- `src/components/` — reusable UI and map primitives.
+- `src/shared/` — schemas, formatting, API client, and shared UI primitives.
+
+Routes are lazy-loaded. MapLibre and deck.gl are isolated into cacheable vendor chunks, and the map viewport is memoized to reduce avoidable WebGL work.
+
+### Backend boundaries
+
+- `src/server/app.ts` defines the framework-level API contract.
+- `src/core/domain/` contains framework-independent calculations.
+- `src/core/ports/` defines replaceable repository/plugin interfaces.
+- `src/server/adapters/` contains persistence implementations.
+- `src/server/plugins/` contains extensible data-source descriptors.
+- `api/[...path].ts` is only a Vercel adapter; it does not duplicate API logic.
+
+### Extension points
+
+Add capabilities through the existing seams:
+
+1. Add or replace a repository implementing `SpatialRepositoryPort`.
+2. Inject it into `createApiApp(repository, pluginRegistry, simulator)`.
+3. Add domain logic as a pure service under `src/core/domain/`.
+4. Add a feature workflow under `src/features/`.
+5. Add a route-level page under `src/pages/` and lazy-load it in `src/app/router.tsx`.
+6. Add a map visualization through `MapLayerPluginRegistry` rather than coupling it to page components.
+
+## API surface
+
+All routes are under `/api`:
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| `GET` | `/health` | Liveness check |
+| `GET` | `/cities` | List supported cities |
+| `GET` | `/cities/:cityId/tracts` | Query neighborhood tracts |
+| `GET` | `/cities/:cityId/analytics` | Get city summary and hotspots |
+| `GET` | `/cities/:cityId/cartography` | Get cartographic features |
+| `GET` | `/cities/:cityId/sensors` | List community sensors |
+| `GET` | `/cities/:cityId/reports` | List citizen reports |
+| `GET` | `/cities/:cityId/plugins` | List active data-source plugins |
+| `POST` | `/sensors` | Create a sensor record |
+| `POST` | `/reports` | Create a citizen report |
+| `POST` | `/simulate` | Run a cooling intervention simulation |
+
+Request bodies and route parameters are validated with shared Zod schemas. The browser client is generated from the Hono app type, so frontend requests stay synchronized with the server contract at compile time.
+
+## Configuration
+
+The application runs with sensible defaults and does not require secrets for the included demo dataset. Copy `.env.example` only when integrating an external service.
+
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | Local Node server port; defaults to `3000` |
+| `NODE_ENV` | Set to `production` for the static production server |
+| `DISABLE_HMR` | Set to `true` to disable Vite HMR/file watching |
+| `GEMINI_API_KEY` | Optional integration secret for future AI-assisted workflows |
+| `APP_URL` | Optional canonical deployment URL |
+
+Never commit `.env` files or secret values.
+
+## Quality gates
+
+```bash
+npm run lint       # strict TypeScript check
+npm run build      # production bundle
+git diff --check   # whitespace and patch hygiene
+```
+
+Before merging a change, verify the affected route manually and confirm that API behavior, map interactions, URL navigation, report submission, and simulator output still work. Keep domain calculations pure and add tests around them when changing formulas.
+
+## Performance principles
+
+- Load expensive route and visualization code only when needed.
+- Keep server state in React Query and UI interaction state in Zustand.
+- Centralize query keys so invalidation and prefetching remain consistent.
+- Pass cancellation signals through API reads to stop stale city requests.
+- Memoize expensive map boundaries and avoid rebuilding WebGL layers without changed inputs.
+- Keep the domain core free of UI and framework dependencies.
+- Prefer bounded, paginated, or virtualized data views as datasets grow.
+- Use a serverless-safe managed persistence adapter before accepting production traffic on Vercel.
+
+## Contributing
+
+Small, focused changes are preferred. Preserve public API types, keep adapters behind ports, and run the quality gates before opening a change for review. For new features, document the user workflow, data contract, persistence impact, and performance characteristics.
 
 ## License
 
-Distributed under the **MIT License**. See `LICENSE` for more information.
-
-> *"When communities hold the map of their own survival, climate justice becomes unstoppable."*
+This project is distributed under the MIT License.

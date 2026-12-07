@@ -9,15 +9,32 @@ import {
   useRouterState,
 } from '@tanstack/react-router';
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { useAtlasStore } from '../entities/city/model/use-atlas-store.ts';
 import { ReportSubmitDialog } from '../features/citizen-reporting/ReportSubmitDialog.tsx';
 import { EmergencyAlertWidget } from '../features/emergency-alerts/EmergencyAlertWidget.tsx';
-import { EquityGridPage } from '../pages/EquityGridPage.tsx';
-import { ExplorerPage } from '../pages/ExplorerPage.tsx';
-import { ReportsPage } from '../pages/ReportsPage.tsx';
-import { SimulatorPage } from '../pages/SimulatorPage.tsx';
 import { TopBar } from '../widgets/header/TopBar.tsx';
+
+const EquityGridPage = lazy(() =>
+  import('../pages/EquityGridPage.tsx').then(({ EquityGridPage }) => ({
+    default: EquityGridPage,
+  })),
+);
+const ExplorerPage = lazy(() =>
+  import('../pages/ExplorerPage.tsx').then(({ ExplorerPage }) => ({
+    default: ExplorerPage,
+  })),
+);
+const ReportsPage = lazy(() =>
+  import('../pages/ReportsPage.tsx').then(({ ReportsPage }) => ({
+    default: ReportsPage,
+  })),
+);
+const SimulatorPage = lazy(() =>
+  import('../pages/SimulatorPage.tsx').then(({ SimulatorPage }) => ({
+    default: SimulatorPage,
+  })),
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -78,7 +95,15 @@ function RootLayout() {
       <TopBar />
       <MobileNavStrip />
       <div className="flex-1">
-        <Outlet />
+        <Suspense
+          fallback={
+            <div className="flex min-h-[calc(100vh-3.5rem)] items-center justify-center bg-slate-50 text-sm text-slate-500">
+              Loading workspace…
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </div>
       <ReportSubmitDialog />
       <EmergencyAlertWidget />

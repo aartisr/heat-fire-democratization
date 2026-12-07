@@ -18,59 +18,60 @@ import type {
   SimulationInput,
   TractFilterQuery,
 } from '../../../shared/schemas/heat.ts';
+import { cityQueryKeys } from './query-keys.ts';
 
 export function useCitiesQuery() {
   return useQuery({
-    queryKey: ['cities'],
-    queryFn: fetchCities,
+    queryKey: cityQueryKeys.all,
+    queryFn: ({ signal }) => fetchCities(signal),
     staleTime: 5 * 60 * 1000,
   });
 }
 
 export function useCartographyQuery(cityId: CityId) {
   return useQuery({
-    queryKey: ['cartography', cityId],
-    queryFn: () => fetchCityCartography(cityId),
+    queryKey: cityQueryKeys.cartography(cityId),
+    queryFn: ({ signal }) => fetchCityCartography(cityId, signal),
     staleTime: 10 * 60 * 1000,
   });
 }
 
 export function useTractsQuery(cityId: CityId, filter?: TractFilterQuery) {
   return useQuery({
-    queryKey: ['tracts', cityId, filter?.tier ?? 'all', filter?.search ?? ''],
-    queryFn: () => fetchCityTracts(cityId, filter),
+    queryKey: cityQueryKeys.tracts(cityId, filter),
+    queryFn: ({ signal }) => fetchCityTracts(cityId, filter, signal),
     staleTime: 60 * 1000,
   });
 }
 
 export function useAnalyticsQuery(cityId: CityId) {
   return useQuery({
-    queryKey: ['analytics', cityId],
-    queryFn: () => fetchCityAnalytics(cityId),
+    queryKey: cityQueryKeys.analytics(cityId),
+    queryFn: ({ signal }) => fetchCityAnalytics(cityId, signal),
     staleTime: 30 * 1000,
   });
 }
 
 export function useSensorsQuery(cityId: CityId) {
   return useQuery({
-    queryKey: ['sensors', cityId],
-    queryFn: () => fetchCitySensors(cityId),
+    queryKey: cityQueryKeys.sensors(cityId),
+    queryFn: ({ signal }) => fetchCitySensors(cityId, signal),
     staleTime: 30 * 1000,
   });
 }
 
 export function useReportsQuery(cityId: CityId) {
   return useQuery({
-    queryKey: ['reports', cityId],
-    queryFn: () => fetchCityReports(cityId),
+    queryKey: cityQueryKeys.reports(cityId),
+    queryFn: ({ signal }) => fetchCityReports(cityId, signal),
     staleTime: 30 * 1000,
   });
 }
 
 export function usePluginsQuery(cityId: CityId) {
   return useQuery({
-    queryKey: ['plugins', cityId],
-    queryFn: () => fetchCityPlugins(cityId),
+    queryKey: cityQueryKeys.plugins(cityId),
+    queryFn: ({ signal }) => fetchCityPlugins(cityId, signal),
     staleTime: 60 * 1000,
   });
 }
@@ -80,9 +81,9 @@ export function useCreateReportMutation(cityId: CityId) {
   return useMutation({
     mutationFn: (input: CreateReportInput) => createCitizenReport(input),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['reports', cityId] });
-      void queryClient.invalidateQueries({ queryKey: ['analytics', cityId] });
-      void queryClient.invalidateQueries({ queryKey: ['plugins', cityId] });
+      void queryClient.invalidateQueries({ queryKey: cityQueryKeys.reports(cityId) });
+      void queryClient.invalidateQueries({ queryKey: cityQueryKeys.analytics(cityId) });
+      void queryClient.invalidateQueries({ queryKey: cityQueryKeys.plugins(cityId) });
     },
   });
 }
@@ -92,9 +93,9 @@ export function useCreateSensorMutation(cityId: CityId) {
   return useMutation({
     mutationFn: (input: CreateSensorInput) => createSensorNode(input),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['sensors', cityId] });
-      void queryClient.invalidateQueries({ queryKey: ['analytics', cityId] });
-      void queryClient.invalidateQueries({ queryKey: ['plugins', cityId] });
+      void queryClient.invalidateQueries({ queryKey: cityQueryKeys.sensors(cityId) });
+      void queryClient.invalidateQueries({ queryKey: cityQueryKeys.analytics(cityId) });
+      void queryClient.invalidateQueries({ queryKey: cityQueryKeys.plugins(cityId) });
     },
   });
 }
