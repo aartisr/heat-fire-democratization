@@ -185,8 +185,17 @@ export function ExplorerPage() {
                   cartography={cartography}
                 />
               ) : (
-                <div className="flex h-full items-center justify-center bg-slate-100 text-sm text-slate-500">
-                  Loading geospatial thermal canvas...
+                <div className="flex h-full flex-col items-center justify-center gap-2 bg-slate-100 p-6 text-center text-sm text-slate-600">
+                  <span
+                    className="h-5 w-5 animate-spin rounded-full border-2 border-slate-300 border-t-blue-700"
+                    aria-hidden="true"
+                  />
+                  <span className="font-medium text-slate-700">
+                    Loading geospatial thermal canvas…
+                  </span>
+                  <span className="text-xs text-slate-500">
+                    Fetching boundaries, neighborhoods, and telemetry.
+                  </span>
                 </div>
               )}
             </div>

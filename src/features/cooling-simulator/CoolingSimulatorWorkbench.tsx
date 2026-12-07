@@ -1,4 +1,4 @@
-import { RotateCcw } from 'lucide-react';
+import { LoaderCircle, RotateCcw } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
 import { CoolingInterventionEngine } from '../../core/domain/cooling-simulator.ts';
 import { useAtlasStore } from '../../entities/city/model/use-atlas-store.ts';
@@ -110,9 +110,21 @@ export function CoolingSimulatorWorkbench({
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">
-            Cooling Intervention Parameters
-          </h2>
+          <div className="flex items-center gap-2">
+            <h2 className="text-base font-semibold text-slate-900">
+              Cooling Intervention Parameters
+            </h2>
+            {simMutation.isPending && (
+              <span
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-blue-700"
+                role="status"
+                aria-live="polite"
+              >
+                <LoaderCircle className="h-3 w-3 animate-spin" aria-hidden="true" />
+                Updating model…
+              </span>
+            )}
+          </div>
           <p className="mt-1 text-xs text-slate-600">
             Model evapotranspiration, surface albedo, and cooling access across
             neighborhoods.

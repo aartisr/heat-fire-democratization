@@ -15,6 +15,7 @@ import { useAtlasStore } from '../entities/city/model/use-atlas-store.ts';
 import { ReportSubmitDialog } from '../features/citizen-reporting/ReportSubmitDialog.tsx';
 import { EmergencyAlertWidget } from '../features/emergency-alerts/EmergencyAlertWidget.tsx';
 import { TopBar } from '../widgets/header/TopBar.tsx';
+import { RequestStatus } from '../widgets/request-status/RequestStatus.tsx';
 
 const EquityGridPage = lazy(() =>
   import('../pages/EquityGridPage.tsx').then(({ EquityGridPage }) => ({
@@ -97,6 +98,7 @@ function RootLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <TopBar />
+      <RequestStatus />
       <MobileNavStrip />
       <div className="flex-1">
         <Suspense
