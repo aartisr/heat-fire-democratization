@@ -1,4 +1,9 @@
-import { apiApp } from '../src/server/app.ts';
+import { createApiApp } from '../src/server/app.ts';
+import { MemorySpatialRepository } from '../src/server/adapters/memory-spatial.repository.ts';
+
+// Vercel is explicitly serverless: never depend on environment-variable
+// detection or a writable filesystem when selecting the repository here.
+const vercelApiApp = createApiApp(new MemorySpatialRepository());
 
 const API_PREFIX = '/api';
 
@@ -20,7 +25,7 @@ function normalizeApiRequest(request: Request): Request {
  */
 export default async function handler(request: Request): Promise<Response> {
   try {
-    return await apiApp.fetch(normalizeApiRequest(request));
+    return await vercelApiApp.fetch(normalizeApiRequest(request));
   } catch (error) {
     console.error('Unhandled API request failure', error);
     return Response.json(
