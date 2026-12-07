@@ -1,4 +1,5 @@
 import * as d3 from 'd3';
+import 'd3-transition';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   formatDeltaTemp,
