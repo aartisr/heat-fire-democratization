@@ -11,6 +11,7 @@ import {
   TractFilterQuerySchema,
 } from '../shared/schemas/heat.ts';
 import { DuckDBSpatialRepository } from './adapters/duckdb-spatial.repository.ts';
+import { MemorySpatialRepository } from './adapters/memory-spatial.repository.ts';
 import { CITY_CARTOGRAPHY_FEATURES } from './data/multi-city-seed.ts';
 import {
   createDefaultDataSourceRegistry,
@@ -18,7 +19,7 @@ import {
 } from './plugins/data-source-registry.ts';
 
 export function createApiApp(
-  repo: SpatialRepositoryPort = new DuckDBSpatialRepository(),
+  repo: SpatialRepositoryPort = createDefaultRepository(),
   pluginRegistry: DataSourcePluginRegistry = createDefaultDataSourceRegistry(),
   simulator: CoolingInterventionEngine = new CoolingInterventionEngine(),
 ) {
@@ -187,6 +188,12 @@ export function createApiApp(
     });
 
   return routes;
+}
+
+function createDefaultRepository(): SpatialRepositoryPort {
+  return process.env.VERCEL === '1'
+    ? new MemorySpatialRepository()
+    : new DuckDBSpatialRepository();
 }
 
 export const apiApp = createApiApp();
