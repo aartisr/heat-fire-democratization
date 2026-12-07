@@ -70,8 +70,8 @@ export class MemorySpatialRepository implements SpatialRepositoryPort {
     const sensors = await this.listSensorsByCity(cityId);
     const reports = await this.listReportsByCity(cityId);
     const temperatures = tracts.map((tract) => tract.landSurfaceTempC);
-    const minSurfaceTempC = Math.min(...temperatures, 0);
-    const maxSurfaceTempC = Math.max(...temperatures, 0);
+    const minSurfaceTempC = temperatures.length > 0 ? Math.min(...temperatures) : 0;
+    const maxSurfaceTempC = temperatures.length > 0 ? Math.max(...temperatures) : 0;
     const tempSpan = Math.max(1, maxSurfaceTempC - minSurfaceTempC);
     const thermalHotspots = tracts
       .slice()
