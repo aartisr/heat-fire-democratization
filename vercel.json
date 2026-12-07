@@ -4,7 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/[...path].ts": {
+    "api/index.ts": {
       "maxDuration": 10
     }
   },
@@ -24,6 +24,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index?__api_path=:path*"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
