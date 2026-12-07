@@ -1,4 +1,4 @@
-import { Columns2, Map as MapIcon, Table2 } from 'lucide-react';
+import { Columns2, LoaderCircle, Map as MapIcon, Table2 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { useAtlasStore } from '../entities/city/model/use-atlas-store.ts';
@@ -36,6 +36,7 @@ export function ExplorerPage() {
   const {
     data: tracts = [],
     isLoading: tractsLoading,
+    isFetching: tractsFetching,
     isError: tractsError,
     refetch: refetchTracts,
   } = useTractsQuery(activeCityId);
@@ -52,9 +53,16 @@ export function ExplorerPage() {
   const telemetryError =
     citiesError || tractsError || (!citiesLoading && cities.length === 0);
 
+  // Keep the query cache warm during a city switch without briefly drawing
+  // the previous city's polygons over the new camera position.
+  const cityTracts = useMemo(
+    () => tracts.filter((tract) => tract.cityId === activeCityId),
+    [tracts, activeCityId],
+  );
+
   const selectedTract = useMemo(
-    () => tracts.find((t) => t.id === selectedTractId) ?? null,
-    [tracts, selectedTractId],
+    () => cityTracts.find((t) => t.id === selectedTractId) ?? null,
+    [cityTracts, selectedTractId],
   );
 
   const workspaceSwitcher = (
@@ -165,7 +173,7 @@ export function ExplorerPage() {
           </div>
 
           <div className="border-t border-slate-200 pt-4">
-            <LayerRegistryPanel tracts={tracts} />
+            <LayerRegistryPanel tracts={cityTracts} />
           </div>
         </aside>
 
@@ -192,14 +200,29 @@ export function ExplorerPage() {
                     Retry Connection
                   </button>
                 </div>
-              ) : activeCity && !tractsLoading ? (
-                <UrbanHeatMap
-                  city={activeCity}
-                  tracts={tracts}
-                  sensors={sensors}
-                  reports={reports}
-                  cartography={cartography}
-                />
+              ) : activeCity ? (
+                <div className="relative h-full">
+                  <UrbanHeatMap
+                    city={activeCity}
+                    tracts={cityTracts}
+                    sensors={sensors}
+                    reports={reports}
+                    cartography={cartography}
+                  />
+                  {tractsFetching && (
+                    <div
+                      className="pointer-events-none absolute left-1/2 top-3 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-blue-200 bg-white/95 px-3 py-1.5 text-xs font-medium text-blue-800 shadow-sm backdrop-blur-sm"
+                      role="status"
+                      aria-live="polite"
+                    >
+                      <LoaderCircle
+                        className="h-3.5 w-3.5 animate-spin"
+                        aria-hidden="true"
+                      />
+                      Updating neighborhood telemetry…
+                    </div>
+                  )}
+                </div>
               ) : (
                 <div className="flex h-full flex-col items-center justify-center gap-2 bg-slate-100 p-6 text-center text-sm text-slate-600">
                   <span
@@ -226,7 +249,7 @@ export function ExplorerPage() {
             >
               <VulnerabilityDataGrid
                 city={activeCity}
-                tracts={tracts}
+                tracts={cityTracts}
                 isLoading={tractsLoading}
                 selectedTractId={selectedTractId}
                 onSelectTract={(tractId) => selectTract(tractId)}
