@@ -1,35 +1,35 @@
+import { getRequestListener } from '@hono/node-server';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createApiApp } from '../src/server/app.ts';
 import { MemorySpatialRepository } from '../src/server/adapters/memory-spatial.repository.ts';
 
 const API_PREFIX = '/api';
 const vercelApiApp = createApiApp(new MemorySpatialRepository());
+const honoListener = getRequestListener(vercelApiApp.fetch);
 
-function normalizeApiRequest(request: Request): Request {
-  const url = new URL(request.url);
-  const forwardedPath = url.searchParams.get('__api_path');
+function normalizeNodeRequest(request: IncomingMessage): void {
+  const baseUrl = `http://${request.headers.host ?? 'localhost'}`;
+  const url = new URL(request.url ?? '/', baseUrl);
+  const forwardedPath =
+    url.searchParams.get('__api_path') ?? url.searchParams.get('path');
 
   if (forwardedPath !== null) {
     url.searchParams.delete('__api_path');
+    url.searchParams.delete('path');
     url.pathname = `${API_PREFIX}/${forwardedPath.replace(/^\/+/, '')}`;
-    return new Request(url, request);
+  } else if (url.pathname === API_PREFIX || url.pathname.startsWith(`${API_PREFIX}/`)) {
+    // Preserve an already-normalized path.
+  } else {
+    url.pathname = `${API_PREFIX}${url.pathname.startsWith('/') ? '' : '/'}${url.pathname}`;
   }
 
-  if (url.pathname === API_PREFIX || url.pathname.startsWith(`${API_PREFIX}/`)) {
-    return request;
-  }
-
-  url.pathname = `${API_PREFIX}${url.pathname.startsWith('/') ? '' : '/'}${url.pathname}`;
-  return new Request(url, request);
+  request.url = `${url.pathname}${url.search}`;
 }
 
-export default async function handler(request: Request): Promise<Response> {
-  try {
-    return await vercelApiApp.fetch(normalizeApiRequest(request));
-  } catch (error) {
-    console.error('Unhandled API request failure', error);
-    return Response.json(
-      { error: 'The API could not complete this request.' },
-      { status: 500 },
-    );
-  }
+export default function handler(
+  request: IncomingMessage,
+  response: ServerResponse,
+): void {
+  normalizeNodeRequest(request);
+  honoListener(request, response);
 }
