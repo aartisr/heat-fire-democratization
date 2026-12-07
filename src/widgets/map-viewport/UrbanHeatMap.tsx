@@ -34,141 +34,15 @@ import type {
   NeighborhoodTract,
   SensorNode,
 } from '../../shared/schemas/heat.ts';
+import {
+  buildCartographyGeoJson,
+  buildFallbackReportsGeoJson,
+  buildFallbackSensorsGeoJson,
+  buildFallbackTractsGeoJson,
+  buildGridGeoJson,
+} from './map-geojson-builders.ts';
 
 setWorkerUrl(maplibreWorkerUrl);
-
-function buildGridGeoJson(center: [number, number]): FeatureCollection {
-  const [cLng, cLat] = center;
-  const features: FeatureCollection['features'] = [];
-  const step = 0.03;
-  const span = 0.36;
-
-  for (let d = -span; d <= span; d += step) {
-    const lng = Number((cLng + d).toFixed(4));
-    features.push({
-      type: 'Feature',
-      properties: {},
-      geometry: {
-        type: 'LineString',
-        coordinates: [
-          [lng, cLat - span],
-          [lng, cLat + span],
-        ],
-      },
-    });
-    const lat = Number((cLat + d).toFixed(4));
-    features.push({
-      type: 'Feature',
-      properties: {},
-      geometry: {
-        type: 'LineString',
-        coordinates: [
-          [cLng - span, lat],
-          [cLng + span, lat],
-        ],
-      },
-    });
-  }
-
-  return { type: 'FeatureCollection', features };
-}
-
-function buildCartographyGeoJson(
-  features: CivicCartographyFeature[],
-  kind: CivicCartographyFeature['kind'],
-): FeatureCollection {
-  return {
-    type: 'FeatureCollection',
-    features: features
-      .filter((f) => f.kind === kind)
-      .map((f) => ({
-        type: 'Feature',
-        properties: { name: f.name },
-        geometry: {
-          type: 'Polygon',
-          coordinates: f.coordinates,
-        },
-      })),
-  };
-}
-
-function getThermalHexColor(delta: number): string {
-  if (delta <= -2.0) return '#0D9488';
-  if (delta <= 0.5) return '#38BDF8';
-  if (delta <= 2.5) return '#F59E0B';
-  if (delta <= 4.3) return '#EA580C';
-  return '#DC2626';
-}
-
-function buildFallbackTractsGeoJson(
-  tracts: NeighborhoodTract[],
-  baselineMeanTempC: number,
-  projectedTempByTractId?: Map<string, number>,
-): FeatureCollection {
-  return {
-    type: 'FeatureCollection',
-    features: tracts.map((t) => {
-      const tempC = projectedTempByTractId?.get(t.id) ?? t.landSurfaceTempC;
-      return {
-        type: 'Feature',
-        properties: {
-          id: t.id,
-          name: t.name,
-          hvi: t.heatVulnerabilityIndex,
-          fillColor: getThermalHexColor(tempC - baselineMeanTempC),
-        },
-        geometry: {
-          type: 'Polygon',
-          coordinates: t.polygon,
-        },
-      };
-    }),
-  };
-}
-
-function buildFallbackSensorsGeoJson(sensors: SensorNode[]): FeatureCollection {
-  return {
-    type: 'FeatureCollection',
-    features: sensors.map((s) => ({
-      type: 'Feature',
-      properties: {
-        id: s.id,
-        color:
-          s.status === 'maintenance'
-            ? '#D97706'
-            : s.sensorType === 'community_iot'
-              ? '#1D4ED8'
-              : '#0F172A',
-      },
-      geometry: {
-        type: 'Point',
-        coordinates: [s.lng, s.lat],
-      },
-    })),
-  };
-}
-
-function buildFallbackReportsGeoJson(reports: CitizenReport[]): FeatureCollection {
-  return {
-    type: 'FeatureCollection',
-    features: reports.map((r) => ({
-      type: 'Feature',
-      properties: {
-        id: r.id,
-        color:
-          r.severity === 'extreme'
-            ? '#B91C1C'
-            : r.severity === 'high'
-              ? '#D97706'
-              : '#0284C7',
-      },
-      geometry: {
-        type: 'Point',
-        coordinates: [r.lng, r.lat],
-      },
-    })),
-  };
-}
 
 export const UrbanHeatMap = memo(function UrbanHeatMap({
   city,

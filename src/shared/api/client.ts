@@ -16,6 +16,13 @@ import type {
   SimulationResult,
   TractFilterQuery,
 } from '../schemas/heat.ts';
+import type {
+  MultihazardScenarioResult,
+  MultihazardScenarioInput,
+  MultihazardSourceStatus,
+  MultihazardReadiness,
+} from '../schemas/multihazard.ts';
+import type { EmergencyAlertItem } from '../schemas/alerts.ts';
 
 export const apiClient = hc<AppType>('/');
 
@@ -171,4 +178,46 @@ export async function runCoolingSimulation(
   const res = await apiClient.api.simulate.$post({ json: input });
   const data = await parseJsonOrThrow<{ result: SimulationResult }>(res);
   return data.result;
+}
+
+export async function fetchMultihazardPreview(
+  input: MultihazardScenarioInput,
+): Promise<MultihazardScenarioResult> {
+  return runMultihazardPreview(input);
+}
+
+export async function runMultihazardPreview(
+  input: MultihazardScenarioInput,
+): Promise<MultihazardScenarioResult> {
+  const res = await apiClient.api.multihazard.preview.$post({ json: input });
+  const data = await parseJsonOrThrow<{ result: MultihazardScenarioResult }>(res);
+  return data.result;
+}
+
+export async function fetchMultihazardSourceStatuses(
+  cityId: CityId,
+): Promise<MultihazardSourceStatus[]> {
+  const res = await apiClient.api.cities[':cityId'].multihazard.sources.$get({
+    param: { cityId },
+  });
+  const data = await parseJsonOrThrow<{ sources: MultihazardSourceStatus[] }>(res);
+  return data.sources;
+}
+
+export async function fetchMultihazardReadiness(
+  cityId: CityId,
+): Promise<MultihazardReadiness> {
+  const res = await apiClient.api.cities[':cityId'].multihazard.readiness.$get({
+    param: { cityId },
+  });
+  const data = await parseJsonOrThrow<{ readiness: MultihazardReadiness }>(res);
+  return data.readiness;
+}
+
+export async function fetchCityAlerts(cityId: CityId): Promise<EmergencyAlertItem[]> {
+  const res = await apiClient.api.cities[':cityId'].alerts.$get({
+    param: { cityId },
+  });
+  const data = await parseJsonOrThrow<{ alerts: EmergencyAlertItem[] }>(res);
+  return data.alerts;
 }

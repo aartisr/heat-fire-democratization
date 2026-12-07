@@ -18,4 +18,5 @@ export const cityQueryKeys = {
   sensors: (cityId: CityId) => ['sensors', cityId] as const,
   reports: (cityId: CityId) => ['reports', cityId] as const,
   plugins: (cityId: CityId) => ['plugins', cityId] as const,
+  multihazardPreview: (cityId: CityId) => ['multihazard-preview', cityId] as const,
 };

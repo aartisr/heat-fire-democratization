@@ -17,11 +17,26 @@ import {
   createDefaultDataSourceRegistry,
   type DataSourcePluginRegistry,
 } from './plugins/data-source-registry.ts';
+import { MultihazardScenarioInputSchema } from '../shared/schemas/multihazard.ts';
+import {
+  SYNTHETIC_FIRE_PERIMETERS,
+  SYNTHETIC_MOBILITY_EDGES,
+  SYNTHETIC_MULTIHAZARD_LAYER,
+  SYNTHETIC_REFUGE_SITES,
+  SYNTHETIC_SMOKE_CELLS,
+  SYNTHETIC_WIND,
+} from '../shared/data/multihazard-fixtures.ts';
+import { runMultihazardScenario } from '../core/domain/multihazard-model.ts';
+import { assessMultihazardReadiness } from '../core/domain/multihazard-validation.ts';
+import { SYNTHETIC_MULTIHAZARD_BUNDLE } from '../shared/data/multihazard-fixtures.ts';
+import type { MultihazardRepositoryPort } from '../core/ports/multihazard-repository.port.ts';
+import { FileMultihazardRepository } from './adapters/file-multihazard.repository.ts';
 
 export function createApiApp(
   repo: SpatialRepositoryPort = new MemorySpatialRepository(),
   pluginRegistry: DataSourcePluginRegistry = createDefaultDataSourceRegistry(),
   simulator: CoolingInterventionEngine = new CoolingInterventionEngine(),
+  multihazardRepository: MultihazardRepositoryPort = new FileMultihazardRepository(),
 ) {
   const app = new Hono().basePath('/api');
 
@@ -137,6 +152,51 @@ export function createApiApp(
         return c.json({ result });
       },
     )
+    .post(
+      '/multihazard/preview',
+      zValidator('json', MultihazardScenarioInputSchema),
+      async (c) => {
+        const input = c.req.valid('json');
+        const tracts = await repo.listTractsByCity(input.cityId);
+        const bundle = await multihazardRepository.getBundle(input.cityId);
+        const mobility = bundle?.mobility ?? SYNTHETIC_MOBILITY_EDGES;
+        const refugeSites = bundle?.refugeSites ?? SYNTHETIC_REFUGE_SITES;
+        const population = tracts.slice(0, 4).map((tract, index) => ({
+          nodeId: ['west', 'central', 'east', 'north'][index] ?? 'central',
+          population: tract.population,
+          heatPriority: tract.heatVulnerabilityIndex / 100,
+          smokeIndex: [0.62, 0.38, 0.18, 0.3][index] ?? 0.3,
+          perimeterExposure: index === 0 ? 0.85 : 0.05,
+        }));
+        const result = runMultihazardScenario(
+          mobility,
+          refugeSites,
+          population,
+          input,
+        );
+        return c.json({
+          result,
+          fixture: {
+            layer: SYNTHETIC_MULTIHAZARD_LAYER,
+            wind: SYNTHETIC_WIND,
+            smokeCells: SYNTHETIC_SMOKE_CELLS,
+            firePerimeters: SYNTHETIC_FIRE_PERIMETERS,
+            note: 'Synthetic first-pass preview; not live emergency information.',
+          },
+        });
+      },
+    )
+    .get('/cities/:cityId/multihazard/sources', async (c) => {
+      const parsed = CityIdSchema.safeParse(c.req.param('cityId'));
+      if (!parsed.success) return c.json({ error: 'Invalid city identifier' }, 400);
+      return c.json({ sources: await multihazardRepository.getSourceStatuses(parsed.data) });
+    })
+    .get('/cities/:cityId/multihazard/readiness', async (c) => {
+      const parsed = CityIdSchema.safeParse(c.req.param('cityId'));
+      if (!parsed.success) return c.json({ error: 'Invalid city identifier' }, 400);
+      const bundle = (await multihazardRepository.getBundle(parsed.data)) ?? { ...SYNTHETIC_MULTIHAZARD_BUNDLE, cityId: parsed.data };
+      return c.json({ readiness: assessMultihazardReadiness(bundle) });
+    })
     .get('/cities/:cityId/plugins', async (c) => {
       const parsed = CityIdSchema.safeParse(c.req.param('cityId'));
       if (!parsed.success) {

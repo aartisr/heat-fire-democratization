@@ -1,20 +1,8 @@
 import { ChevronDown, ChevronUp, Flame, ShieldAlert, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useAtlasStore } from '../../entities/city/model/use-atlas-store.ts';
-
-export interface EmergencyAlertItem {
-  id: string;
-  type: 'heat_warning' | 'fire_hazard' | 'wildfire' | 'sensor_alert';
-  title: string;
-  description: string;
-  severity: 'extreme' | 'high' | 'moderate';
-  timestamp: string;
-  tractName?: string;
-  lat?: number;
-  lng?: number;
-  sourceLabel?: string;
-  isScenario?: boolean;
-}
+import { useCityAlertsQuery } from '../../entities/tract/api/use-city-queries.ts';
+import type { EmergencyAlertItem } from '../../shared/schemas/alerts.ts';
 
 function AlertCard({
   alert,
@@ -86,35 +74,11 @@ function AlertCard({
 
 export function EmergencyAlertWidget() {
   const activeCityId = useAtlasStore((s) => s.activeCityId);
-  const [alerts, setAlerts] = useState<EmergencyAlertItem[]>([]);
+  const { data: alerts = [] } = useCityAlertsQuery(activeCityId);
   const [dismissedIds, setDismissedIds] = useState<Set<string>>(new Set());
   const [expanded, setExpanded] = useState(false);
 
-  useEffect(() => {
-    let cancelled = false;
-    const fetchAlerts = async () => {
-      try {
-        const res = await fetch(`/api/cities/${activeCityId}/alerts`);
-        if (!res.ok || cancelled) return;
-        const json = (await res.json()) as { alerts: EmergencyAlertItem[] };
-        if (!cancelled && json.alerts) {
-          setAlerts(json.alerts);
-        }
-      } catch {
-        // Ignore network hiccups during background polling
-      }
-    };
-
-    void fetchAlerts();
-    const interval = setInterval(fetchAlerts, 20000); // Poll every 20s
-
-    return () => {
-      cancelled = true;
-      clearInterval(interval);
-    };
-  }, [activeCityId]);
-
-  const activeAlerts = alerts.filter((a) => !dismissedIds.has(a.id));
+  const activeAlerts = useMemo(() => alerts.filter((a) => !dismissedIds.has(a.id)), [alerts, dismissedIds]);
 
   if (activeAlerts.length === 0) return null;
 

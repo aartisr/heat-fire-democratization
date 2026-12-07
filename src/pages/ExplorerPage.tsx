@@ -1,4 +1,4 @@
-import { Columns2, LoaderCircle, Map as MapIcon, Table2 } from 'lucide-react';
+import { Building2, Columns2, CloudFog, Flame, LoaderCircle, Map as MapIcon, Route, ShieldAlert, Table2, Wind } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { useAtlasStore } from '../entities/city/model/use-atlas-store.ts';
@@ -9,6 +9,7 @@ import {
   useReportsQuery,
   useSensorsQuery,
   useTractsQuery,
+  useMultihazardPreviewQuery,
 } from '../entities/tract/api/use-city-queries.ts';
 import { CityToolbar } from '../features/city-switcher/CityToolbar.tsx';
 import { LayerRegistryPanel } from '../features/layer-control/LayerRegistryPanel.tsx';
@@ -18,6 +19,7 @@ import { UrbanHeatMap } from '../widgets/map-viewport/UrbanHeatMap.tsx';
 import { TractInspectorPanel } from '../widgets/tract-inspector/TractInspectorPanel.tsx';
 
 type DashboardViewMode = 'split' | 'map' | 'grid';
+type ExplorerLens = 'evidence' | 'resilience';
 
 export function ExplorerPage() {
   const activeCityId = useAtlasStore((s) => s.activeCityId);
@@ -26,6 +28,7 @@ export function ExplorerPage() {
   const setHoveredTract = useAtlasStore((s) => s.setHoveredTract);
   const temperatureUnit = useAtlasStore((s) => s.temperatureUnit);
   const [viewMode, setViewMode] = useState<DashboardViewMode>('split');
+  const [lens, setLens] = useState<ExplorerLens>('evidence');
 
   const {
     data: cities = [],
@@ -44,6 +47,7 @@ export function ExplorerPage() {
   const { data: sensors = [] } = useSensorsQuery(activeCityId);
   const { data: reports = [] } = useReportsQuery(activeCityId);
   const { data: cartography = [] } = useCartographyQuery(activeCityId);
+  const { data: multihazardPreview } = useMultihazardPreviewQuery(activeCityId);
 
   const activeCity = useMemo(
     () => cities.find((c) => c.id === activeCityId) ?? cities[0],
@@ -98,6 +102,21 @@ export function ExplorerPage() {
     </div>
   );
 
+  const lensSwitcher = (
+    <div className="inline-flex rounded-md border border-slate-200 bg-slate-100 p-0.5" role="group" aria-label="Explorer analysis lens">
+      {(['evidence', 'resilience'] as const).map((option) => (
+        <button
+          key={option}
+          type="button"
+          onClick={() => setLens(option)}
+          className={`cursor-pointer rounded px-2.5 py-1 text-xs font-medium transition-colors ${lens === option ? 'bg-white text-slate-950 shadow-xs' : 'text-slate-600 hover:text-slate-950'}`}
+        >
+          {option === 'evidence' ? 'Evidence' : 'Resilience'}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <div className="flex min-h-[calc(100dvh-6rem)] flex-col overflow-visible md:h-[calc(100dvh-3.5rem)] md:min-h-0 md:overflow-hidden">
       <CityToolbar
@@ -123,6 +142,7 @@ export function ExplorerPage() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
               {activeCity?.name ?? 'Selected city'} atlas
             </div>
+            <div className="mt-3">{lensSwitcher}</div>
           </div>
           {analytics ? (
             <motion.div
@@ -172,6 +192,25 @@ export function ExplorerPage() {
             <TractInspectorPanel tract={selectedTract} />
           </div>
 
+          {lens === 'resilience' && multihazardPreview && (
+            <section className="mb-4 rounded-xl border border-orange-200 bg-orange-50 p-3" aria-labelledby="resilience-brief-heading">
+              <div className="flex items-center gap-2 text-orange-900">
+                <ShieldAlert className="h-4 w-4" aria-hidden="true" />
+                <h2 id="resilience-brief-heading" className="text-xs font-semibold">Resilience brief</h2>
+              </div>
+              <p className="mt-1 text-[11px] leading-5 text-orange-950/75">
+                Where heat stress meets smoke, mobility disruption, and limited refuge capacity.
+              </p>
+              <div className="mt-3 grid grid-cols-2 gap-2">
+                <div className="rounded-md border border-orange-200 bg-white/70 p-2"><CloudFog className="h-3.5 w-3.5 text-slate-600" /><div className="mt-1 text-[10px] text-slate-500">Reachable</div><div className="font-mono text-sm font-semibold text-slate-950">{multihazardPreview.reachablePopulation.toLocaleString()}</div></div>
+                <div className="rounded-md border border-orange-200 bg-white/70 p-2"><Building2 className="h-3.5 w-3.5 text-emerald-700" /><div className="mt-1 text-[10px] text-slate-500">Refuge capacity</div><div className="font-mono text-sm font-semibold text-slate-950">{multihazardPreview.availableRefugeCapacity.toLocaleString()}</div></div>
+                <div className="rounded-md border border-orange-200 bg-white/70 p-2"><Route className="h-3.5 w-3.5 text-blue-700" /><div className="mt-1 text-[10px] text-slate-500">Median route</div><div className="font-mono text-sm font-semibold text-slate-950">{multihazardPreview.medianRouteMinutes} min</div></div>
+                <div className="rounded-md border border-orange-200 bg-white/70 p-2"><Flame className="h-3.5 w-3.5 text-red-700" /><div className="mt-1 text-[10px] text-slate-500">Unmet demand</div><div className="font-mono text-sm font-semibold text-red-800">{multihazardPreview.unmetRefugeDemand.toLocaleString()}</div></div>
+              </div>
+              <div className="mt-3 flex items-center gap-1.5 border-t border-orange-200 pt-2 text-[10px] text-orange-900/70"><Wind className="h-3 w-3" /> Synthetic planning preview · confidence {Math.round(multihazardPreview.routeConfidence * 100)}%</div>
+            </section>
+          )}
+
           <div className="border-t border-slate-200 pt-4">
             <LayerRegistryPanel tracts={cityTracts} />
           </div>
@@ -209,6 +248,12 @@ export function ExplorerPage() {
                     reports={reports}
                     cartography={cartography}
                   />
+                  {lens === 'resilience' && (
+                    <div className="pointer-events-none absolute left-3 top-3 z-10 max-w-[280px] rounded-lg border border-orange-200 bg-white/95 px-3 py-2 shadow-sm backdrop-blur-sm">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-orange-950"><ShieldAlert className="h-3.5 w-3.5" /> Resilience Lens</div>
+                      <p className="mt-1 text-[10px] leading-4 text-slate-600">Derived planning proxy: heat + smoke + route disruption + refuge capacity.</p>
+                    </div>
+                  )}
                   {tractsFetching && (
                     <div
                       className="pointer-events-none absolute left-1/2 top-3 z-20 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-blue-200 bg-white/95 px-3 py-1.5 text-xs font-medium text-blue-800 shadow-sm backdrop-blur-sm"

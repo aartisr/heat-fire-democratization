@@ -5,6 +5,7 @@ import type {
   SimulationResult,
   TractSimulationPreview,
 } from '../../shared/schemas/heat.ts';
+import { analyzeHeatFireResilience } from './heat-fire-resilience.ts';
 
 function round1(n: number): number {
   return Math.round(n * 10) / 10;
@@ -155,6 +156,7 @@ export class CoolingInterventionEngine {
       annualEnergySavingsMwh: Math.round(annualEnergySavingsMwh),
       costPerResidentUsd: Math.round(totalCostUsd / safePop),
       paybackYears,
+      resilience: analyzeHeatFireResilience(effectiveTracts),
       breakdown: {
         canopyCoolingC: round2(sumCanopyDrop / safePop),
         coolRoofCoolingC: round2(sumRoofDrop / safePop),

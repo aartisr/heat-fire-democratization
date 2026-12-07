@@ -24,6 +24,14 @@ import type {
   ThermalHotspotPoint,
 } from '../../shared/schemas/heat.ts';
 import {
+  fetchCities,
+  fetchCityAnalytics,
+  fetchCityCartography,
+  fetchCityReports,
+  fetchCitySensors,
+  fetchCityTracts,
+} from '../../shared/api/client.ts';
+import {
   DEFAULT_GEO_LAYER_CONTROLS,
   type GeoLayerControls,
   LayerLegend,
@@ -735,13 +743,9 @@ export function GeoMap({
     let cancelled = false;
     const loadAnalytics = async () => {
       try {
-        const res = await fetch(`/api/cities/${cityId}/analytics`);
-        if (!res.ok || cancelled) return;
-        const json = (await res.json()) as {
-          summary: CityAnalyticsSummary;
-        };
-        if (!cancelled && json.summary) {
-          setFetchedAnalytics(json.summary);
+        const summary = await fetchCityAnalytics(cityId);
+        if (!cancelled) {
+          setFetchedAnalytics(summary);
         }
       } catch (err) {
         if (!cancelled && err instanceof Error) {
@@ -765,67 +769,52 @@ export function GeoMap({
     let cancelled = false;
     const loadCityDatasets = async () => {
       try {
-        const [cartoRes, citiesRes, tractsRes, sensorsRes, reportsRes] =
-          await Promise.all([
-            fetch(`/api/cities/${cityId}/cartography`),
-            fetch('/api/cities'),
-            fetch(`/api/cities/${cityId}/tracts`),
-            fetch(`/api/cities/${cityId}/sensors`),
-            fetch(`/api/cities/${cityId}/reports`),
+        const [cartographyResult, citiesResult, tractsResult, sensorsResult, reportsResult] =
+          await Promise.allSettled([
+            fetchCityCartography(cityId),
+            fetchCities(),
+            fetchCityTracts(cityId),
+            fetchCitySensors(cityId),
+            fetchCityReports(cityId),
           ]);
 
         if (cancelled) return;
 
-        if (cartoRes.ok && !cartography) {
-          const cartoJson = (await cartoRes.json()) as {
-            features: CivicCartographyFeature[];
-          };
+        if (cartographyResult.status === 'fulfilled' && !cartography) {
           (map.getSource('civic-water') as GeoJSONSource | undefined)?.setData(
-            buildCartographyGeoJson(cartoJson.features, 'water'),
+            buildCartographyGeoJson(cartographyResult.value, 'water'),
           );
           (map.getSource('civic-parks') as GeoJSONSource | undefined)?.setData(
-            buildCartographyGeoJson(cartoJson.features, 'park'),
+            buildCartographyGeoJson(cartographyResult.value, 'park'),
           );
           (
             map.getSource('civic-corridors') as GeoJSONSource | undefined
-          )?.setData(buildCartographyGeoJson(cartoJson.features, 'corridor'));
+          )?.setData(buildCartographyGeoJson(cartographyResult.value, 'corridor'));
         }
 
-        if (tractsRes.ok && citiesRes.ok && !tractsGeoJson) {
-          const citiesJson = (await citiesRes.json()) as {
-            cities: Array<{ id: CityId; baselineMeanTempC: number }>;
-          };
-          const tractsJson = (await tractsRes.json()) as {
-            tracts: NeighborhoodTract[];
-          };
+        if (tractsResult.status === 'fulfilled' && citiesResult.status === 'fulfilled' && !tractsGeoJson) {
           const baseline =
-            citiesJson.cities.find((c) => c.id === cityId)?.baselineMeanTempC ??
+            citiesResult.value.find((c) => c.id === cityId)?.baselineMeanTempC ??
             38;
           (map.getSource('api-tracts') as GeoJSONSource | undefined)?.setData(
-            tractsToGeoJson(tractsJson.tracts, baseline),
+            tractsToGeoJson(tractsResult.value, baseline),
           );
           if (!canopyGeoJson) {
             (map.getSource('api-canopy') as GeoJSONSource | undefined)?.setData(
-              tractsToCanopyGeoJson(tractsJson.tracts),
+              tractsToCanopyGeoJson(tractsResult.value),
             );
           }
         }
 
-        if (sensorsRes.ok && !sensorsGeoJson) {
-          const sensorsJson = (await sensorsRes.json()) as {
-            sensors: SensorNode[];
-          };
+        if (sensorsResult.status === 'fulfilled' && !sensorsGeoJson) {
           (map.getSource('api-sensors') as GeoJSONSource | undefined)?.setData(
-            sensorsToGeoJson(sensorsJson.sensors),
+            sensorsToGeoJson(sensorsResult.value),
           );
         }
 
-        if (reportsRes.ok && !reportsGeoJson) {
-          const reportsJson = (await reportsRes.json()) as {
-            reports: CitizenReport[];
-          };
+        if (reportsResult.status === 'fulfilled' && !reportsGeoJson) {
           (map.getSource('api-reports') as GeoJSONSource | undefined)?.setData(
-            reportsToGeoJson(reportsJson.reports),
+            reportsToGeoJson(reportsResult.value),
           );
         }
       } catch (err) {

@@ -31,6 +31,13 @@ import {
   D3CoolingBarChart,
   type NeighborhoodCoolingBarData,
 } from './D3CoolingBarChart.tsx';
+import {
+  buildNeighborhoodCoolingData,
+  filterAndSortNeighborhoodCoolingData,
+  meanProjectedCanopy,
+  type SortOption,
+  type TierFilter,
+} from './dashboard-model.ts';
 
 const CANOPY_MILESTONES = [
   { pct: 5, label: '+5% Street Infill' },
@@ -38,9 +45,6 @@ const CANOPY_MILESTONES = [
   { pct: 20, label: '+20% Equity Focus' },
   { pct: 30, label: '+30% Forestation Surge' },
 ] as const;
-
-type SortOption = 'cooling-desc' | 'hvi-desc' | 'temp-desc' | 'alpha';
-type TierFilter = 'all' | 'critical' | 'elevated' | 'moderate' | 'nominal';
 
 const domainEngine = new CoolingInterventionEngine();
 
@@ -99,59 +103,12 @@ export function CoolingInterventionDashboard({
 
   // Map simulation output to chart items
   const chartData = useMemo<NeighborhoodCoolingBarData[]>(() => {
-    const resultMap = new Map(
-      simulationResult.affectedTracts.map((item) => [item.tractId, item]),
-    );
-
-    return tracts.map((tract) => {
-      const sim = resultMap.get(tract.id);
-      const tempDropC = sim ? sim.tempDropC : 0;
-      const projectedTempC = sim ? sim.projectedTempC : tract.landSurfaceTempC;
-      const projectedCanopyPct = Math.min(
-        100,
-        Number((tract.treeCanopyPct + canopyIncreasePct).toFixed(1)),
-      );
-
-      return {
-        tractId: tract.id,
-        name: tract.name,
-        district: tract.district,
-        baselineTempC: tract.landSurfaceTempC,
-        projectedTempC,
-        tempDropC,
-        baselineCanopyPct: tract.treeCanopyPct,
-        projectedCanopyPct,
-        heatVulnerabilityIndex: tract.heatVulnerabilityIndex,
-        equityPriorityTier: tract.equityPriorityTier,
-        population: tract.population,
-      };
-    });
+    return buildNeighborhoodCoolingData(tracts, simulationResult, canopyIncreasePct);
   }, [tracts, simulationResult, canopyIncreasePct]);
 
   // Filter and sort for visualization and table
   const filteredAndSortedData = useMemo(() => {
-    let list = chartData;
-
-    if (tierFilter !== 'all') {
-      list = list.filter((d) => d.equityPriorityTier === tierFilter);
-    }
-
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
-      list = list.filter(
-        (d) =>
-          d.name.toLowerCase().includes(q) ||
-          d.district.toLowerCase().includes(q),
-      );
-    }
-
-    return [...list].sort((a, b) => {
-      if (sortBy === 'cooling-desc') return b.tempDropC - a.tempDropC;
-      if (sortBy === 'hvi-desc')
-        return b.heatVulnerabilityIndex - a.heatVulnerabilityIndex;
-      if (sortBy === 'temp-desc') return b.baselineTempC - a.baselineTempC;
-      return a.name.localeCompare(b.name);
-    });
+    return filterAndSortNeighborhoodCoolingData(chartData, tierFilter, searchQuery, sortBy);
   }, [chartData, tierFilter, searchQuery, sortBy]);
 
   // Calculate highest cooling tract
@@ -163,11 +120,7 @@ export function CoolingInterventionDashboard({
   // Current mean canopy vs target
   const meanSimulatedCanopyPct = useMemo(() => {
     if (tracts.length === 0) return 0;
-    const sum = tracts.reduce(
-      (acc, t) => acc + t.treeCanopyPct + canopyIncreasePct,
-      0,
-    );
-    return Math.min(100, sum / tracts.length);
+    return meanProjectedCanopy(tracts, canopyIncreasePct);
   }, [tracts, canopyIncreasePct]);
 
   const handleReset = () => {

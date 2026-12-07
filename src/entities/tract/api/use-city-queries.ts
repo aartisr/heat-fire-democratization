@@ -14,6 +14,11 @@ import {
   fetchCityReports,
   fetchCitySensors,
   fetchCityTracts,
+  fetchMultihazardPreview,
+  fetchMultihazardSourceStatuses,
+  fetchMultihazardReadiness,
+  fetchCityAlerts,
+  runMultihazardPreview,
   runCoolingSimulation,
 } from '../../../shared/api/client.ts';
 import type {
@@ -23,6 +28,7 @@ import type {
   SimulationInput,
   TractFilterQuery,
 } from '../../../shared/schemas/heat.ts';
+import type { MultihazardScenarioInput } from '../../../shared/schemas/multihazard.ts';
 import { cityQueryKeys } from './query-keys.ts';
 
 export function useCitiesQuery() {
@@ -114,5 +120,57 @@ export function useCreateSensorMutation(cityId: CityId) {
 export function useSimulationMutation() {
   return useMutation({
     mutationFn: (input: SimulationInput) => runCoolingSimulation(input),
+  });
+}
+
+export function useMultihazardPreviewQuery(cityId: CityId) {
+  const input: MultihazardScenarioInput = {
+    cityId,
+    smokePenalty: 1,
+    windPenalty: 0.7,
+    firePenalty: 1.5,
+    trafficMultiplier: 1,
+    closureRate: 0.12,
+    shelterCapacityMultiplier: 1,
+    seed: 42,
+  };
+  return useQuery({
+    queryKey: cityQueryKeys.multihazardPreview(cityId),
+    queryFn: () => fetchMultihazardPreview(input),
+    placeholderData: keepPreviousData,
+    staleTime: 60 * 1000,
+  });
+}
+
+export function useMultihazardScenarioQuery(input: MultihazardScenarioInput) {
+  return useQuery({
+    queryKey: ['multihazard-scenario', input] as const,
+    queryFn: () => runMultihazardPreview(input),
+    staleTime: 30 * 1000,
+  });
+}
+
+export function useMultihazardSourceStatusesQuery(cityId: CityId) {
+  return useQuery({
+    queryKey: ['multihazard-sources', cityId] as const,
+    queryFn: () => fetchMultihazardSourceStatuses(cityId),
+    staleTime: 60 * 1000,
+  });
+}
+
+export function useMultihazardReadinessQuery(cityId: CityId) {
+  return useQuery({
+    queryKey: ['multihazard-readiness', cityId] as const,
+    queryFn: () => fetchMultihazardReadiness(cityId),
+    staleTime: 60 * 1000,
+  });
+}
+
+export function useCityAlertsQuery(cityId: CityId) {
+  return useQuery({
+    queryKey: ['alerts', cityId] as const,
+    queryFn: () => fetchCityAlerts(cityId),
+    refetchInterval: 20 * 1000,
+    staleTime: 10 * 1000,
   });
 }

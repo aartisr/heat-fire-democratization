@@ -336,6 +336,20 @@ export function CoolingSimulatorWorkbench({
             </span>
           </div>
         </div>
+
+        <div className="mt-5 rounded-md border border-orange-200 bg-orange-50 p-3">
+          <div className="text-xs font-semibold text-orange-950">Heat–fire resilience lens</div>
+          <p className="mt-1 text-[11px] leading-5 text-orange-900/80">
+            A transparent graph proxy identifies where heat stress and weak cooling connectivity overlap.
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-3 text-[11px]">
+            <div><div className="text-orange-900/70">Cooling access</div><div className="font-mono text-sm font-semibold text-orange-950">{Math.round(activeResult.resilience.meanCoolingAccess * 100)}%</div></div>
+            <div><div className="text-orange-900/70">Sink reliability</div><div className="font-mono text-sm font-semibold text-orange-950">{Math.round(activeResult.resilience.sinkReliability * 100)}%</div></div>
+            <div><div className="text-orange-900/70">Connectivity λ₂</div><div className="font-mono text-sm font-semibold text-orange-950">{activeResult.resilience.algebraicConnectivity.toFixed(3)}</div></div>
+            <div><div className="text-orange-900/70">Bottleneck φ</div><div className="font-mono text-sm font-semibold text-orange-950">{activeResult.resilience.bottleneckConductance.toFixed(3)}</div></div>
+          </div>
+          <div className="mt-2 border-t border-orange-200 pt-2 text-[10px] text-orange-900/70">64 seeded trials · 95% reliability interval · planning proxy</div>
+        </div>
       </div>
     </div>
   );

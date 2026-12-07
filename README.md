@@ -43,6 +43,10 @@ This maps directly to the rubric themes published by GENIUS Olympiad:
 
 The site is a decision-support prototype. Its simulations are directional estimates and should be validated with local measurements, community expertise, and public process before implementation.
 
+## Attribution
+
+This project acknowledges [Urban Heat Democratization](https://github.com/aartisr/urban-heat-democratization) by [Aarti S Ravikumar](https://ai-aarti.com/) as an intellectual and methodological predecessor for urban heat, cooling-access, and equity analysis. See [ATTRIBUTION.md](./ATTRIBUTION.md) for the full attribution note and licensing context.
+
 ## Quick start
 
 Requirements:
