@@ -3,12 +3,14 @@ import dotenv from 'dotenv';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { apiApp } from './src/server/app.ts';
+import { createApiApp } from './src/server/app.ts';
+import { DuckDBSpatialRepository } from './src/server/adapters/duckdb-spatial.repository.ts';
 
 dotenv.config();
 
 const PORT = Number(process.env.PORT ?? 3000);
 const isProduction = process.env.NODE_ENV === 'production';
+const apiApp = createApiApp(new DuckDBSpatialRepository());
 
 async function startServer() {
   const app = express();
