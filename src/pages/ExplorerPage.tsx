@@ -100,6 +100,22 @@ export function ExplorerPage() {
 
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <aside className="min-w-0 w-full max-h-[38dvh] shrink-0 overflow-y-auto border-b border-slate-200 bg-white p-3 sm:p-5 md:max-h-none md:w-[320px] md:border-b-0 md:border-r lg:w-[360px]">
+          <div className="mb-4 border-b border-slate-200 pb-4">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-700">
+              Urban heat atlas
+            </div>
+            <h1 className="mt-1 text-lg font-bold tracking-tight text-slate-950 sm:text-xl">
+              Heat equity explorer
+            </h1>
+            <p className="mt-1 max-w-[34rem] text-xs leading-relaxed text-slate-600">
+              Find the neighborhoods where heat exposure and cooling access need
+              attention first.
+            </p>
+            <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              {activeCity?.name ?? 'Selected city'} atlas
+            </div>
+          </div>
           {analytics ? (
             <motion.div
               key={activeCityId}

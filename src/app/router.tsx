@@ -9,6 +9,7 @@ import {
   useRouterState,
 } from '@tanstack/react-router';
 import { AnimatePresence, motion } from 'motion/react';
+import { BarChart3, FileText, Grid3X3, Map as MapIcon } from 'lucide-react';
 import { lazy, Suspense, useEffect } from 'react';
 import { ApiClientError } from '../shared/api/client.ts';
 import { useAtlasStore } from '../entities/city/model/use-atlas-store.ts';
@@ -53,16 +54,16 @@ const queryClient = new QueryClient({
 function MobileNavStrip() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const items = [
-    { to: '/explorer', label: 'Explorer' },
-    { to: '/simulator', label: 'Simulator' },
-    { to: '/equity-grid', label: 'Equity Grid' },
-    { to: '/reports', label: 'Reports' },
+    { to: '/explorer', label: 'Explore', Icon: MapIcon },
+    { to: '/simulator', label: 'Simulate', Icon: BarChart3 },
+    { to: '/equity-grid', label: 'Equity', Icon: Grid3X3 },
+    { to: '/reports', label: 'Reports', Icon: FileText },
   ] as const;
 
   return (
     <nav
       aria-label="Mobile navigation"
-      className="flex md:hidden items-center justify-around border-b border-slate-200 bg-white px-3 py-2 text-xs font-medium"
+      className="fixed inset-x-0 bottom-0 z-40 flex items-stretch justify-around border-t border-slate-200 bg-white/95 px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_18px_rgba(15,23,42,0.08)] backdrop-blur-md md:hidden"
     >
       {items.map((item) => {
         const active =
@@ -71,10 +72,11 @@ function MobileNavStrip() {
           <Link
             key={item.to}
             to={item.to}
-            className={`whitespace-nowrap shrink-0 px-2 py-1 ${
-              active ? 'font-semibold text-blue-700' : 'text-slate-600'
+            className={`flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 px-1 py-2 text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-700 ${
+              active ? 'font-semibold text-blue-700' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
+            <item.Icon className="h-4 w-4" aria-hidden="true" />
             {item.label}
           </Link>
         );
@@ -100,10 +102,10 @@ function RootLayout() {
       <TopBar />
       <RequestStatus />
       <MobileNavStrip />
-      <div className="flex-1">
+      <div className="flex-1 pb-14 md:pb-0">
         <Suspense
           fallback={
-            <div className="flex min-h-[calc(100vh-3.5rem)] items-center justify-center bg-slate-50 text-sm text-slate-500">
+            <div className="flex min-h-[calc(100dvh-6rem)] items-center justify-center bg-slate-50 text-sm text-slate-500 md:min-h-[calc(100vh-3.5rem)]">
               Loading workspace…
             </div>
           }
