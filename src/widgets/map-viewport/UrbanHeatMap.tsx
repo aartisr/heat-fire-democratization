@@ -203,6 +203,9 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
   const [wildfireScreenPositions, setWildfireScreenPositions] = useState<
     Record<string, { x: number; y: number }>
   >({});
+  const [thermalScreenPositions, setThermalScreenPositions] = useState<
+    Record<string, { x: number; y: number }>
+  >({});
 
   const selectedTractId = useAtlasStore((s) => s.selectedTractId);
   const hoveredTractId = useAtlasStore((s) => s.hoveredTractId);
@@ -221,6 +224,14 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
 
   const effectiveVisibility = visibleOverride ?? visibleLayerIds;
   const wildfires = useMemo(() => getWildfireEventsForCity(city.id), [city.id]);
+  const thermalWisps = useMemo(
+    () =>
+      tracts
+        .filter((tract) => tract.landSurfaceTempC - city.baselineMeanTempC >= 1.5)
+        .sort((a, b) => b.landSurfaceTempC - a.landSurfaceTempC)
+        .slice(0, 6),
+    [city.baselineMeanTempC, tracts],
+  );
 
   const focusWildfire = (event: (typeof wildfires)[number]) => {
     const map = mapRef.current;
@@ -240,12 +251,18 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
     let frame = 0;
     const updatePositions = () => {
       frame = 0;
-      const nextPositions: Record<string, { x: number; y: number }> = {};
+      const nextWildfirePositions: Record<string, { x: number; y: number }> = {};
       for (const event of wildfires) {
         const point = map.project([event.lng, event.lat]);
-        nextPositions[event.id] = { x: point.x, y: point.y };
+        nextWildfirePositions[event.id] = { x: point.x, y: point.y };
       }
-      setWildfireScreenPositions(nextPositions);
+      setWildfireScreenPositions(nextWildfirePositions);
+      const nextThermalPositions: Record<string, { x: number; y: number }> = {};
+      for (const tract of thermalWisps) {
+        const point = map.project(tract.centroid);
+        nextThermalPositions[tract.id] = { x: point.x, y: point.y };
+      }
+      setThermalScreenPositions(nextThermalPositions);
     };
     const scheduleUpdate = () => {
       if (frame) return;
@@ -260,7 +277,7 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
       map.off('move', scheduleUpdate);
       map.off('resize', scheduleUpdate);
     };
-  }, [mapReady, wildfires]);
+  }, [mapReady, thermalWisps, wildfires]);
 
   // Initialize MapLibre GL + deck.gl MapboxOverlay once
   useEffect(() => {
@@ -714,6 +731,33 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
   return (
     <div className="relative h-full w-full overflow-hidden bg-slate-100">
       <div ref={containerRef} className="h-full w-full" />
+
+      {effectiveVisibility['thermal-polygons'] !== false &&
+        thermalWisps.map((tract, index) => {
+          const position = thermalScreenPositions[tract.id];
+          if (!position) return null;
+          return (
+            <div
+              key={`thermal-wisp-${tract.id}`}
+              aria-hidden="true"
+              className="pointer-events-none absolute z-[5] h-16 w-12 -translate-x-1/2 -translate-y-full"
+              style={{ left: position.x, top: position.y }}
+            >
+              <span
+                className="thermal-vapor thermal-vapor-one"
+                style={{ animationDelay: `${index * -0.32}s` }}
+              />
+              <span
+                className="thermal-vapor thermal-vapor-two"
+                style={{ animationDelay: `${index * -0.46 - 0.25}s` }}
+              />
+              <span
+                className="thermal-vapor thermal-vapor-three"
+                style={{ animationDelay: `${index * -0.58 - 0.48}s` }}
+              />
+            </div>
+          );
+        })}
 
       {wildfires.map((event) => {
         const position = wildfireScreenPositions[event.id];
