@@ -26,6 +26,13 @@ export function createApiApp(
 
   app.use('*', cors());
 
+  app.onError((error, c) => {
+    console.error('Unhandled API route failure', error);
+    return c.json({ error: 'Internal server error' }, 500);
+  });
+
+  app.notFound((c) => c.json({ error: 'API route not found' }, 404));
+
   const routes = app
     .get('/health', (c) => c.json({ ok: true }))
     .get('/cities', async (c) => {
