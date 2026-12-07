@@ -740,9 +740,10 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
             <div
               key={`thermal-wisp-${tract.id}`}
               aria-hidden="true"
-              className="pointer-events-none absolute z-[5] h-16 w-12 -translate-x-1/2 -translate-y-full"
+              className="pointer-events-none absolute z-20 h-20 w-16 -translate-x-1/2 -translate-y-full"
               style={{ left: position.x, top: position.y }}
             >
+              <span className="thermal-source-glow" />
               <span
                 className="thermal-vapor thermal-vapor-one"
                 style={{ animationDelay: `${index * -0.32}s` }}

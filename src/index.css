@@ -76,19 +76,34 @@
   position: absolute;
   bottom: 0;
   display: block;
-  width: 9px;
-  height: 32px;
+  width: 11px;
+  height: 38px;
   border-radius: 999px;
   background: linear-gradient(
     to top,
-    rgb(249 115 22 / 0.34),
-    rgb(251 191 36 / 0.18) 55%,
+    rgb(220 38 38 / 0.58),
+    rgb(249 115 22 / 0.38) 45%,
+    rgb(251 191 36 / 0.18) 70%,
     transparent
   );
-  filter: blur(3px);
+  filter: blur(2px);
   opacity: 0;
   transform-origin: bottom center;
   animation: thermal-vapor-rise 3.2s ease-in-out infinite;
+}
+
+.thermal-source-glow {
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  display: block;
+  width: 26px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(239 68 68 / 0.32);
+  box-shadow: 0 0 14px 5px rgb(249 115 22 / 0.22);
+  transform: translateX(-50%);
+  animation: thermal-source-pulse 2.4s ease-in-out infinite;
 }
 
 .thermal-vapor-one {
@@ -96,15 +111,27 @@
 }
 
 .thermal-vapor-two {
-  left: 21px;
+  left: 27px;
+  width: 8px;
+  height: 32px;
+}
+
+.thermal-vapor-three {
+  left: 37px;
   width: 7px;
   height: 27px;
 }
 
-.thermal-vapor-three {
-  left: 29px;
-  width: 6px;
-  height: 23px;
+@keyframes thermal-source-pulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: translateX(-50%) scale(0.86);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(-50%) scale(1.12);
+  }
 }
 
 @keyframes thermal-vapor-rise {
@@ -113,10 +140,10 @@
     transform: translate3d(0, 4px, 0) scaleX(0.7) scaleY(0.65) rotate(-4deg);
   }
   22% {
-    opacity: 0.72;
+    opacity: 0.9;
   }
   58% {
-    opacity: 0.34;
+    opacity: 0.52;
     transform: translate3d(-5px, -20px, 0) scaleX(1.1) scaleY(1.05) rotate(8deg);
   }
   100% {
