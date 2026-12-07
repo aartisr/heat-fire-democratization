@@ -1,4 +1,5 @@
 import { MapboxOverlay } from '@deck.gl/mapbox';
+import { ChevronDown, ChevronUp, Flame, LocateFixed } from 'lucide-react';
 import type { FeatureCollection } from 'geojson';
 import {
   AttributionControl,
@@ -198,6 +199,7 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
   const [hoverPayload, setHoverPayload] = useState<MapHoverPayload | null>(
     null,
   );
+  const [wildfirePanelOpen, setWildfirePanelOpen] = useState(false);
 
   const selectedTractId = useAtlasStore((s) => s.selectedTractId);
   const hoveredTractId = useAtlasStore((s) => s.hoveredTractId);
@@ -216,6 +218,17 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
 
   const effectiveVisibility = visibleOverride ?? visibleLayerIds;
   const wildfires = useMemo(() => getWildfireEventsForCity(city.id), [city.id]);
+
+  const focusWildfire = (event: (typeof wildfires)[number]) => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.flyTo({
+      center: [event.lng, event.lat],
+      zoom: Math.max(map.getZoom(), 12.2),
+      duration: 650,
+      essential: true,
+    });
+  };
 
   // Initialize MapLibre GL + deck.gl MapboxOverlay once
   useEffect(() => {
@@ -669,6 +682,75 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
   return (
     <div className="relative h-full w-full overflow-hidden bg-slate-100">
       <div ref={containerRef} className="h-full w-full" />
+
+      {wildfires.length > 0 && !pickPinOnMapMode && (
+        <div className="absolute left-3 top-3 z-20 w-[min(320px,calc(100vw-1.5rem))] sm:left-4">
+          <button
+            type="button"
+            onClick={() => setWildfirePanelOpen((value) => !value)}
+            aria-expanded={wildfirePanelOpen}
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl border border-red-200 bg-white/95 px-3 py-2.5 text-left shadow-md backdrop-blur-sm transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+          >
+            <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-700">
+              <span className="absolute inset-0 animate-ping rounded-full bg-red-200/60" aria-hidden="true" />
+              <Flame className="relative h-4 w-4" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-red-700">
+                Wildfire watch
+              </span>
+              <span className="mt-0.5 block truncate text-xs font-semibold text-slate-900">
+                {wildfires.length} planning {wildfires.length === 1 ? 'scenario' : 'scenarios'} on this atlas
+              </span>
+            </span>
+            {wildfirePanelOpen ? (
+              <ChevronUp className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+            )}
+          </button>
+
+          {wildfirePanelOpen && (
+            <div className="mt-2 max-h-[min(42dvh,360px)] overflow-y-auto rounded-xl border border-red-100 bg-white/95 p-3 shadow-lg backdrop-blur-sm">
+              <div className="mb-2 text-[11px] leading-4 text-slate-600">
+                Red rings and flame markers show demonstration planning scenarios—not live emergency dispatch.
+              </div>
+              <div className="space-y-2">
+                {wildfires.map((event) => (
+                  <div key={event.id} className="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="truncate text-xs font-semibold text-slate-900">{event.name}</div>
+                        <div className="mt-0.5 text-[10px] font-medium uppercase tracking-wide text-red-700">
+                          {event.status} · {event.containmentPct}% contained
+                        </div>
+                      </div>
+                      <Flame className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
+                    </div>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-red-100">
+                      <div
+                        className="h-full rounded-full bg-red-600"
+                        style={{ width: `${event.containmentPct}%` }}
+                      />
+                    </div>
+                    <div className="mt-1.5 flex items-center justify-between gap-2 text-[10px] text-slate-500">
+                      <span>{event.acres.toLocaleString()} estimated acres</span>
+                      <button
+                        type="button"
+                        onClick={() => focusWildfire(event)}
+                        className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-1 font-semibold text-red-700 hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-red-700"
+                      >
+                        <LocateFixed className="h-3 w-3" aria-hidden="true" />
+                        Focus
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {showInteractiveLegend && !pickPinOnMapMode && (
         <div className="absolute bottom-[calc(8rem+env(safe-area-inset-bottom))] left-3 z-10 max-h-[calc(100%-10rem)] overflow-y-auto rounded-lg sm:bottom-4 sm:left-4 sm:max-h-[calc(100%-2rem)]">
