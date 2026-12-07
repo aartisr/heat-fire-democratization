@@ -3,9 +3,6 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "engines": {
-    "node": "22.x"
-  },
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",
@@ -57,6 +54,9 @@
     "vite": "^8.3.0",
     "zod": "^4.6.7",
     "zustand": "^5.1.0"
+  },
+  "optionalDependencies": {
+    "@rolldown/binding-linux-x64-gnu": "1.3.4"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
