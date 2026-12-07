@@ -25,6 +25,12 @@ export function createApiApp(
   const app = new Hono().basePath('/api');
 
   app.use('*', cors());
+  app.use('*', async (c, next) => {
+    c.header('Cache-Control', 'no-store, max-age=0');
+    c.header('CDN-Cache-Control', 'no-store');
+    c.header('Vercel-CDN-Cache-Control', 'no-store');
+    await next();
+  });
 
   app.onError((error, c) => {
     console.error('Unhandled API route failure', error);

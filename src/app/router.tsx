@@ -10,6 +10,7 @@ import {
 } from '@tanstack/react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { lazy, Suspense, useEffect } from 'react';
+import { ApiClientError } from '../shared/api/client.ts';
 import { useAtlasStore } from '../entities/city/model/use-atlas-store.ts';
 import { ReportSubmitDialog } from '../features/citizen-reporting/ReportSubmitDialog.tsx';
 import { EmergencyAlertWidget } from '../features/emergency-alerts/EmergencyAlertWidget.tsx';
@@ -39,7 +40,10 @@ const SimulatorPage = lazy(() =>
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      retry: 1,
+      retry: (failureCount, error) =>
+        error instanceof ApiClientError && error.retryable
+          ? failureCount < 2
+          : false,
       refetchOnWindowFocus: false,
     },
   },

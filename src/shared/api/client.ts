@@ -21,11 +21,33 @@ export const apiClient = hc<AppType>('/');
 
 type RequestSignal = Pick<ClientRequestOptions, 'init'>;
 
+export class ApiClientError extends Error {
+  readonly status: number;
+  readonly retryable: boolean;
+
+  constructor(message: string, status: number, retryable = false) {
+    super(message);
+    this.name = 'ApiClientError';
+    this.status = status;
+    this.retryable = retryable;
+  }
+}
+
 function withSignal(signal?: AbortSignal): RequestSignal | undefined {
-  return signal ? { init: { signal } } : undefined;
+  return signal
+    ? { init: { signal, cache: 'no-store' } }
+    : { init: { cache: 'no-store' } };
 }
 
 async function parseJsonOrThrow<T>(res: Response): Promise<T> {
+  if (res.status === 304) {
+    throw new ApiClientError(
+      'The API returned a stale cached response.',
+      res.status,
+      true,
+    );
+  }
+
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
     try {
@@ -36,7 +58,7 @@ async function parseJsonOrThrow<T>(res: Response): Promise<T> {
     } catch {
       // Keep default status message
     }
-    throw new Error(message);
+    throw new ApiClientError(message, res.status, res.status >= 500);
   }
   return (await res.json()) as T;
 }
