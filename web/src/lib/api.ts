@@ -14,6 +14,15 @@ export const SCENARIO_PREVIEW_TIMEOUT_MS = 45_000;
 // longer than small metadata requests. Keep a finite upper bound, but do not
 // abort a valid city atlas using the general-purpose API timeout.
 export const CITY_MAP_TIMEOUT_MS = 45_000;
+// Spectral graph analysis is CPU-bound on a cold artifact version. It is
+// cached server-side, but the first valid calculation must not inherit the
+// short metadata deadline.
+export const HEAT_SINK_TIMEOUT_MS = 45_000;
+export const DEFAULT_HEAT_SINK_PARAMETERS = Object.freeze({
+  tau: 1.2,
+  fiedlerWeight: 0.55,
+  seamPermeability: 0.65,
+});
 const MAX_RETRIES = 1;
 const RETRYABLE_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
 const API_KEY_STORAGE_KEY = "uhd.api-key";
@@ -362,19 +371,48 @@ export async function getMitigationLabGraphDelta(redundantLinks: number): Promis
   });
 }
 
-export async function getHeatSinkAnalysis(params?: {
+export type HeatSinkAnalysisParameters = {
   cityId?: string;
   tau?: number;
   fiedlerWeight?: number;
   seamPermeability?: number;
-}): Promise<HeatSinkAnalysisPayload> {
+};
+
+function normalizedHeatSinkParameters(params?: HeatSinkAnalysisParameters) {
+  return {
+    cityId: normalizeCityKey(params?.cityId ?? "boston"),
+    tau: params?.tau ?? DEFAULT_HEAT_SINK_PARAMETERS.tau,
+    fiedlerWeight: params?.fiedlerWeight ?? DEFAULT_HEAT_SINK_PARAMETERS.fiedlerWeight,
+    seamPermeability: params?.seamPermeability ?? DEFAULT_HEAT_SINK_PARAMETERS.seamPermeability,
+  };
+}
+
+export function heatSinkAnalysisQueryKey(params?: HeatSinkAnalysisParameters) {
+  const normalized = normalizedHeatSinkParameters(params);
+  return [
+    "heat-sink-analysis",
+    normalized.cityId,
+    normalized.tau,
+    normalized.fiedlerWeight,
+    normalized.seamPermeability,
+  ] as const;
+}
+
+export async function getHeatSinkAnalysis(
+  params?: HeatSinkAnalysisParameters,
+  signal?: AbortSignal,
+): Promise<HeatSinkAnalysisPayload> {
+  const normalized = normalizedHeatSinkParameters(params);
   const query = new URLSearchParams();
-  if (params?.cityId) query.set("cityId", params.cityId);
-  if (params?.tau !== undefined) query.set("tau", String(params.tau));
-  if (params?.fiedlerWeight !== undefined) query.set("fiedlerWeight", String(params.fiedlerWeight));
-  if (params?.seamPermeability !== undefined) query.set("seamPermeability", String(params.seamPermeability));
-  const suffix = query.toString() ? `?${query.toString()}` : "";
-  return fetchJson<HeatSinkAnalysisPayload>(`/v1/heat-sink-analysis${suffix}`);
+  query.set("cityId", normalized.cityId);
+  query.set("tau", String(normalized.tau));
+  query.set("fiedlerWeight", String(normalized.fiedlerWeight));
+  query.set("seamPermeability", String(normalized.seamPermeability));
+  return fetchJson<HeatSinkAnalysisPayload>(
+    `/v1/heat-sink-analysis?${query.toString()}`,
+    { signal },
+    HEAT_SINK_TIMEOUT_MS,
+  );
 }
 
 export async function getCityLiveThermal(cityId: string): Promise<CityLiveThermalAdapter> {

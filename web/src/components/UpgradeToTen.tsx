@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { getCityTrustAudit, getHeatSinkAnalysis } from "../lib/api";
+import { getCityTrustAudit, getHeatSinkAnalysis, heatSinkAnalysisQueryKey } from "../lib/api";
 import OsmPlayground from "./OsmPlayground";
 import SensorValidationBench from "./SensorValidationBench";
 import SpectralGraphFilter from "./SpectralGraphFilter";
@@ -60,8 +60,8 @@ export default function UpgradeToTen({ activeTool, onChooseTool }: UpgradeToTenP
   const [stageFilter, setStageFilter] = useState<SuiteStage>("all");
 
   const heatSinkQuery = useQuery({
-    queryKey: ["suite-header-heatsink"],
-    queryFn: () => getHeatSinkAnalysis({ cityId: "boston" }),
+    queryKey: heatSinkAnalysisQueryKey({ cityId: "boston" }),
+    queryFn: ({ signal }) => getHeatSinkAnalysis({ cityId: "boston" }, signal),
     staleTime: 5 * 60 * 1000,
   });
 

@@ -27,6 +27,32 @@ function previewFixture(budgetUsd: number, planningMode = "best_under_budget") {
   };
 }
 
+function heatSinkFixture(tau = 1.2) {
+  return {
+    cityId: "boston",
+    cityName: "Boston",
+    available: true,
+    parameters: { tau, fiedlerWeight: 0.55, seamPermeability: 0.65 },
+    summary: {
+      totalCells: 117,
+      highPotentialCells: 0,
+      peakPotentialCells: 0,
+      peakPotentialScore: 0,
+      meanConductance: 0,
+      baselineLambda2: 0.048,
+      effectiveLambda2: 0.05,
+      bridgeableCells: 0,
+      reachableSharePct: 0,
+    },
+    boundaryGeojson: null,
+    cellsGeojson: { type: "FeatureCollection", features: [] },
+    heatmapPointsGeojson: { type: "FeatureCollection", features: [] },
+    rankedZones: [],
+    methodology: [],
+    limitations: [],
+  };
+}
+
 async function ensureScreenshotsDir() {
   await fs.mkdir(screenshotsDir, { recursive: true });
 }
@@ -545,6 +571,34 @@ test("comparison shows exact scenarios despite persona filters and updates after
   await page.getByRole("button", { name: "Generate what-if" }).click();
   await expect(page.getByRole("region", { name: /After · Modeled priority after scenario/ })).toBeVisible();
   await expect(page.getByText(/Scenario record for \$50,000 · Partially costable/)).toBeVisible();
+});
+
+test("heat-sink workbench deduplicates its cold load and debounces rapid controls", async ({ page }) => {
+  const requestUrls: string[] = [];
+  await page.route("**/api/v1/heat-sink-analysis**", async (route) => {
+    const url = route.request().url();
+    requestUrls.push(url);
+    const tau = Number(new URL(url).searchParams.get("tau") ?? "1.2");
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(heatSinkFixture(tau)),
+    });
+  });
+
+  await page.goto("/solution-suite?tool=heat-sink");
+  await expect(page.getByText(/Boston · 117 spectral cells/)).toBeVisible();
+  await expect.poll(() => requestUrls.length).toBe(1);
+
+  const tau = page.locator("#heatsink-tau");
+  await tau.press("ArrowRight");
+  await tau.press("ArrowRight");
+  await tau.press("ArrowRight");
+  await tau.press("ArrowRight");
+  await tau.press("ArrowRight");
+
+  await expect.poll(() => requestUrls.length).toBe(2);
+  expect(new URL(requestUrls.at(-1) ?? "http://invalid").searchParams.get("tau")).toBe("1.7");
 });
 
 test("capture documentation screenshots", async ({ page }) => {

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { API_TIMEOUT_MS, CITY_MAP_TIMEOUT_MS, ApiError, createWhatIfScenarios, getCity, getCityExperience, getCityMap, getCityReadiness, getHeatSinkAnalysis, listCities } from "./api";
+import { API_TIMEOUT_MS, CITY_MAP_TIMEOUT_MS, HEAT_SINK_TIMEOUT_MS, ApiError, createWhatIfScenarios, getCity, getCityExperience, getCityMap, getCityReadiness, getHeatSinkAnalysis, heatSinkAnalysisQueryKey, listCities } from "./api";
 import { defaultStudyCityId } from "./study-city";
 
 afterEach(() => {
@@ -11,6 +11,27 @@ describe("api client", () => {
   it("gives map payloads a bounded timeout larger than metadata requests", () => {
     expect(CITY_MAP_TIMEOUT_MS).toBeGreaterThan(API_TIMEOUT_MS);
     expect(CITY_MAP_TIMEOUT_MS).toBe(45_000);
+  });
+
+  it("uses one canonical identity and bounded cold-start timeout for heat-sink requests", () => {
+    expect(HEAT_SINK_TIMEOUT_MS).toBe(45_000);
+    expect(heatSinkAnalysisQueryKey({ cityId: "boston" })).toEqual(
+      heatSinkAnalysisQueryKey({ cityId: "boston", tau: 1.2, fiedlerWeight: 0.55, seamPermeability: 0.65 }),
+    );
+  });
+
+  it("cancels obsolete heat-sink requests when parameters change", async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockImplementation((_input, init) => new Promise((_resolve, reject) => {
+      init?.signal?.addEventListener("abort", () => reject(new DOMException("cancelled", "AbortError")), { once: true });
+    }));
+    vi.stubGlobal("fetch", fetchMock);
+    const controller = new AbortController();
+
+    const request = getHeatSinkAnalysis({ cityId: "boston" }, controller.signal);
+    controller.abort();
+
+    await expect(request).rejects.toMatchObject({ name: "AbortError" });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("cancels a stale city-map download when the caller changes scope", async () => {

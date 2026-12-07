@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import * as d3 from "d3";
-import { getHeatSinkAnalysis } from "../lib/api";
+import { getHeatSinkAnalysis, heatSinkAnalysisQueryKey } from "../lib/api";
 import type { HeatSinkRankedZone } from "../lib/types";
 import { Sigma, Waves, CheckCircle2 } from "./legacy-icons";
 import "./lab-enhancements.css";
@@ -68,6 +68,11 @@ export default function HeatSinkAnalysis({ cityId = "boston" }: HeatSinkAnalysis
   const [tau, setTau] = useState(1.2);
   const [fiedlerWeight, setFiedlerWeight] = useState(0.55);
   const [seamPermeability, setSeamPermeability] = useState(0.65);
+  const [requestedParameters, setRequestedParameters] = useState({
+    tau: 1.2,
+    fiedlerWeight: 0.55,
+    seamPermeability: 0.65,
+  });
   const [displayMode, setDisplayMode] = useState<OverlayDisplayMode>("hybrid");
   const [thresholdFilter, setThresholdFilter] = useState<ThresholdFilter>("all");
   const [zoom, setZoom] = useState(1);
@@ -87,10 +92,18 @@ export default function HeatSinkAnalysis({ cityId = "boston" }: HeatSinkAnalysis
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      setRequestedParameters({ tau, fiedlerWeight, seamPermeability });
+    }, 300);
+    return () => window.clearTimeout(timeout);
+  }, [tau, fiedlerWeight, seamPermeability]);
+
   const query = useQuery({
-    queryKey: ["heat-sink-analysis", cityId, tau, fiedlerWeight, seamPermeability],
-    queryFn: () => getHeatSinkAnalysis({ cityId, tau, fiedlerWeight, seamPermeability }),
+    queryKey: heatSinkAnalysisQueryKey({ cityId, ...requestedParameters }),
+    queryFn: ({ signal }) => getHeatSinkAnalysis({ cityId, ...requestedParameters }, signal),
     placeholderData: keepPreviousData,
+    staleTime: 5 * 60 * 1000,
   });
 
   const data = query.data;
@@ -576,6 +589,7 @@ export default function HeatSinkAnalysis({ cityId = "boston" }: HeatSinkAnalysis
               <strong>{data?.cityName ?? "Selected City"} Passive Cooling Heatmap Overlay</strong>
               <span className="heatsink-stage-meta">
                 {data?.cityName ?? "Selected city"} · {data?.summary.totalCells ?? 0} spectral cells · Click any cell to inspect
+                {query.isFetching && data ? " · Updating parameters…" : ""}
               </span>
             </div>
             <Link
@@ -597,12 +611,13 @@ export default function HeatSinkAnalysis({ cityId = "boston" }: HeatSinkAnalysis
           <div className="heatsink-canvas-frame">
             {query.isLoading && !data ? (
               <div className="heatsink-loading">Computing Laplacian diffusion heatmap…</div>
-            ) : query.isError ? (
+            ) : query.isError && !data ? (
               <div className="heatsink-loading">
                 Could not load the spectral graph data.
                 <small>
                   {query.error instanceof Error ? ` ${query.error.message}` : " Check that the analysis API is running."}
                 </small>
+                <button type="button" className="button-link" onClick={() => void query.refetch()}>Try again</button>
               </div>
             ) : (
               <>

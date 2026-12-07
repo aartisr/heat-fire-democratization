@@ -75,6 +75,8 @@ logger = build_api_logger()
 # pure-NumPy fallback's pair-scan ceiling prevents a city with a large overlay
 # from becoming empty only when SciPy is unavailable in deployment.
 MAX_INTERACTIVE_GRAPH_CELLS = 1800
+_heat_sink_cache_guard = threading.Lock()
+_heat_sink_cache_locks: dict[str, threading.Lock] = {}
 
 @asynccontextmanager
 async def app_lifespan(_: FastAPI):
@@ -1532,7 +1534,74 @@ def _empty_heat_sink_payload(city_id: str, city_name: str, parameters: dict[str,
     }
 
 
+def _heat_sink_artifact_version(city_id: str) -> tuple[tuple[str, int, int], ...]:
+    """Return a cheap cache version derived from the registered source files."""
+    city_key = normalize_city_key(city_id)
+    experience = resolve_city_experience(city_key)
+    bundle = experience.spectral_bundle
+    if bundle is None:
+        return ((city_key, 0, 0),)
+
+    repo_root = _repo_root()
+    map_manifest_path = repo_root / "data" / "cities" / city_key / "metadata" / "map_layers.json"
+    candidates = [
+        artifact_path(repo_root, bundle.boundary_artifact_id),
+        artifact_path(repo_root, bundle.bottleneck_artifact_id),
+        artifact_path(repo_root, bundle.cooling_artifact_id),
+        map_manifest_path,
+    ]
+    try:
+        map_manifest = json.loads(map_manifest_path.read_text())
+        graph_access = map_manifest.get("layers", {}).get("graphCoolingAccess")
+        if isinstance(graph_access, str):
+            candidates.append(repo_root / graph_access)
+    except (OSError, json.JSONDecodeError):
+        pass
+    versions: list[tuple[str, int, int]] = []
+    for path in sorted({candidate for candidate in candidates if candidate is not None}, key=str):
+        try:
+            stat = path.stat()
+            versions.append((str(path), stat.st_mtime_ns, stat.st_size))
+        except OSError:
+            versions.append((str(path), 0, 0))
+    return tuple(versions)
+
+
+@lru_cache(maxsize=128)
+def _cached_heat_sink_analysis_payload(
+    city_id: str,
+    tau: float,
+    fiedler_weight: float,
+    seam_permeability: float,
+    artifact_version: tuple[tuple[str, int, int], ...],
+) -> dict[str, object]:
+    # artifact_version is intentionally part of the cache key. The calculation
+    # resolves the same registered files below, so changing any source file
+    # creates a new immutable result without manual cache invalidation.
+    del artifact_version
+    return _compute_heat_sink_analysis_payload(city_id, tau, fiedler_weight, seam_permeability)
+
+
 def _heat_sink_analysis_payload(city_id: str, tau: float = 1.2, fiedler_weight: float = 0.55, seam_permeability: float = 0.65) -> dict[str, object]:
+    city_key = normalize_city_key(city_id)
+    canonical = (
+        city_key,
+        round(min(3.0, max(0.2, float(tau))), 2),
+        round(min(1.0, max(0.0, float(fiedler_weight))), 2),
+        round(min(1.0, max(0.1, float(seam_permeability))), 2),
+        _heat_sink_artifact_version(city_key),
+    )
+    with _heat_sink_cache_guard:
+        key_lock = _heat_sink_cache_locks.setdefault(city_key, threading.Lock())
+    # lru_cache alone permits duplicate work when two cold requests enter at
+    # the same time. A per-city lock makes each artifact/parameter calculation
+    # single-flight, bounds lock storage, and still allows cities to run in
+    # parallel.
+    with key_lock:
+        return _cached_heat_sink_analysis_payload(*canonical)
+
+
+def _compute_heat_sink_analysis_payload(city_id: str, tau: float = 1.2, fiedler_weight: float = 0.55, seam_permeability: float = 0.65) -> dict[str, object]:
     """Build the heat-sink response from the resolved city spectral bundle.
 
     This is intentionally artifact-driven: no city name or Boston-specific path
@@ -3938,11 +4007,12 @@ async def heat_sink_analysis(
     normalized = normalize_city_key(city_id)
     profile = get_city_profile(normalized)
     try:
-        return _heat_sink_analysis_payload(
+        return await run_in_threadpool(
+            _heat_sink_analysis_payload,
             normalized,
-            tau=tau,
-            fiedler_weight=fiedler_weight,
-            seam_permeability=seam_permeability,
+            tau,
+            fiedler_weight,
+            seam_permeability,
         )
     except (OSError, ValueError, KeyError, json.JSONDecodeError, ZeroDivisionError) as exc:
         logger.error("Heat-sink analysis failed for city=%s: %s", normalized, exc, exc_info=True)

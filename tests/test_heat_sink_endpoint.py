@@ -2,10 +2,12 @@
 
 import asyncio
 import json
+import time
 from pathlib import Path
 
 import httpx
 
+import api.main as main_module
 from api.main import MAX_INTERACTIVE_GRAPH_CELLS, app
 from core.cities import city_release_stage
 
@@ -60,6 +62,56 @@ def test_heat_sink_analysis_route_returns_boston_payload():
         for feature in payload["cellsGeojson"]["features"]
     }
     assert len(centroids) == 1799
+
+
+def test_heat_sink_payload_cache_is_artifact_versioned_and_single_flight(monkeypatch):
+    calls = 0
+
+    def compute(city_id, tau, fiedler_weight, seam_permeability):
+        nonlocal calls
+        calls += 1
+        return {"cityId": city_id, "parameters": [tau, fiedler_weight, seam_permeability]}
+
+    main_module._cached_heat_sink_analysis_payload.cache_clear()
+    main_module._heat_sink_cache_locks.clear()
+    monkeypatch.setattr(main_module, "_compute_heat_sink_analysis_payload", compute)
+    monkeypatch.setattr(main_module, "_heat_sink_artifact_version", lambda _city_id: (("artifact", 1, 10),))
+    try:
+        first = main_module._heat_sink_analysis_payload("boston")
+        second = main_module._heat_sink_analysis_payload("boston")
+        assert first == second
+        assert calls == 1
+
+        monkeypatch.setattr(main_module, "_heat_sink_artifact_version", lambda _city_id: (("artifact", 2, 10),))
+        main_module._heat_sink_analysis_payload("boston")
+        assert calls == 2
+    finally:
+        main_module._cached_heat_sink_analysis_payload.cache_clear()
+        main_module._heat_sink_cache_locks.clear()
+
+
+def test_heat_sink_route_does_not_block_health_checks(monkeypatch):
+    def slow_payload(*args, **kwargs):
+        time.sleep(0.2)
+        return {"available": True, "cityId": args[0]}
+
+    monkeypatch.setattr(main_module, "_heat_sink_analysis_payload", slow_payload)
+
+    async def request_both():
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            heat_request = asyncio.create_task(client.get("/api/v1/heat-sink-analysis", params={"cityId": "boston"}))
+            await asyncio.sleep(0.02)
+            started = time.perf_counter()
+            health_response = await client.get("/api/health")
+            health_elapsed = time.perf_counter() - started
+            heat_response = await heat_request
+            return health_response, health_elapsed, heat_response
+
+    health_response, health_elapsed, heat_response = asyncio.run(request_both())
+    assert health_response.status_code == 200
+    assert health_elapsed < 0.15
+    assert heat_response.status_code == 200
 
 
 def test_every_bundled_city_has_a_bounded_serverless_safe_heat_sink_graph():
