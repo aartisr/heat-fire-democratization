@@ -132,7 +132,7 @@ export function EmergencyAlertWidget() {
         type="button"
         onClick={() => setExpanded((value) => !value)}
         aria-expanded={expanded}
-        className={`pointer-events-auto inline-flex items-center justify-between gap-3 rounded-full border px-3.5 py-2 text-xs font-medium shadow-md backdrop-blur-md sm:hidden ${
+        className={`pointer-events-auto inline-flex items-center justify-between gap-3 rounded-full border px-3.5 py-2 text-xs font-medium shadow-md backdrop-blur-md sm:rounded-lg sm:px-4 sm:py-2.5 ${
           highestSeverity === 'Extreme'
             ? 'border-red-300 bg-red-950/95 text-white'
             : 'border-amber-300 bg-amber-950/95 text-white'
@@ -141,14 +141,14 @@ export function EmergencyAlertWidget() {
         <span className="flex min-w-0 items-center gap-2">
           <span className={`h-2 w-2 shrink-0 rounded-full ${highestSeverity === 'Extreme' ? 'bg-red-300' : 'bg-amber-300'}`} />
           <span className="truncate">
-            {activeAlerts.length} active {highestSeverity.toLowerCase()} alert{activeAlerts.length === 1 ? '' : 's'}
+            Alert center · {activeAlerts.length} active {highestSeverity.toLowerCase()} alert{activeAlerts.length === 1 ? '' : 's'}
           </span>
         </span>
         {expanded ? <ChevronDown className="h-4 w-4 shrink-0" /> : <ChevronUp className="h-4 w-4 shrink-0" />}
       </button>
 
       {expanded && (
-        <div className="pointer-events-auto flex max-h-[45dvh] flex-col gap-2 overflow-y-auto rounded-xl border border-slate-200 bg-slate-950/95 p-2 shadow-xl sm:hidden">
+        <div className="pointer-events-auto flex max-h-[45dvh] flex-col gap-2 overflow-y-auto rounded-xl border border-slate-200 bg-slate-950/95 p-2 shadow-xl sm:max-h-[min(60vh,520px)]">
           <div className="flex items-center justify-between px-1.5 py-1 text-[11px] font-semibold text-white">
             <span>Active alerts</span>
             <button type="button" onClick={() => setExpanded(false)} className="rounded p-1 text-slate-400 hover:text-white" aria-label="Collapse alerts">
@@ -161,11 +161,6 @@ export function EmergencyAlertWidget() {
         </div>
       )}
 
-      <div className="hidden flex-col gap-2.5 sm:flex">
-        {activeAlerts.map((alert) => (
-          <AlertCard key={alert.id} alert={alert} onDismiss={handleDismiss} />
-        ))}
-      </div>
     </div>
   );
 }

@@ -41,11 +41,23 @@ export function InteractiveMapLegend({
   sensors: SensorNode[];
   reports: CitizenReport[];
 }) {
-  const [open, setOpen] = useState(() =>
-    typeof window === 'undefined'
-      ? true
-      : window.matchMedia('(min-width: 640px)').matches,
-  );
+  const [open, setOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.localStorage.getItem('urban-heat-legend-open') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    setOpen(nextOpen);
+    try {
+      window.localStorage.setItem('urban-heat-legend-open', String(nextOpen));
+    } catch {
+      // A blocked storage context should not prevent the control from working.
+    }
+  };
 
   const visibleLayerIds = useAtlasStore((s) => s.visibleLayerIds);
   const toggleLayer = useAtlasStore((s) => s.toggleLayer);
@@ -101,7 +113,7 @@ export function InteractiveMapLegend({
         size="sm"
         className="w-[calc(100vw-1.5rem)] max-w-[320px] gap-0 rounded-lg border border-slate-200 bg-white/95 py-0 shadow-md ring-0 backdrop-blur-xs sm:w-[320px]"
       >
-        <Collapsible open={open} onOpenChange={setOpen}>
+        <Collapsible open={open} onOpenChange={handleOpenChange}>
           <CardHeader className={`flex flex-row items-center justify-between gap-2 px-3.5 py-2.5 ${open ? 'border-b border-slate-200' : ''}`}>
             <div className="min-w-0">
               <CardTitle className="flex items-center gap-1.5 text-xs font-semibold tracking-tight text-slate-900">
