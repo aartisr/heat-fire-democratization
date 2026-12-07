@@ -28,6 +28,7 @@ import type {
   CityProfile,
   NeighborhoodTract,
   SensorNode,
+  WildfireEvent,
 } from '../../shared/schemas/heat.ts';
 
 export function InteractiveMapLegend({
@@ -35,11 +36,13 @@ export function InteractiveMapLegend({
   tracts,
   sensors,
   reports,
+  wildfires,
 }: {
   city: CityProfile;
   tracts: NeighborhoodTract[];
   sensors: SensorNode[];
   reports: CitizenReport[];
+  wildfires: WildfireEvent[];
 }) {
   const [open, setOpen] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -75,6 +78,7 @@ export function InteractiveMapLegend({
   const canopyActive = visibleLayerIds['canopy-columns'] ?? true;
   const sensorActive = visibleLayerIds['sensor-grid'] ?? true;
   const reportActive = visibleLayerIds['citizen-reports'] ?? true;
+  const wildfireActive = visibleLayerIds['wildfire-events'] ?? true;
 
   const stats = useMemo(() => {
     const denseCanopy = tracts.filter((t) => t.treeCanopyPct >= 22).length;
@@ -411,6 +415,23 @@ export function InteractiveMapLegend({
                       aria-label="Toggle citizen heat reports"
                     />
                   </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 rounded-md border border-red-100 bg-red-50/70 px-2.5 py-2 text-[11px]">
+                  <div className="min-w-0">
+                    <div className="font-semibold text-red-900">Wildfire incident zones</div>
+                    <div className="truncate text-red-800/70">
+                      {wildfires.length} planning {wildfires.length === 1 ? 'scenario' : 'scenarios'} · not live emergency data
+                    </div>
+                  </div>
+                  <Switch
+                    size="sm"
+                    checked={wildfireActive}
+                    onCheckedChange={(checked) =>
+                      toggleLayer('wildfire-events', checked)
+                    }
+                    aria-label="Toggle wildfire incident zones"
+                  />
                 </div>
               </div>
             </CardContent>

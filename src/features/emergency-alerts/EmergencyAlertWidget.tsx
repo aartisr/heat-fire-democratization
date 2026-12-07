@@ -4,12 +4,16 @@ import { useAtlasStore } from '../../entities/city/model/use-atlas-store.ts';
 
 export interface EmergencyAlertItem {
   id: string;
-  type: 'heat_warning' | 'fire_hazard' | 'sensor_alert';
+  type: 'heat_warning' | 'fire_hazard' | 'wildfire' | 'sensor_alert';
   title: string;
   description: string;
   severity: 'extreme' | 'high' | 'moderate';
   timestamp: string;
   tractName?: string;
+  lat?: number;
+  lng?: number;
+  sourceLabel?: string;
+  isScenario?: boolean;
 }
 
 function AlertCard({
@@ -38,7 +42,7 @@ function AlertCard({
           compact ? 'h-7 w-7' : 'h-8 w-8'
         } ${isExtreme ? 'bg-red-600 text-white' : 'bg-amber-600 text-white'}`}
       >
-        {alert.type === 'fire_hazard' ? (
+        {alert.type === 'fire_hazard' || alert.type === 'wildfire' ? (
           <Flame className="h-4 w-4" />
         ) : (
           <ShieldAlert className="h-4 w-4" />
@@ -48,10 +52,16 @@ function AlertCard({
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[10px] font-bold uppercase tracking-wide font-mono text-red-200">
-            {alert.type === 'fire_hazard' ? 'Fire hazard' : 'Heat warning'}
+            {alert.type === 'wildfire'
+              ? 'Wildfire scenario'
+              : alert.type === 'fire_hazard'
+                ? 'Fire hazard'
+                : 'Heat warning'}
           </span>
           {!compact && (
-            <span className="text-[10px] font-mono text-slate-300">Live</span>
+            <span className="text-[10px] font-mono text-slate-300">
+              {alert.isScenario ? 'Scenario' : 'Live'}
+            </span>
           )}
         </div>
         <div className="mt-0.5 truncate text-xs font-semibold leading-tight text-white">

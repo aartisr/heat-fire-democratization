@@ -26,6 +26,21 @@ export const CityProfileSchema = z.object({
 });
 export type CityProfile = z.infer<typeof CityProfileSchema>;
 
+export const WildfireEventSchema = z.object({
+  id: z.string(),
+  cityId: CityIdSchema,
+  name: z.string(),
+  lng: z.number(),
+  lat: z.number(),
+  acres: z.number().nonnegative(),
+  containmentPct: z.number().min(0).max(100),
+  status: z.enum(['active', 'contained', 'monitoring']),
+  startedAt: z.string(),
+  sourceLabel: z.string(),
+  confidenceLabel: z.string(),
+});
+export type WildfireEvent = z.infer<typeof WildfireEventSchema>;
+
 export const NeighborhoodTractSchema = z.object({
   id: z.string(),
   cityId: CityIdSchema,

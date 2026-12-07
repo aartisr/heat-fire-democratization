@@ -77,6 +77,7 @@ export const useAtlasStore = create<AtlasStoreState>((set) => ({
     'canopy-columns': true,
     'sensor-grid': true,
     'citizen-reports': true,
+    'wildfire-events': true,
   },
   layerOpacity: 0.78,
   minHviFilter: 0,

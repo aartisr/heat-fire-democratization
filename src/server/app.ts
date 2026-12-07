@@ -12,6 +12,7 @@ import {
 } from '../shared/schemas/heat.ts';
 import { MemorySpatialRepository } from './adapters/memory-spatial.repository.ts';
 import { CITY_CARTOGRAPHY_FEATURES } from './data/multi-city-seed.ts';
+import { getWildfireEventsForCity } from '../shared/data/wildfire-events.ts';
 import {
   createDefaultDataSourceRegistry,
   type DataSourcePluginRegistry,
@@ -152,8 +153,26 @@ export function createApiApp(
       const cityId = parsed.data;
       const reports = await repo.listReportsByCity(cityId);
       const analytics = await repo.getCityAnalytics(cityId);
+      const wildfireEvents = getWildfireEventsForCity(cityId);
 
       const alerts = [];
+      for (const event of wildfireEvents) {
+        alerts.push({
+          id: `alert-wildfire-${event.id}`,
+          type: 'wildfire' as const,
+          title: event.name,
+          description: `${event.acres.toLocaleString()} acres estimated · ${event.containmentPct}% contained. Demonstration planning scenario, not a live emergency notice.`,
+          severity:
+            event.status === 'active'
+              ? ('extreme' as const)
+              : ('high' as const),
+          timestamp: event.startedAt,
+          lat: event.lat,
+          lng: event.lng,
+          sourceLabel: event.sourceLabel,
+          isScenario: true,
+        });
+      }
       if (analytics.maxSurfaceTempC > 40) {
         alerts.push({
           id: `alert-heat-${cityId}`,

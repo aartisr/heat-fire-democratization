@@ -1,23 +1,31 @@
 import { HeatmapLayer } from '@deck.gl/aggregation-layers';
 import type { Layer, PickingInfo } from '@deck.gl/core';
-import { ColumnLayer, PolygonLayer, ScatterplotLayer } from '@deck.gl/layers';
+import {
+  ColumnLayer,
+  PolygonLayer,
+  ScatterplotLayer,
+  TextLayer,
+} from '@deck.gl/layers';
 import type {
   CitizenReport,
   CityProfile,
   NeighborhoodTract,
   SensorNode,
+  WildfireEvent,
 } from '../../shared/schemas/heat.ts';
 
 export type MapHoverPayload =
   | { kind: 'tract'; data: NeighborhoodTract; x: number; y: number }
   | { kind: 'sensor'; data: SensorNode; x: number; y: number }
-  | { kind: 'report'; data: CitizenReport; x: number; y: number };
+  | { kind: 'report'; data: CitizenReport; x: number; y: number }
+  | { kind: 'wildfire'; data: WildfireEvent; x: number; y: number };
 
 export interface MapLayerContext {
   city: CityProfile;
   tracts: NeighborhoodTract[];
   sensors: SensorNode[];
   reports: CitizenReport[];
+  wildfires: WildfireEvent[];
   selectedTractId: string | null;
   hoveredTractId: string | null;
   extrude3D: boolean;
@@ -35,7 +43,7 @@ export interface MapLayerPlugin {
   readonly description: string;
   readonly defaultVisible: boolean;
   readonly legendSummary: string;
-  createLayer(context: MapLayerContext): Layer | null;
+  createLayer(context: MapLayerContext): Layer | Layer[] | null;
 }
 
 function getThermalColorRgba(
@@ -377,6 +385,64 @@ class CitizenReportLayerPlugin implements MapLayerPlugin {
   }
 }
 
+class WildfireEventLayerPlugin implements MapLayerPlugin {
+  readonly id = 'wildfire-events';
+  readonly label = 'Wildfire Incident Zones';
+  readonly description = 'Demonstration wildfire perimeters for planning';
+  readonly defaultVisible = true;
+  readonly legendSummary = 'Red zone = active or monitored wildfire scenario';
+
+  createLayer(ctx: MapLayerContext): Layer[] {
+    const zones = new ScatterplotLayer<WildfireEvent>({
+      id: 'wildfire-events-layer',
+      data: ctx.wildfires,
+      pickable: true,
+      stroked: true,
+      filled: true,
+      radiusUnits: 'meters',
+      getPosition: (event) => [event.lng, event.lat],
+      getRadius: (event) => Math.max(420, Math.sqrt(event.acres) * 52),
+      getFillColor: (event) =>
+        event.status === 'active' ? [220, 38, 38, 62] : [245, 158, 11, 58],
+      getLineColor: (event) =>
+        event.status === 'active' ? [185, 28, 28, 230] : [180, 83, 9, 220],
+      lineWidthMinPixels: 3,
+      updateTriggers: {
+        getRadius: [ctx.wildfires],
+      },
+      onHover: (info: PickingInfo<WildfireEvent>) => {
+        if (info.object) {
+          ctx.onHoverChange({
+            kind: 'wildfire',
+            data: info.object,
+            x: info.x,
+            y: info.y,
+          });
+        } else {
+          ctx.onHoverChange(null);
+        }
+      },
+    });
+    const markers = new TextLayer<WildfireEvent>({
+      id: 'wildfire-events-markers-layer',
+      data: ctx.wildfires,
+      pickable: false,
+      getPosition: (event) => [event.lng, event.lat],
+      getText: () => '🔥',
+      getSize: 24,
+      getColor: [127, 29, 29, 255],
+      sizeUnits: 'pixels',
+      billboard: true,
+      getTextAnchor: 'middle',
+      getAlignmentBaseline: 'center',
+      updateTriggers: {
+        getPosition: [ctx.wildfires],
+      },
+    });
+    return [zones, markers];
+  }
+}
+
 export class MapLayerPluginRegistry {
   private readonly plugins = new Map<string, MapLayerPlugin>();
 
@@ -398,7 +464,9 @@ export class MapLayerPluginRegistry {
       const enabled = visibleIds[plugin.id] ?? plugin.defaultVisible;
       if (!enabled) continue;
       const layer = plugin.createLayer(context);
-      if (layer) {
+      if (Array.isArray(layer)) {
+        layers.push(...layer);
+      } else if (layer) {
         layers.push(layer);
       }
     }
@@ -411,4 +479,5 @@ export const defaultMapLayerRegistry = new MapLayerPluginRegistry()
   .register(new HeatDensityLayerPlugin())
   .register(new CanopyColumnLayerPlugin())
   .register(new SensorGridLayerPlugin())
-  .register(new CitizenReportLayerPlugin());
+  .register(new CitizenReportLayerPlugin())
+  .register(new WildfireEventLayerPlugin());

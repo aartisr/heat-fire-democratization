@@ -13,6 +13,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useAtlasStore } from '../../entities/city/model/use-atlas-store.ts';
 import { InteractiveMapLegend } from '../../features/layer-control/InteractiveMapLegend.tsx';
+import { getWildfireEventsForCity } from '../../shared/data/wildfire-events.ts';
 import { MapOrientationControl } from '../../components/map/MapControl.tsx';
 import {
   defaultMapLayerRegistry,
@@ -214,6 +215,7 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
   const setPickPinOnMapMode = useAtlasStore((s) => s.setPickPinOnMapMode);
 
   const effectiveVisibility = visibleOverride ?? visibleLayerIds;
+  const wildfires = useMemo(() => getWildfireEventsForCity(city.id), [city.id]);
 
   // Initialize MapLibre GL + deck.gl MapboxOverlay once
   useEffect(() => {
@@ -613,6 +615,7 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
       tracts,
       sensors,
       reports,
+      wildfires,
       selectedTractId,
       hoveredTractId,
       extrude3D: mapExtrusion3D,
@@ -636,6 +639,7 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
     tracts,
     sensors,
     reports,
+    wildfires,
     selectedTractId,
     hoveredTractId,
     mapExtrusion3D,
@@ -673,6 +677,7 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
             tracts={tracts}
             sensors={sensors}
             reports={reports}
+            wildfires={wildfires}
           />
         </div>
       )}
@@ -780,6 +785,35 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
                   temperatureUnit,
                 )}
                 )
+              </div>
+            </div>
+          )}
+
+          {hoverPayload.kind === 'wildfire' && (
+            <div>
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-red-800">
+                <span className="h-2 w-2 rounded-full bg-red-600" aria-hidden="true" />
+                Wildfire scenario
+              </div>
+              <div className="mt-1 text-xs font-semibold text-slate-900">
+                {hoverPayload.data.name}
+              </div>
+              <div className="mt-1.5 grid grid-cols-2 gap-3 border-t border-slate-100 pt-1.5 text-[11px]">
+                <div>
+                  <div className="text-slate-500">Estimated footprint</div>
+                  <div className="font-mono tabular-nums font-semibold text-slate-900">
+                    {hoverPayload.data.acres.toLocaleString()} acres
+                  </div>
+                </div>
+                <div>
+                  <div className="text-slate-500">Contained</div>
+                  <div className="font-mono tabular-nums font-semibold text-red-700">
+                    {hoverPayload.data.containmentPct}%
+                  </div>
+                </div>
+              </div>
+              <div className="mt-1.5 text-[10px] text-slate-500">
+                {hoverPayload.data.sourceLabel} · {hoverPayload.data.confidenceLabel}
               </div>
             </div>
           )}
