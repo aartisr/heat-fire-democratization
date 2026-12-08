@@ -5,6 +5,8 @@ export type FeedbackMessage = {
   message: string;
   id?: string;
   durationMs?: number;
+  attention?: "polite" | "assertive";
+  dedupeWindowMs?: number;
 };
 
 type FeedbackListener = (message: FeedbackMessage) => void;
@@ -25,6 +27,11 @@ export const feedback = {
   success: (message: string, options: Omit<FeedbackMessage, "kind" | "message"> = {}) => publishFeedback({ ...options, kind: "success", message }),
   error: (message: string, options: Omit<FeedbackMessage, "kind" | "message"> = {}) => publishFeedback({ ...options, kind: "error", message }),
 };
+
+/** Global toasts are opt-in; section-level feedback is the default. */
+export function mutationWantsErrorToast(meta: Record<string, unknown> | undefined) {
+  return meta?.notifyOnError === true;
+}
 
 export function userFacingError(error: unknown, fallback = "Something went wrong. Please try again.") {
   if (error instanceof Error && error.message.trim()) return error.message;

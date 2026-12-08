@@ -14,6 +14,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Annotated
 from uuid import uuid4
 
 import networkx as nx
@@ -25,7 +26,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 
-from api.access_control import AccessControl
+from api.access_control import AccessControl, MutationAccessMiddleware
 from api.di_container import create_city_service, create_run_service
 from api.error_handling import (
     RobustErrorHandlingMiddleware,
@@ -140,28 +141,15 @@ app.add_middleware(HealthMonitoringMiddleware)
 app.add_middleware(RequestResponseLoggingMiddleware)
 app.add_middleware(RobustErrorHandlingMiddleware)
 
+# One default-deny boundary protects every current and future API mutation.
+# It is installed before request tracing so authentication failures still get
+# the same request ID and security headers as every other response.
+app.add_middleware(
+    MutationAccessMiddleware,
+    access_control_provider=lambda: _ACCESS_CONTROL,
+)
+
 install_http_middleware(app, logger)
-
-
-@app.middleware("http")
-async def mutation_access_middleware(request: Request, call_next):
-    """Keep public reads available while requiring auth for every API write.
-
-    Individual handlers still apply their stricter workspace-role checks. This
-    outer guard closes gaps when a new POST/PUT/PATCH/DELETE route is added
-    without remembering to add an explicit access check.
-    """
-    if request.method in {"GET", "HEAD", "OPTIONS"} or not request.url.path.startswith("/api/"):
-        return await call_next(request)
-    try:
-        _ACCESS_CONTROL.ensure_access(
-            request,
-            minimum_role="editor",
-            workspace_id=request.headers.get("x-workspace-id", "default"),
-        )
-    except HTTPException as exc:
-        return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
-    return await call_next(request)
 
 # Initialize health monitor
 _HEALTH_MONITOR = HealthMonitor()
@@ -3695,6 +3683,14 @@ async def mitigation_lab_graph_baseline():
         raise HTTPException(status_code=500, detail="Error retrieving graph baseline")
 
 
+@app.get("/api/v1/mitigation-lab/graph-delta/preview", response_model=MitigationLabGraphDeltaResponse)
+async def preview_mitigation_lab_graph_delta(
+    redundant_links: Annotated[int, Query(alias="redundantLinks", ge=0, le=3)] = 0,
+):
+    """Return a bounded, deterministic graph comparison without persistence."""
+    return MitigationLabGraphDeltaResponse.model_validate(_mitigation_lab_graph_delta(redundant_links))
+
+
 @app.post("/api/v1/mitigation-lab/graph-delta", response_model=MitigationLabGraphDeltaResponse)
 async def mitigation_lab_graph_delta(request: MitigationLabGraphDeltaRequest):
     try:
@@ -4199,13 +4195,25 @@ async def preview_scenario(
     city_id: str,
     budget_usd: int = Query(ge=1),
     planning_mode: str = "best_under_budget",
+    label: Annotated[str | None, Query(max_length=160)] = None,
+    preset_key: Annotated[str | None, Query(max_length=80)] = None,
 ):
-    """Compute a read-only planning preview without relying on serverless storage."""
+    """Compute a read-only what-if without relying on serverless storage."""
     if city_id not in _CITY_STORE:
         raise HTTPException(status_code=404, detail="City not found")
     normalized_mode = normalize_planning_mode(planning_mode)
-    record = _benchmark_scenario(city_id, budget_usd, planning_mode=normalized_mode)
-    fingerprint = hashlib.sha256(f"{city_id}|{budget_usd}|{normalized_mode}".encode()).hexdigest()[:12]
+    normalized_label = label.strip() if label and label.strip() else None
+    normalized_preset = preset_key.strip() if preset_key and preset_key.strip() else None
+    record = _benchmark_scenario(
+        city_id,
+        budget_usd,
+        label=normalized_label,
+        preset_key=normalized_preset,
+        planning_mode=normalized_mode,
+    )
+    fingerprint = hashlib.sha256(
+        f"{city_id}|{budget_usd}|{normalized_mode}|{normalized_label or ''}|{normalized_preset or ''}".encode()
+    ).hexdigest()[:12]
     record["id"] = f"preview-{fingerprint}"
     return ScenarioRecordResponse.model_validate(record)
 
@@ -4306,6 +4314,22 @@ app.include_router(
 @app.get("/api/v1/robustness/lab", response_model=RobustnessLabResponse)
 async def robustness_lab():
     return RobustnessLabResponse.model_validate(_toy_robustness_payload())
+
+
+@app.get("/api/v1/robustness/lab/preview", response_model=RobustnessLabResponse)
+async def preview_robustness_experiment(
+    edge_retention: Annotated[float, Query(alias="edgeRetention", ge=0.1, le=1.0)] = 0.7,
+    trials: Annotated[int, Query(ge=32, le=2048)] = 256,
+    redundant_links: Annotated[int, Query(alias="redundantLinks", ge=0, le=3)] = 1,
+):
+    """Run the repeatable public experiment without creating server state."""
+    return RobustnessLabResponse.model_validate(
+        _toy_robustness_payload(
+            edge_retention=edge_retention,
+            trials=trials,
+            redundant_links=redundant_links,
+        )
+    )
 
 
 @app.post("/api/v1/robustness/lab/experiment", response_model=RobustnessLabResponse)

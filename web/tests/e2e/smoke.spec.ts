@@ -478,11 +478,27 @@ test("scenario defaults change with active persona mode", async ({ page }) => {
   await expect(page.getByLabel("Planning mode")).toHaveValue("benchmark_share");
 });
 
+test("optional evidence failures stay contextual and do not create global error toasts", async ({ page }) => {
+  await page.unroute("**/api/v1/cost-sources");
+  await page.route("**/api/v1/cost-sources", async (route) => {
+    await route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: JSON.stringify({ detail: "Cost evidence is temporarily unavailable" }),
+    });
+  });
+
+  await page.goto("/scenarios");
+  await page.getByText("Show advanced evidence and audit details", { exact: true }).click();
+  await expect(page.getByText("Cost-source notes are temporarily unavailable.")).toBeVisible();
+  await expect(page.locator(".app-toast-error")).toHaveCount(0);
+});
+
 test("what-if generator accepts its displayed budget and sends it to the API", async ({ page }) => {
   await page.goto("/scenarios");
   const budget = page.getByLabel("Budget USD");
   await budget.fill("0");
-  await page.getByRole("button", { name: "Reset scenarios and regenerate" }).click();
+  await page.getByRole("button", { name: "Clear session and regenerate" }).click();
   await expect(page.getByText("Enter a whole-dollar budget of at least $1.")).toBeVisible();
 
   await budget.fill("250000");
@@ -490,10 +506,15 @@ test("what-if generator accepts its displayed budget and sends it to the API", a
   expect(await budget.evaluate((element: HTMLInputElement) => element.checkValidity())).toBe(true);
 
   const [request] = await Promise.all([
-    page.waitForRequest((request) => request.url().endsWith("/v1/scenarios/what-if") && request.method() === "POST"),
+    page.waitForRequest((request) => {
+      const url = new URL(request.url());
+      return url.pathname.endsWith("/v1/scenarios/preview")
+        && url.searchParams.get("budget_usd") === "250000"
+        && request.method() === "GET";
+    }),
     page.getByRole("button", { name: "Generate what-if" }).click(),
   ]);
-  expect(request.postDataJSON().budgetUsd).toBe(250000);
+  expect(new URL(request.url()).searchParams.get("budget_usd")).toBe("250000");
 });
 
 test("placed cooling actions keep their illustrations and names when dragged or resized", async ({ page }) => {

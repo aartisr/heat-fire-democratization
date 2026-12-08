@@ -33,6 +33,7 @@ export function CityDetailPage() {
   const navigate = useNavigate({ from: "/cities/$cityId" });
   const queryClient = useQueryClient();
   const [registrationMessage, setRegistrationMessage] = useState<string | null>(null);
+  const [registrationMessageTone, setRegistrationMessageTone] = useState<"neutral" | "caution">("neutral");
   const [uploadingRole, setUploadingRole] = useState<CityDataUploadRole | null>(null);
   const [atlasActivated, setAtlasActivated] = useState(view === "explore");
   const [dataRegistration, setDataRegistration] = useState({
@@ -118,12 +119,17 @@ export function CityDetailPage() {
   const registerDataMutation = useMutation({
     mutationFn: () => registerCityData(cityId, dataRegistration),
     onSuccess: async () => {
+      setRegistrationMessageTone("neutral");
       setRegistrationMessage("Saved local data registration for this city.");
       await queryClient.invalidateQueries({ queryKey: ["city", cityId] });
       await queryClient.invalidateQueries({ queryKey: ["city-readiness", cityId] });
       await queryClient.invalidateQueries({ queryKey: ["planner-validation", cityId] });
       await queryClient.invalidateQueries({ queryKey: ["city-data-registration", cityId] });
       await queryClient.invalidateQueries({ queryKey: ["city-trust-audit", cityId] });
+    },
+    onError: () => {
+      setRegistrationMessageTone("caution");
+      setRegistrationMessage("The registration was not saved. Check the fields and try again.");
     },
   });
   const uploadDataFile = async (role: CityDataUploadRole, file: File | undefined) => {
@@ -132,11 +138,13 @@ export function CityDetailPage() {
       setUploadingRole(role);
       setRegistrationMessage(null);
       await uploadCityData(cityId, role, file.name, await file.text());
+      setRegistrationMessageTone("neutral");
       setRegistrationMessage(`${file.name} uploaded and validated. The onboarding gates were refreshed.`);
       await queryClient.invalidateQueries({ queryKey: ["city-data-registration", cityId] });
       await queryClient.invalidateQueries({ queryKey: ["city-onboarding-contract", cityId] });
       await queryClient.invalidateQueries({ queryKey: ["city-readiness", cityId] });
     } catch (error) {
+      setRegistrationMessageTone("caution");
       setRegistrationMessage(error instanceof Error ? error.message : "Upload failed.");
     } finally {
       setUploadingRole(null);
@@ -249,6 +257,9 @@ export function CityDetailPage() {
                             <button className="button-link secondary" type="button" onClick={() => queueRunMutation.mutate()} disabled={queueRunMutation.isPending}>
                               {queueRunMutation.isPending ? "Queuing…" : "Queue a baseline run"}
                             </button>
+                            {queueRunMutation.isError ? (
+                              <p className="inline-operation-note is-caution">The run was not queued. You can retry here.</p>
+                            ) : null}
                           </div>
                         </details>
                       </div>
@@ -283,7 +294,7 @@ export function CityDetailPage() {
                 ))}
               </div>
               <div className="quick-links"><button className="button-link" type="button" onClick={() => registerDataMutation.mutate()} disabled={registerDataMutation.isPending}>{registerDataMutation.isPending ? "Saving..." : "Save data registration"}</button></div>
-              {registrationMessage ? <p className="muted">{registrationMessage}</p> : null}
+              {registrationMessage ? <p className={`inline-operation-note ${registrationMessageTone === "caution" ? "is-caution" : ""}`} role="status">{registrationMessage}</p> : null}
               {registrationStatusCards.length ? <CityDetailSectionGrid title="Registered local data status" cards={registrationStatusCards} /> : null}
             </article>
           ) : null}

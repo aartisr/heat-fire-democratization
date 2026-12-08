@@ -2,13 +2,17 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Literal
 
 from fastapi import HTTPException, Request
+from fastapi.responses import JSONResponse
+from starlette.types import ASGIApp, Receive, Scope, Send
 
 Role = Literal["viewer", "editor", "admin"]
 _ROLE_RANK: dict[Role, int] = {"viewer": 1, "editor": 2, "admin": 3}
+SAFE_HTTP_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 
 
 @dataclass(frozen=True)
@@ -150,3 +154,56 @@ class AccessControl:
             {"id": membership.workspace_id, "role": membership.role}
             for membership in session.memberships
         ]
+
+
+class MutationAccessMiddleware:
+    """Default-deny authentication boundary for every API mutation.
+
+    This is pure ASGI middleware so it never buffers or consumes request
+    bodies. New POST/PUT/PATCH/DELETE routes inherit the policy automatically;
+    deterministic public calculations should be represented as bounded GET
+    endpoints instead of being added to an authentication bypass list.
+    """
+
+    def __init__(
+        self,
+        app: ASGIApp,
+        *,
+        access_control_provider: Callable[[], AccessControl],
+        api_prefix: str = "/api/",
+        workspace_header: str = "x-workspace-id",
+    ) -> None:
+        self.app = app
+        self.access_control_provider = access_control_provider
+        self.api_prefix = api_prefix
+        self.workspace_header = workspace_header
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        method = str(scope.get("method", "GET")).upper()
+        path = str(scope.get("path", ""))
+        if method in SAFE_HTTP_METHODS or not path.startswith(self.api_prefix):
+            await self.app(scope, receive, send)
+            return
+
+        request = Request(scope, receive=receive)
+        workspace_id = request.headers.get(self.workspace_header, "default").strip() or "default"
+        try:
+            self.access_control_provider().ensure_access(
+                request,
+                minimum_role="editor",
+                workspace_id=workspace_id,
+            )
+        except HTTPException as exc:
+            response = JSONResponse(
+                status_code=exc.status_code,
+                content={"detail": exc.detail},
+                headers={"x-auth-required": "true"},
+            )
+            await response(scope, receive, send)
+            return
+
+        await self.app(scope, receive, send)

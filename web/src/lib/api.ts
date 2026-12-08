@@ -6,10 +6,11 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 // Keep the app responsive when a local or remote service is unavailable.
 // A single, brief retry catches transient failures without trapping people on a spinner.
 export const API_TIMEOUT_MS = 8000;
+export const PUBLIC_COMPUTATION_TIMEOUT_MS = 45_000;
 // Scenario previews perform a bounded allocation calculation and can be
 // slower on a serverless cold start than ordinary metadata requests. Keep a
 // finite limit, but do not classify a valid slow preview as a connection error.
-export const SCENARIO_PREVIEW_TIMEOUT_MS = 45_000;
+export const SCENARIO_PREVIEW_TIMEOUT_MS = PUBLIC_COMPUTATION_TIMEOUT_MS;
 // Map payloads contain GeoJSON and thermal surfaces and can legitimately take
 // longer than small metadata requests. Keep a finite upper bound, but do not
 // abort a valid city atlas using the general-purpose API timeout.
@@ -235,6 +236,29 @@ async function fetchJson<T>(path: string, init?: RequestInit, timeoutMs = API_TI
   throw lastError ?? new Error("Request failed after retries");
 }
 
+type PublicComputationValue = string | number | boolean | null | undefined;
+
+/**
+ * Execute a deterministic, non-persistent calculation through an idempotent
+ * GET contract. This keeps public tools compatible with default-deny mutation
+ * auth, serverless cold starts, retries, and horizontally scaled runtimes.
+ */
+function fetchPublicComputation<T>(
+  path: string,
+  parameters: Record<string, PublicComputationValue>,
+  timeoutMs = PUBLIC_COMPUTATION_TIMEOUT_MS,
+): Promise<T> {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(parameters)) {
+    if (value !== undefined && value !== null && String(value).trim() !== "") {
+      query.set(key, String(value));
+    }
+  }
+  const serialized = query.toString();
+  const suffix = serialized ? `?${serialized}` : "";
+  return fetchJson<T>(`${path}${suffix}`, { method: "GET" }, timeoutMs);
+}
+
 export function configureApiAccess(input: { apiKey?: string | null; workspaceId?: string | null }) {
   if (input.apiKey !== undefined) {
     writeStoredValue(API_KEY_STORAGE_KEY, input.apiKey ?? null);
@@ -365,10 +389,10 @@ export async function getMitigationLabGraphBaseline(): Promise<MitigationLabGrap
 }
 
 export async function getMitigationLabGraphDelta(redundantLinks: number): Promise<MitigationLabGraphDelta> {
-  return fetchJson<MitigationLabGraphDelta>("/v1/mitigation-lab/graph-delta", {
-    method: "POST",
-    body: JSON.stringify({ redundantLinks }),
-  });
+  return fetchPublicComputation<MitigationLabGraphDelta>(
+    "/v1/mitigation-lab/graph-delta/preview",
+    { redundantLinks },
+  );
 }
 
 export type HeatSinkAnalysisParameters = {
@@ -510,10 +534,26 @@ export async function listScenarios(cityId?: string): Promise<ScenarioRecord[]> 
   return fetchJson<ScenarioRecord[]>(`/v1/scenarios${query}`);
 }
 
+type WhatIfGenerationOptions = { label?: string; presetKey?: string | null; planningMode?: PlanningMode };
+
 /** Stateless comparison source; safe across serverless cold starts and deployments. */
-export async function previewWhatIfScenario(cityId: string, budgetUsd: number, planningMode: PlanningMode): Promise<ScenarioRecord> {
-  const query = new URLSearchParams({ city_id: normalizeCityKey(cityId), budget_usd: String(budgetUsd), planning_mode: planningMode });
-  return fetchJson<ScenarioRecord>(`/v1/scenarios/preview?${query}`, undefined, SCENARIO_PREVIEW_TIMEOUT_MS);
+export async function previewWhatIfScenario(
+  cityId: string,
+  budgetUsd: number,
+  planningMode: PlanningMode,
+  options?: Pick<WhatIfGenerationOptions, "label" | "presetKey">,
+): Promise<ScenarioRecord> {
+  return fetchPublicComputation<ScenarioRecord>(
+    "/v1/scenarios/preview",
+    {
+      city_id: normalizeCityKey(cityId),
+      budget_usd: budgetUsd,
+      planning_mode: planningMode,
+      label: options?.label?.trim(),
+      preset_key: options?.presetKey?.trim(),
+    },
+    SCENARIO_PREVIEW_TIMEOUT_MS,
+  );
 }
 
 export async function listCostSources(): Promise<CostSource[]> {
@@ -527,18 +567,19 @@ export async function listInterventions(): Promise<InterventionRecord[]> {
 export async function createWhatIfScenarios(
   cityId: string,
   budgetUsd: number,
-  options?: { label?: string; presetKey?: string | null; planningMode?: PlanningMode },
+  options?: WhatIfGenerationOptions,
 ): Promise<ScenarioRecord> {
-  return fetchJson<ScenarioRecord>("/v1/scenarios/what-if", {
-    method: "POST",
-    body: JSON.stringify({
-      cityId: normalizeCityKey(cityId),
-      budgetUsd,
-      label: options?.label,
-      presetKey: options?.presetKey ?? null,
-      planningMode: options?.planningMode ?? "best_under_budget",
-    }),
-  });
+  // Public what-if generation is deterministic computation, not a durable
+  // mutation. Use the read-only contract so it works identically on local,
+  // serverless, and horizontally scaled runtimes without auth or scratch DB
+  // persistence. Authenticated POST remains available for future durable
+  // scenario storage clients.
+  return previewWhatIfScenario(
+    cityId,
+    budgetUsd,
+    options?.planningMode ?? "best_under_budget",
+    options,
+  );
 }
 
 export async function resetAndGenerateScenarios(
@@ -593,9 +634,10 @@ export async function getRobustnessLab(): Promise<RobustnessLab> {
 }
 
 export async function runRobustnessExperiment(experiment: RobustnessLabExperiment): Promise<RobustnessLab> {
-  return fetchJson<RobustnessLab>("/v1/robustness/lab/experiment", {
-    method: "POST",
-    body: JSON.stringify(experiment),
+  return fetchPublicComputation<RobustnessLab>("/v1/robustness/lab/preview", {
+    edgeRetention: experiment.edgeRetention,
+    trials: experiment.trials,
+    redundantLinks: experiment.redundantLinks,
   });
 }
 

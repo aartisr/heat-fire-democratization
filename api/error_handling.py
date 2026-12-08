@@ -182,17 +182,20 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next: Callable) -> Response:
         """Log request and response details."""
         request_id = getattr(request.state, "request_id", str(uuid.uuid4()))
-        
-        try:
-            # Try to log request body - read but don't manipulate receive
-            body = await request.body()
-            if body:
-                logger.debug(
-                    f"[{request_id}] Request body: {body[:500]}",  # Limit to 500 chars
-                    extra={"request_id": request_id},
-                )
-        except Exception as e:
-            logger.debug(f"[{request_id}] Could not log request body: {e}")
+
+        # Never consume an ASGI request body in middleware. Body buffering is
+        # adapter- and Starlette-version-sensitive; reading it here can leave
+        # FastAPI's downstream parser with an exhausted receive stream. Log
+        # metadata only, which is sufficient for request correlation and does
+        # not expose user payloads or secrets.
+        logger.debug(
+            f"[{request_id}] Request metadata",
+            extra={
+                "request_id": request_id,
+                "content_type": request.headers.get("content-type"),
+                "content_length": request.headers.get("content-length"),
+            },
+        )
 
         response = await call_next(request)
         

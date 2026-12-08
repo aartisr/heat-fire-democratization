@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { API_TIMEOUT_MS, CITY_MAP_TIMEOUT_MS, HEAT_SINK_TIMEOUT_MS, ApiError, createWhatIfScenarios, getCity, getCityExperience, getCityMap, getCityReadiness, getHeatSinkAnalysis, heatSinkAnalysisQueryKey, listCities } from "./api";
+import { API_TIMEOUT_MS, CITY_MAP_TIMEOUT_MS, HEAT_SINK_TIMEOUT_MS, ApiError, createWhatIfScenarios, getCity, getCityExperience, getCityMap, getCityReadiness, getHeatSinkAnalysis, getMitigationLabGraphDelta, heatSinkAnalysisQueryKey, listCities, runRobustnessExperiment } from "./api";
 import { defaultStudyCityId } from "./study-city";
 
 afterEach(() => {
@@ -132,17 +132,58 @@ describe("api client", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it("does not retry non-idempotent POST requests", async () => {
+  it("generates public what-if scenarios through the deployment-safe read-only contract", async () => {
     const fetchMock = vi.fn<typeof fetch>().mockResolvedValue(
-      new Response(JSON.stringify({ message: "service-unavailable" }), {
-        status: 503,
-        headers: { "Content-Type": "application/json", "x-request-id": "req-503" },
+      new Response(JSON.stringify({ id: "preview-safe" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
       }),
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    await expect(createWhatIfScenarios(defaultStudyCityId, 100000)).rejects.toBeInstanceOf(ApiError);
+    await createWhatIfScenarios(defaultStudyCityId, 100000, {
+      label: "Boston starter",
+      presetKey: "starter",
+      planningMode: "evidence_first",
+    });
+
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [requestUrl, requestInit] = fetchMock.mock.calls[0];
+    const url = new URL(String(requestUrl), "https://example.test");
+    expect(url.pathname).toBe("/api/v1/scenarios/preview");
+    expect(url.searchParams.get("city_id")).toBe(defaultStudyCityId);
+    expect(url.searchParams.get("budget_usd")).toBe("100000");
+    expect(url.searchParams.get("planning_mode")).toBe("evidence_first");
+    expect(url.searchParams.get("label")).toBe("Boston starter");
+    expect(url.searchParams.get("preset_key")).toBe("starter");
+    expect(requestInit?.method).toBe("GET");
+  });
+
+  it("routes every public interactive computation through idempotent preview contracts", async () => {
+    const fetchMock = vi.fn<typeof fetch>().mockImplementation(async () =>
+      new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await getMitigationLabGraphDelta(2);
+    await runRobustnessExperiment({ edgeRetention: 0.65, trials: 512, redundantLinks: 3 });
+
+    const requests = fetchMock.mock.calls.map(([requestUrl, requestInit]) => ({
+      url: new URL(String(requestUrl), "https://example.test"),
+      method: requestInit?.method,
+    }));
+    expect(requests).toHaveLength(2);
+    expect(requests[0]?.url.pathname).toBe("/api/v1/mitigation-lab/graph-delta/preview");
+    expect(requests[0]?.url.searchParams.get("redundantLinks")).toBe("2");
+    expect(requests[0]?.method).toBe("GET");
+    expect(requests[1]?.url.pathname).toBe("/api/v1/robustness/lab/preview");
+    expect(requests[1]?.url.searchParams.get("edgeRetention")).toBe("0.65");
+    expect(requests[1]?.url.searchParams.get("trials")).toBe("512");
+    expect(requests[1]?.url.searchParams.get("redundantLinks")).toBe("3");
+    expect(requests[1]?.method).toBe("GET");
   });
 
   it("requests heat-sink analysis with spectral diffusion parameters", async () => {

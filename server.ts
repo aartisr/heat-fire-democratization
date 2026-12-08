@@ -97,7 +97,9 @@ export function createApp() {
     res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     next();
   });
-  app.use(express.json({ limit: "8mb" }));
+  // Authenticate mutations before allocating or parsing request bodies. This
+  // mirrors the Python pure-ASGI boundary and keeps malformed or oversized
+  // unauthenticated payloads away from every current and future write route.
   app.use("/api", (req, res, next) => {
     if (["GET", "HEAD", "OPTIONS"].includes(req.method) || !nodeAuthRequired()) {
       next();
@@ -114,6 +116,7 @@ export function createApp() {
     }
     next();
   });
+  app.use(express.json({ limit: "8mb" }));
 
   // Serve only registered city artifacts from their city-scoped data root.
   // This is the same manifest path used by the map payload, so large GeoJSON
@@ -481,6 +484,10 @@ export function createApp() {
     res.json(buildMitigationLabGraphBaseline());
   });
 
+  app.get("/api/v1/mitigation-lab/graph-delta/preview", (req, res) => {
+    res.json(buildMitigationLabGraphDelta(Number(req.query.redundantLinks ?? 0)));
+  });
+
   app.post("/api/v1/mitigation-lab/graph-delta", (req, res) => {
     const body = (req.body ?? {}) as { redundantLinks?: number };
     res.json(buildMitigationLabGraphDelta(Number(body.redundantLinks ?? 0)));
@@ -488,6 +495,10 @@ export function createApp() {
 
   app.get("/api/v1/robustness/lab", (_req, res) => {
     res.json(buildRobustnessLab(2));
+  });
+
+  app.get("/api/v1/robustness/lab/preview", (req, res) => {
+    res.json(buildRobustnessLab(Number(req.query.redundantLinks ?? 1)));
   });
 
   app.post("/api/v1/robustness/lab/experiment", (req, res) => {
@@ -531,7 +542,8 @@ export function createApp() {
     const cityId = typeof req.query.city_id === "string" ? req.query.city_id : "custom";
     const budgetUsd = Number(req.query.budget_usd ?? 250_000);
     const planningMode = typeof req.query.planning_mode === "string" ? req.query.planning_mode : "best_under_budget";
-    res.json(buildScenarioForBudget(cityId, budgetUsd, { planningMode }));
+    const label = typeof req.query.label === "string" ? req.query.label : undefined;
+    res.json(buildScenarioForBudget(cityId, budgetUsd, { label, planningMode }));
   });
 
   app.post("/api/v1/scenarios/what-if", (req, res) => {

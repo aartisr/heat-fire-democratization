@@ -770,14 +770,18 @@ body::before {
 .app-activity-bar.is-visible { opacity: 1; transform: translate(-50%, 0); }
 .app-activity-bar span:last-child { font-size: 12px; font-weight: 700; }
 .app-spinner { width: 13px; height: 13px; border: 2px solid rgba(255,255,255,.45); border-top-color: #fff; border-radius: 50%; animation: app-feedback-spin 700ms linear infinite; }
-.app-toast-viewport { position: fixed; z-index: 1210; right: 20px; bottom: 20px; display: grid; gap: 10px; width: min(380px, calc(100vw - 40px)); pointer-events: none; }
-.app-toast { display: grid; grid-template-columns: 24px minmax(0, 1fr) 26px; align-items: start; gap: 10px; padding: 13px 12px; border: 1px solid rgba(8,47,73,.14); border-left: 4px solid #0f766e; border-radius: 12px; color: #082f49; background: rgba(255,255,255,.98); box-shadow: 0 14px 34px rgba(8,47,73,.18); font-size: 14px; font-weight: 650; pointer-events: auto; }
-.app-toast-error { border-left-color: #be123c; }
+.app-toast-viewport { position: fixed; z-index: 1210; right: 20px; bottom: 20px; display: grid; gap: 8px; width: min(350px, calc(100vw - 40px)); pointer-events: none; }
+.app-toast { display: grid; grid-template-columns: 22px minmax(0, 1fr) 24px; align-items: start; gap: 9px; padding: 11px; border: 1px solid rgba(8,47,73,.14); border-left: 3px solid #0f766e; border-radius: 11px; color: #082f49; background: rgba(255,255,255,.98); box-shadow: 0 8px 22px rgba(8,47,73,.12); font-size: 13px; font-weight: 620; line-height: 1.45; pointer-events: auto; }
+.app-toast-error { border-color: #fed7aa; border-left-color: #9a5315; }
 .app-toast-success { border-left-color: #15803d; }
-.app-toast-icon { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; background: #0f766e; font-weight: 900; }
-.app-toast-error .app-toast-icon { background: #be123c; }
+.app-toast-icon { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: #fff; background: #0f766e; font-size: 12px; font-weight: 900; }
+.app-toast-error .app-toast-icon { border: 1px solid #fed7aa; color: #7c2d12; background: #fff7ed; }
 .app-toast-success .app-toast-icon { background: #15803d; }
 .app-toast-dismiss { border: 0; color: #486171; background: transparent; font-size: 21px; line-height: 1; cursor: pointer; }
+.inline-operation-note { max-width: 68ch; margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid #5f8f8b; border-radius: 0 8px 8px 0; color: #344f5e; background: #f4faf9; font-size: .9rem; line-height: 1.45; }
+.inline-operation-note.is-caution { border-left-color: #b7791f; background: #fffaf0; }
+.inline-retry-button { margin-left: 8px; padding: 3px 8px; border: 1px solid #b7791f; border-radius: 999px; color: #5f3b0b; background: transparent; font: inherit; font-weight: 750; cursor: pointer; }
+.inline-retry-button:hover, .inline-retry-button:focus-visible { color: #fff; background: #7c4a0b; }
 @keyframes app-feedback-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .app-spinner { animation: none; } .app-activity-bar { transition: none; } }
 @media (max-width: 560px) { .app-toast-viewport { right: 12px; bottom: 12px; width: calc(100vw - 24px); } }

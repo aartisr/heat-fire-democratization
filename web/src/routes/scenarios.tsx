@@ -19,7 +19,7 @@ import { WorkflowHeader } from "../components/workflow-header";
 import { ScenarioMapComparison } from "../features/scenario-map-comparison/components/ScenarioMapComparison";
 import { AllocationLedger } from "../features/scenario-map-comparison/components/AllocationLedger";
 import { selectExactScenario, upsertScenario } from "../features/scenario-map-comparison/domain/selection";
-import { createWhatIfScenarios, getCityBenchmarkSuite, getCityComparisonMap, getCityExperience, getCityPlannerValidation, getRobustnessLab, listCities, listCostSources, listInterventions, listRuns, listScenarios, previewWhatIfScenario, queueRun, resetAndGenerateScenarios } from "../lib/api";
+import { createWhatIfScenarios, getCityBenchmarkSuite, getCityComparisonMap, getCityExperience, getCityPlannerValidation, getRobustnessLab, listCities, listCostSources, listInterventions, listRuns, listScenarios, previewWhatIfScenario, queueRun } from "../lib/api";
 import { defaultStudyCityId, defaultStudyCityLabel } from "../lib/study-city";
 import { personaModeProfiles, personaScenarioPresets } from "../lib/persona-modes";
 import { useActivePersonaMode } from "../lib/use-active-persona-mode";
@@ -702,10 +702,10 @@ export function ScenariosPage() {
       setChartScenarioId(scenario.id);
       setSubmissionError(null);
       if (variables.nextOptions?.presetKey) {
-        setSubmissionMessage(`Created ${scenario.label} from the reusable starter set.`);
+        setSubmissionMessage(`Generated ${scenario.label} from the reusable starter set.`);
         return;
       }
-      setSubmissionMessage(`Created ${scenario.label} in ${planningModeLabel(variables.nextOptions?.planningMode ?? "best_under_budget")} mode.`);
+      setSubmissionMessage(`Generated ${scenario.label} in ${planningModeLabel(variables.nextOptions?.planningMode ?? "best_under_budget")} mode.`);
     },
     onError: (error) => {
       setSubmissionMessage(null);
@@ -717,16 +717,17 @@ export function ScenariosPage() {
       nextCityId: string;
       nextBudgetUsd: number;
       nextOptions?: { label?: string; presetKey?: string | null; planningMode?: PlanningMode };
-    }) => resetAndGenerateScenarios(nextCityId, nextBudgetUsd, nextOptions),
-    onSuccess: async (result, variables) => {
-      queryClient.setQueryData<ScenarioRecord[]>(["scenarios", variables.nextCityId], [result.scenario]);
+    }) => createWhatIfScenarios(nextCityId, nextBudgetUsd, nextOptions),
+    onSuccess: async (scenario, variables) => {
+      const clearedCount = queryClient.getQueryData<ScenarioRecord[]>(["scenarios", variables.nextCityId])?.length ?? 0;
+      queryClient.setQueryData<ScenarioRecord[]>(["scenarios", variables.nextCityId], [scenario]);
       await queryClient.invalidateQueries({ queryKey: ["scenarios", variables.nextCityId], refetchType: "none" });
-      setLatestScenario(result.scenario);
+      setLatestScenario(scenario);
       selectScenarioCity(variables.nextCityId);
       setBudgetUsd(variables.nextBudgetUsd);
-      setChartScenarioId(result.scenario.id);
+      setChartScenarioId(scenario.id);
       setSubmissionError(null);
-      setSubmissionMessage(`Cleared ${result.clearedCount} saved scenario${result.clearedCount === 1 ? "" : "s"} and regenerated ${result.scenario.label}.`);
+      setSubmissionMessage(`Cleared ${clearedCount} scenario${clearedCount === 1 ? "" : "s"} from this browser session and regenerated ${scenario.label}.`);
     },
     onError: (error) => {
       setSubmissionMessage(null);
@@ -1558,7 +1559,7 @@ export function ScenariosPage() {
                 });
               }}
             >
-              {resetScenarioMutation.isPending ? "Resetting..." : "Reset scenarios and regenerate"}
+              {resetScenarioMutation.isPending ? "Resetting..." : "Clear session and regenerate"}
             </button>
           </form>
           {submissionMessage ? <p className="muted">{submissionMessage}</p> : null}
@@ -2349,6 +2350,9 @@ export function ScenariosPage() {
                       {queueRunMutation.isPending ? "Queuing run..." : "Queue run from scenario"}
                     </button>
                   </div>
+                  {queueRunMutation.isError ? (
+                    <p className="inline-operation-note is-caution" role="status">The run was not queued. Your scenario is unchanged; retry when ready.</p>
+                  ) : null}
                   {scenario.recommendedActions.map((action) => (
                     <div key={`${scenario.id}-${action.interventionId}`} className="panel-card nested-card premium-scenario-action-card">
                       <div className="eyebrow">{action.category}</div>
@@ -2418,6 +2422,12 @@ export function ScenariosPage() {
           <article className="panel-card nested-card premium-scenario-card">
             <h2>Verified cost sources</h2>
             <p className="muted">These are real references loaded from the repository, not synthetic placeholders.</p>
+            {costSourcesQuery.isError ? (
+              <div className="inline-operation-note is-caution" role="status">
+                Cost-source notes are temporarily unavailable. Scenario calculations remain available.
+                <button className="inline-retry-button" type="button" onClick={() => void costSourcesQuery.refetch()}>Retry</button>
+              </div>
+            ) : null}
             <div className="panel-grid two-col">
               {(costSourcesQuery.data ?? []).map((source: CostSource) => (
                 <div key={source.id} className="panel-card nested-card premium-scenario-card">

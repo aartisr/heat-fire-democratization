@@ -75,6 +75,12 @@ describe("Node HTTP city contract", () => {
       assert.equal(session.response.statusCode, 401);
       const workspaces = await get("/api/v1/workspaces");
       assert.equal(workspaces.response.statusCode, 401);
+      const scenarioPreview = await get("/api/v1/scenarios/preview?city_id=boston&budget_usd=250000");
+      assert.equal(scenarioPreview.response.statusCode, 200);
+      const graphPreview = await get("/api/v1/mitigation-lab/graph-delta/preview?redundantLinks=2");
+      assert.equal(graphPreview.response.statusCode, 200);
+      const robustnessPreview = await get("/api/v1/robustness/lab/preview?edgeRetention=0.65&trials=64&redundantLinks=2");
+      assert.equal(robustnessPreview.response.statusCode, 200);
       const write = await request("POST", "/api/v1/scenarios/reset", { cityId: "custom" });
       assert.equal(write.response.statusCode, 503);
     } finally {

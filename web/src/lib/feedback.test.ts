@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { isExpectedQueryCancellation, queryFailureCause, querySurfaceLabel } from "./feedback";
+import { isExpectedQueryCancellation, mutationWantsErrorToast, queryFailureCause, querySurfaceLabel } from "./feedback";
 
 describe("query feedback", () => {
   it("names the evidence surface from its query contract", () => {
@@ -18,5 +18,11 @@ describe("query feedback", () => {
     expect(queryFailureCause(new Error("Request timed out after 8 seconds: /v1/cities"))).toBe("The request timed out.");
     expect(queryFailureCause(new Error("Failed to fetch"))).toBe("The API could not be reached.");
     expect(queryFailureCause(new Error("Request failed with status 503"))).toBe("The API returned status 503.");
+  });
+
+  it("keeps errors contextual unless a user action explicitly opts into a toast", () => {
+    expect(mutationWantsErrorToast(undefined)).toBe(false);
+    expect(mutationWantsErrorToast({ silent: false })).toBe(false);
+    expect(mutationWantsErrorToast({ notifyOnError: true })).toBe(true);
   });
 });

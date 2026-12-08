@@ -1,58 +1,27 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MutationCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 
 import { router } from "./router";
 import { AnalyticsConsent } from "./components/analytics-consent";
 import { PwaControls } from "./components/pwa-controls";
 import { AppFeedback } from "./components/app-feedback";
-import { feedback, isExpectedQueryCancellation, queryFailureCause, querySurfaceLabel, userFacingError } from "./lib/feedback";
+import { feedback, mutationWantsErrorToast, userFacingError } from "./lib/feedback";
 import { initializeAnalytics } from "./lib/analytics";
 import { defaultSeo, setPageSeo } from "./lib/seo";
 import "katex/dist/katex.min.css";
 import "./styles.css";
 
-const pendingQueryFailures = new Map<string, string>();
-let queryFailureTimer: ReturnType<typeof setTimeout> | null = null;
-
-function reportQueryFailure(queryKey: readonly unknown[], error: unknown) {
-  const label = querySurfaceLabel(queryKey);
-  pendingQueryFailures.set(label, queryFailureCause(error));
-  if (queryFailureTimer) clearTimeout(queryFailureTimer);
-  queryFailureTimer = setTimeout(() => {
-    const failures = [...pendingQueryFailures.entries()];
-    pendingQueryFailures.clear();
-    queryFailureTimer = null;
-    if (!failures.length) return;
-    const labels = failures.map(([surface]) => surface);
-    const causes = [...new Set(failures.map(([, cause]) => cause))];
-    const subject = labels.length === 1
-      ? labels[0]
-      : labels.length <= 3
-        ? labels.join(", ")
-        : `${labels.slice(0, 3).join(", ")} and ${labels.length - 3} more evidence sources`;
-    feedback.error(`${subject} could not load. ${causes.join(" ")} Retry after the API is available.`, {
-      id: "query-failure-burst",
-      durationMs: 7000,
-    });
-  }, 150);
-}
-
 const queryClient = new QueryClient({
-  queryCache: new QueryCache({
-    onError: (error, query) => {
-      if (query.state.data === undefined && query.meta?.silent !== true && !isExpectedQueryCancellation(error)) {
-        // Several city-dependent queries can fail together when the API is
-        // unavailable. Collapse the burst, but preserve the exact evidence
-        // surfaces and cause so the message remains actionable and truthful.
-        reportQueryFailure(query.queryKey, error);
-      }
-    },
-  }),
   mutationCache: new MutationCache({
     onError: (error, _variables, _context, mutation) => {
-      if (mutation.meta?.silent !== true) feedback.error(userFacingError(error, "The change could not be saved. Please try again."), { id: `mutation:${String(mutation.mutationId)}` });
+      if (mutationWantsErrorToast(mutation.meta)) {
+        feedback.error(userFacingError(error, "The change could not be completed. Please try again."), {
+          id: `mutation:${String(mutation.mutationId)}`,
+          attention: "polite",
+        });
+      }
     },
   }),
   defaultOptions: {
