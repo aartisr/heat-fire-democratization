@@ -1,5 +1,26 @@
 import { expect, test } from "@playwright/test";
 
+function scenarioPreviewFixture(cityId: string, budgetUsd: number, planningMode = "best_under_budget") {
+  const cityName = cityId === "new-york-city" ? "New York City" : "Boston";
+  return {
+    id: `preview-${cityId}-${budgetUsd}-${planningMode}`,
+    label: `${cityName} $${budgetUsd.toLocaleString()} planning preview`,
+    cityId,
+    planningMode,
+    budgetUsd,
+    estimatedCostUsd: null,
+    heatReductionC: null,
+    equityScore: null,
+    confidence: null,
+    summary: "Read-only planning preview.",
+    recommendedActions: [],
+    allocationSummary: { totalAllocatedBudgetUsd: 0, unallocatedBudgetUsd: budgetUsd, allocationCoveragePct: 0, allocationMethod: "test" },
+    evidenceSummary: { verifiedUnitCostCount: 0, rankingOnlyCount: 0, benchmarkOnlyCount: 0, readinessLabel: "Preview", explanation: "Test fixture" },
+    benchmarkSummary: { wholeCityBenchmarkUsd: 1_000_000, budgetGapUsd: 1_000_000 - budgetUsd, budgetCoveragePct: budgetUsd / 1_000_000, benchmarkLabel: "Test", explanation: "Test fixture" },
+    exhaustiveEstimateSummary: { available: false, estimatedCostUsd: null, fundedCostUsd: null, remainingGapUsd: null, coveragePct: null, costableActions: 0, methodology: "Test fixture" },
+  };
+}
+
 test.beforeEach(async ({ page }) => {
   await page.route("**/api/v1/cities", async (route) => {
     await route.fulfill({
@@ -492,6 +513,60 @@ test("optional evidence failures stay contextual and do not create global error 
   await page.getByText("Show advanced evidence and audit details", { exact: true }).click();
   await expect(page.getByText("Cost-source notes are temporarily unavailable.")).toBeVisible();
   await expect(page.locator(".app-toast-error")).toHaveCount(0);
+});
+
+test("a completed request from the previous city cannot revert a newer city selection", async ({ page }) => {
+  await page.unroute("**/api/v1/cities");
+  await page.route("**/api/v1/cities", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        cities: [
+          { id: "boston", name: "Boston", region: "Northeast US", population: "675k", status: "Ready", bundled: true, baselineTempC: 33.8, canopyCoverage: "27%", planningCostMultiplier: 1, description: "Boston" },
+          { id: "new-york-city", name: "New York City", region: "Northeast US", population: "8.8M", status: "Ready", bundled: true, baselineTempC: 34.2, canopyCoverage: "22%", planningCostMultiplier: 1, description: "New York City" },
+        ],
+      }),
+    });
+  });
+
+  await page.unroute("**/api/v1/scenarios**");
+  let bostonPreviewCount = 0;
+  let resolveStaleGeneration!: () => void;
+  const staleGenerationCompleted = new Promise<void>((resolve) => { resolveStaleGeneration = resolve; });
+  await page.route("**/api/v1/scenarios**", async (route) => {
+    const url = new URL(route.request().url());
+    if (!url.pathname.endsWith("/v1/scenarios/preview")) {
+      await route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
+      return;
+    }
+    const cityId = url.searchParams.get("city_id") ?? "boston";
+    const budgetUsd = Number(url.searchParams.get("budget_usd") ?? "120000");
+    const planningMode = url.searchParams.get("planning_mode") ?? "best_under_budget";
+    if (cityId === "boston") {
+      bostonPreviewCount += 1;
+      if (bostonPreviewCount > 1) await new Promise((resolve) => setTimeout(resolve, 700));
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(scenarioPreviewFixture(cityId, budgetUsd, planningMode)),
+    });
+    if (cityId === "boston" && bostonPreviewCount > 1) resolveStaleGeneration();
+  });
+
+  await page.goto("/scenarios");
+  const citySelector = page.locator(".scenario-city-scope select");
+  await expect(citySelector).toHaveValue("boston");
+  await expect.poll(() => bostonPreviewCount).toBe(1);
+  await page.getByRole("button", { name: "Generate what-if" }).evaluate((button: HTMLButtonElement) => button.click());
+  await expect(page.locator("#scenario-generator").getByRole("button", { name: "Generating..." })).toBeDisabled();
+  await citySelector.selectOption("new-york-city");
+  await staleGenerationCompleted;
+
+  await expect(citySelector).toHaveValue("new-york-city");
+  await expect(page.getByRole("button", { name: "Load New York City map" })).toBeVisible();
+  await expect(page.getByText(/Generated Boston/)).toHaveCount(0);
 });
 
 test("what-if generator accepts its displayed budget and sends it to the API", async ({ page }) => {

@@ -57,7 +57,7 @@ export function ExportsPage() {
   const selectedPackage = bundledPackages.find((pkg) => pkg.id === selectedPackageId) ?? bundledPackages[0];
   const readinessQuery = useQuery({
     queryKey: ["city-readiness", selectedPackage?.city_id],
-    queryFn: () => getCityReadiness(selectedPackage?.city_id ?? "custom"),
+    queryFn: ({ signal }) => getCityReadiness(selectedPackage?.city_id ?? "custom", signal),
     enabled: Boolean(selectedPackage?.city_id),
   });
   const packageValidationQuery = useQuery({
@@ -76,7 +76,7 @@ export function ExportsPage() {
   }, [selectedUploadCity, uploadCities]);
   const uploadRegistrationQuery = useQuery({
     queryKey: ["city-data-registration", selectedUploadCity],
-    queryFn: () => getCityDataRegistration(selectedUploadCity),
+    queryFn: ({ signal }) => getCityDataRegistration(selectedUploadCity, signal),
     enabled: selectedUploadCity.length > 0,
   });
   const curatedBundle = (artifactsQuery.data ?? []).filter((artifact) => (

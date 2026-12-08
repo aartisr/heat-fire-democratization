@@ -46,11 +46,11 @@ export function CityDetailPage() {
     bottleneckOverlayPath: "",
     coolingOverlayPath: "",
   });
-  const cityQuery = useQuery({ queryKey: ["city", cityId], queryFn: () => getCity(cityId), staleTime: 5 * 60_000 });
-  const cityExperienceQuery = useQuery({ queryKey: ["city-experience", cityId], queryFn: () => getCityExperience(cityId), staleTime: 5 * 60_000 });
+  const cityQuery = useQuery({ queryKey: ["city", cityId], queryFn: ({ signal }) => getCity(cityId, signal), staleTime: 5 * 60_000 });
+  const cityExperienceQuery = useQuery({ queryKey: ["city-experience", cityId], queryFn: ({ signal }) => getCityExperience(cityId, signal), staleTime: 5 * 60_000 });
   const cityLiveThermalQuery = useQuery({
     queryKey: ["city-live-thermal", cityId],
-    queryFn: () => getCityLiveThermal(cityId),
+    queryFn: ({ signal }) => getCityLiveThermal(cityId, signal),
     // Live metadata is only useful while the atlas or audit is visible. Do not
     // compete with the first contentful render on the read view.
     enabled: view === "explore" || view === "audit",
@@ -66,7 +66,7 @@ export function CityDetailPage() {
   });
   const cityMapQuery = useQuery({
     queryKey: ["city-map", cityId],
-    queryFn: () => getCityMap(cityId),
+    queryFn: ({ signal }) => getCityMap(cityId, signal),
     enabled: atlasActivated || view === "audit",
     staleTime: 2 * 60_000,
     refetchInterval: (query) => {
@@ -78,17 +78,17 @@ export function CityDetailPage() {
       return Math.max(30000, interval * 1000);
     },
   });
-  const cityReadinessQuery = useQuery({ queryKey: ["city-readiness", cityId], queryFn: () => getCityReadiness(cityId), staleTime: 2 * 60_000 });
+  const cityReadinessQuery = useQuery({ queryKey: ["city-readiness", cityId], queryFn: ({ signal }) => getCityReadiness(cityId, signal), staleTime: 2 * 60_000 });
   const cityTrustAuditQuery = useQuery({
     queryKey: ["city-trust-audit", cityId],
-    queryFn: () => getCityTrustAudit(cityId),
+    queryFn: ({ signal }) => getCityTrustAudit(cityId, signal),
     enabled: view === "explore" || view === "audit",
     staleTime: 2 * 60_000,
   });
   const cityIsBundled = isCityBundled(cityQuery.data);
   const cityDataRegistrationQuery = useQuery({
     queryKey: ["city-data-registration", cityId],
-    queryFn: () => getCityDataRegistration(cityId),
+    queryFn: ({ signal }) => getCityDataRegistration(cityId, signal),
     enabled: !cityIsBundled,
   });
   useEffect(() => {
@@ -105,10 +105,10 @@ export function CityDetailPage() {
       coolingOverlayPath: saved.coolingOverlayPath ?? "",
     });
   }, [cityDataRegistrationQuery.data]);
-  const citySpectralQuery = useQuery({ queryKey: ["city-spectral", cityId], queryFn: () => getCitySpectral(cityId), staleTime: 2 * 60_000 });
+  const citySpectralQuery = useQuery({ queryKey: ["city-spectral", cityId], queryFn: ({ signal }) => getCitySpectral(cityId, signal), staleTime: 2 * 60_000 });
   const robustnessQuery = useQuery({ queryKey: ["robustness-lab"], queryFn: getRobustnessLab, enabled: view === "audit", staleTime: 5 * 60_000 });
-  const runsQuery = useQuery({ queryKey: ["runs", cityId], queryFn: () => listRuns(cityId), enabled: view === "read", staleTime: 60_000 });
-  const scenariosQuery = useQuery({ queryKey: ["scenarios", cityId], queryFn: () => listScenarios(cityId), enabled: view === "read" || view === "explore", staleTime: 60_000 });
+  const runsQuery = useQuery({ queryKey: ["runs", cityId], queryFn: ({ signal }) => listRuns(cityId, signal), enabled: view === "read", staleTime: 60_000 });
+  const scenariosQuery = useQuery({ queryKey: ["scenarios", cityId], queryFn: ({ signal }) => listScenarios(cityId, signal), enabled: view === "read" || view === "explore", staleTime: 60_000 });
   const queueRunMutation = useMutation({
     mutationFn: () => queueRun(cityId, cityExperienceQuery.data?.defaultRunScenario ?? "Baseline heat atlas"),
     onSuccess: async () => {

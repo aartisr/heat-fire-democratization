@@ -10,6 +10,7 @@ import type { CityExperience, CityOnboardingInput, CityProfile } from "../lib/ty
 import { buildBundledCityIds, isCityBundled } from "../lib/city-readiness";
 
 const columnHelper = createColumnHelper<CityProfile>();
+const EMPTY_CITY_ROWS: CityProfile[] = [];
 
 type BoundaryUploadPreview = {
   fileName: string | null;
@@ -35,7 +36,8 @@ export function CitiesPage() {
   const [cityFilter, setCityFilter] = useState<"all" | "ready" | "needs-data">("all");
   const [comparisonIds, setComparisonIds] = useState<string[]>([]);
   const [activeOnboardingCityId, setActiveOnboardingCityId] = useState<string | null>(null);
-  const catalogCities = (citiesQuery.data ?? []).filter((city) => city.id !== "custom");
+  const cityRows = citiesQuery.data ?? EMPTY_CITY_ROWS;
+  const catalogCities = useMemo(() => cityRows.filter((city) => city.id !== "custom"), [cityRows]);
   const bundledExperiences = (experiencesQuery.data ?? []).filter((experience: CityExperience) => experience.bundled);
   const bundledCityIds = buildBundledCityIds(catalogCities);
   const experienceByCityId = new Map((experiencesQuery.data ?? []).map((experience) => [experience.cityId, experience]));
@@ -94,7 +96,7 @@ export function CitiesPage() {
   ], [queryClient]);
 
   const table = useReactTable({
-    data: citiesQuery.data ?? [],
+    data: cityRows,
     columns,
     getCoreRowModel: getCoreRowModel(),
   });

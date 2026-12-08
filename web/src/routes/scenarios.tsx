@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSearch, Link } from "@tanstack/react-router";
 import { 
@@ -23,9 +23,52 @@ import { createWhatIfScenarios, getCityBenchmarkSuite, getCityComparisonMap, get
 import { defaultStudyCityId, defaultStudyCityLabel } from "../lib/study-city";
 import { personaModeProfiles, personaScenarioPresets } from "../lib/persona-modes";
 import { useActivePersonaMode } from "../lib/use-active-persona-mode";
+import { useDebouncedValue } from "../lib/hooks";
 import type { CostSource, InterventionRecord, PlanningMode, RobustnessLab, RunRecord, ScenarioRecord } from "../lib/types";
 
 const columnHelper = createColumnHelper<ScenarioRecord>();
+const CITY_SCOPED_QUERY_FAMILIES = new Set([
+  "city-experience",
+  "city-map",
+  "city-benchmark-suite",
+  "planner-validation",
+  "scenarios",
+  "scenario-preview",
+  "runs",
+]);
+
+function LazyDetails({
+  className,
+  id,
+  summary,
+  summaryClassName,
+  onToggle,
+  renderContent,
+}: {
+  className: string;
+  id?: string;
+  summary: React.ReactNode;
+  summaryClassName?: string;
+  onToggle?: (open: boolean) => void;
+  renderContent: () => React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details
+      className={className}
+      id={id}
+      open={open}
+      onToggle={(event) => {
+        const nextOpen = event.currentTarget.open;
+        setOpen(nextOpen);
+        onToggle?.(nextOpen);
+      }}
+    >
+      <summary className={summaryClassName}>{summary}</summary>
+      {open ? renderContent() : null}
+    </details>
+  );
+}
 
 function evidenceScore(scenario: ScenarioRecord): number {
   return (scenario.evidenceSummary.verifiedUnitCostCount * 100)
@@ -624,7 +667,13 @@ export function ScenariosPage() {
   // Boston study default; choose the first bundled catalog city only after the
   // catalog loads, while preserving a city supplied in the URL.
   const [cityId, setCityId] = useState(search.cityId ?? "");
-  const [budgetUsd, setBudgetUsd] = useState(search.budgetUsd ?? modePreset.budgetUsd);
+  const initialBudgetUsd = search.budgetUsd ?? modePreset.budgetUsd;
+  const [budgetUsd, setBudgetUsdState] = useState(initialBudgetUsd);
+  const [budgetInput, setBudgetInput] = useState(String(initialBudgetUsd));
+  const setBudgetUsd = useCallback((nextBudgetUsd: number) => {
+    setBudgetUsdState(nextBudgetUsd);
+    setBudgetInput(String(nextBudgetUsd));
+  }, []);
   const [planningMode, setPlanningMode] = useState<PlanningMode>(modePreset.planningMode);
   const [submissionMessage, setSubmissionMessage] = useState<string | null>(null);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
@@ -639,8 +688,10 @@ export function ScenariosPage() {
   const paretoTooltipRef = useRef<HTMLDivElement | null>(null);
   const lastSearchCityId = useRef(search.cityId);
   const lastSearchBudgetUsd = useRef(search.budgetUsd);
+  const activeCityIdRef = useRef(cityId);
+  const previewBudgetUsd = useDebouncedValue(budgetUsd, 250);
   const citiesQuery = useQuery({ queryKey: ["cities"], queryFn: listCities });
-  const experienceQuery = useQuery({ queryKey: ["city-experience", cityId], queryFn: () => getCityExperience(cityId), enabled: Boolean(cityId) });
+  const experienceQuery = useQuery({ queryKey: ["city-experience", cityId], queryFn: ({ signal }) => getCityExperience(cityId, signal), enabled: Boolean(cityId) });
   const cityMapQuery = useQuery({
     queryKey: ["city-map", cityId],
     queryFn: ({ signal }) => getCityComparisonMap(cityId, signal),
@@ -648,19 +699,19 @@ export function ScenariosPage() {
     staleTime: 30 * 60 * 1000,
     gcTime: 60 * 60 * 1000,
   });
-  const benchmarkSuiteQuery = useQuery({ queryKey: ["city-benchmark-suite", cityId], queryFn: () => getCityBenchmarkSuite(cityId), enabled: Boolean(cityId) });
-  const plannerValidationQuery = useQuery({ queryKey: ["planner-validation", cityId], queryFn: () => getCityPlannerValidation(cityId), enabled: Boolean(cityId) && auditOpen, staleTime: 30 * 60 * 1000 });
+  const benchmarkSuiteQuery = useQuery({ queryKey: ["city-benchmark-suite", cityId], queryFn: ({ signal }) => getCityBenchmarkSuite(cityId, signal), enabled: Boolean(cityId) });
+  const plannerValidationQuery = useQuery({ queryKey: ["planner-validation", cityId], queryFn: ({ signal }) => getCityPlannerValidation(cityId, signal), enabled: Boolean(cityId) && auditOpen, staleTime: 30 * 60 * 1000 });
   const robustnessQuery = useQuery({ queryKey: ["robustness-lab"], queryFn: getRobustnessLab });
   const costSourcesQuery = useQuery({ queryKey: ["cost-sources"], queryFn: listCostSources });
   const interventionsQuery = useQuery({ queryKey: ["interventions"], queryFn: listInterventions });
-  const scenariosQuery = useQuery({ queryKey: ["scenarios", cityId], queryFn: () => listScenarios(cityId), enabled: Boolean(cityId) });
+  const scenariosQuery = useQuery({ queryKey: ["scenarios", cityId], queryFn: ({ signal }) => listScenarios(cityId, signal), enabled: Boolean(cityId) });
   const previewQuery = useQuery({
-    queryKey: ["scenario-preview", cityId, budgetUsd, planningMode],
-    queryFn: () => previewWhatIfScenario(cityId, budgetUsd, planningMode),
-    enabled: Boolean(cityId) && Number.isSafeInteger(budgetUsd) && budgetUsd >= 1,
+    queryKey: ["scenario-preview", cityId, previewBudgetUsd, planningMode],
+    queryFn: ({ signal }) => previewWhatIfScenario(cityId, previewBudgetUsd, planningMode, undefined, signal),
+    enabled: Boolean(cityId) && Number.isSafeInteger(previewBudgetUsd) && previewBudgetUsd >= 1,
     staleTime: 5 * 60 * 1000,
   });
-  const runsQuery = useQuery({ queryKey: ["runs", cityId], queryFn: () => listRuns(cityId), enabled: Boolean(cityId) });
+  const runsQuery = useQuery({ queryKey: ["runs", cityId], queryFn: ({ signal }) => listRuns(cityId, signal), enabled: Boolean(cityId) });
   const availableScenarioCities = (citiesQuery.data ?? []).filter((city) => city.id !== "custom");
   const selectedScenarioCity = availableScenarioCities.find((city) => city.id === cityId) ?? null;
   const modePresetCity = availableScenarioCities.find((city) => city.id === modePreset.cityId);
@@ -668,6 +719,14 @@ export function ScenariosPage() {
   const evidenceThreshold = modeProfile.evidenceThreshold;
   const selectScenarioCity = (nextCityId: string) => {
     if (!nextCityId || nextCityId === cityId) return;
+    const previousCityId = activeCityIdRef.current;
+    // Mark the scope synchronously so an older generation response cannot
+    // revert the selector before React commits the next city.
+    activeCityIdRef.current = nextCityId;
+    void queryClient.cancelQueries({
+      predicate: (query) => CITY_SCOPED_QUERY_FAMILIES.has(String(query.queryKey[0]))
+        && query.queryKey.includes(previousCityId),
+    });
     if (mapRequested) {
       // A mounted comparison owns canvases, interaction listeners, and a
       // sizeable evidence payload. Some real browser/extension combinations
@@ -680,10 +739,14 @@ export function ScenariosPage() {
       window.location.assign(nextUrl);
       return;
     }
-    void queryClient.cancelQueries({ queryKey: ["city-map", cityId] });
     setCityId(nextCityId);
     setLatestScenario(null);
     setMapRequested(false);
+    setAuditOpen(false);
+    setChartScenarioId(null);
+    setParetoFocusedScenarioId(null);
+    setParetoHoveredScenarioId(null);
+    setLastQueuedRun(null);
     setSubmissionMessage(null);
     setSubmissionError(null);
   };
@@ -696,8 +759,8 @@ export function ScenariosPage() {
     onSuccess: async (scenario, variables) => {
       queryClient.setQueryData<ScenarioRecord[]>(["scenarios", variables.nextCityId], (records) => upsertScenario(records, scenario));
       await queryClient.invalidateQueries({ queryKey: ["scenarios", variables.nextCityId], refetchType: "none" });
+      if (activeCityIdRef.current !== variables.nextCityId) return;
       setLatestScenario(scenario);
-      selectScenarioCity(variables.nextCityId);
       setBudgetUsd(variables.nextBudgetUsd);
       setChartScenarioId(scenario.id);
       setSubmissionError(null);
@@ -707,7 +770,8 @@ export function ScenariosPage() {
       }
       setSubmissionMessage(`Generated ${scenario.label} in ${planningModeLabel(variables.nextOptions?.planningMode ?? "best_under_budget")} mode.`);
     },
-    onError: (error) => {
+    onError: (error, variables) => {
+      if (activeCityIdRef.current !== variables.nextCityId) return;
       setSubmissionMessage(null);
       setSubmissionError(error instanceof Error ? error.message : "Scenario generation failed.");
     },
@@ -722,14 +786,15 @@ export function ScenariosPage() {
       const clearedCount = queryClient.getQueryData<ScenarioRecord[]>(["scenarios", variables.nextCityId])?.length ?? 0;
       queryClient.setQueryData<ScenarioRecord[]>(["scenarios", variables.nextCityId], [scenario]);
       await queryClient.invalidateQueries({ queryKey: ["scenarios", variables.nextCityId], refetchType: "none" });
+      if (activeCityIdRef.current !== variables.nextCityId) return;
       setLatestScenario(scenario);
-      selectScenarioCity(variables.nextCityId);
       setBudgetUsd(variables.nextBudgetUsd);
       setChartScenarioId(scenario.id);
       setSubmissionError(null);
       setSubmissionMessage(`Cleared ${clearedCount} scenario${clearedCount === 1 ? "" : "s"} from this browser session and regenerated ${scenario.label}.`);
     },
-    onError: (error) => {
+    onError: (error, variables) => {
+      if (activeCityIdRef.current !== variables.nextCityId) return;
       setSubmissionMessage(null);
       setSubmissionError(error instanceof Error ? error.message : "Scenario reset failed.");
     },
@@ -748,6 +813,7 @@ export function ScenariosPage() {
     if (search.cityId !== lastSearchCityId.current) {
       lastSearchCityId.current = search.cityId;
       if (search.cityId) {
+        activeCityIdRef.current = search.cityId;
         setCityId(search.cityId);
         setLatestScenario(null);
         setMapRequested(false);
@@ -768,6 +834,7 @@ export function ScenariosPage() {
     // prevents Fast Refresh from preserving a previously mounted heavy map.
     setMapRequested(false);
     setLatestScenario(null);
+    activeCityIdRef.current = cityId;
   }, [cityId]);
 
   useEffect(() => {
@@ -785,7 +852,13 @@ export function ScenariosPage() {
     }
   }, [modePreset.budgetUsd, modePreset.cityId, modePreset.planningMode, search.budgetUsd, search.cityId]);
 
-  const allScenarios = scenariosQuery.data ?? [];
+  // Treat API data as untrusted at the city boundary. A delayed cache result
+  // or future backend regression must never leak another city's scenario into
+  // the active decision surface.
+  const allScenarios = useMemo(
+    () => (scenariosQuery.data ?? []).filter((scenario) => scenario.cityId === cityId),
+    [cityId, scenariosQuery.data],
+  );
   const exactComparisonScenario = selectExactScenario(
     latestScenario ? [latestScenario, ...allScenarios] : allScenarios,
     { cityId, budgetUsd, planningMode },
@@ -1189,10 +1262,11 @@ export function ScenariosPage() {
         ) : null}
       </div>
 
-      <details className="scenario-secondary-details">
-        <summary>How the scenario is calculated</summary>
-        <ScenarioScienceGuide scenario={activeSunburstScenario} robustness={robustnessLab} />
-      </details>
+      <LazyDetails
+        className="scenario-secondary-details"
+        summary="How the scenario is calculated"
+        renderContent={() => <ScenarioScienceGuide scenario={activeSunburstScenario} robustness={robustnessLab} />}
+      />
 
       {!mapRequested ? (
         <section className="scenario-comparison scenario-comparison-launch panel-card">
@@ -1310,8 +1384,11 @@ export function ScenariosPage() {
         </section>
       ) : null}
 
-      <details className="scenario-secondary-details" id="scenario-context">
-        <summary>Compare modes and benchmark cases</summary>
+      <LazyDetails
+        className="scenario-secondary-details"
+        id="scenario-context"
+        summary="Compare modes and benchmark cases"
+        renderContent={() => (
       <div className="scenario-insight-grid">
       <article className="panel-card premium-section-card scenario-support-card">
         <div className="mode-suite-header">
@@ -1412,7 +1489,8 @@ export function ScenariosPage() {
         </div>
       </article>
       </div>
-      </details>
+        )}
+      />
 
       {search.focus ? (
         <article className="panel-card premium-section-card">
@@ -1523,8 +1601,17 @@ export function ScenariosPage() {
               Budget USD
               <input
                 type="number"
-                value={budgetUsd}
-                onChange={(e) => setBudgetUsd(Number(e.target.value))}
+                value={budgetInput}
+                onChange={(event) => {
+                  const nextValue = event.target.value;
+                  setBudgetInput(nextValue);
+                  // Number("") is 0. Feeding that value straight back into a
+                  // controlled number input restores text while the browser is
+                  // still editing and can trap the interaction loop. Keep the
+                  // transient text draft separate while the scenario model
+                  // remains numeric and invalid until the user enters a value.
+                  setBudgetUsdState(nextValue === "" ? 0 : Number(nextValue));
+                }}
                 min={1}
                 step={1}
               />
@@ -1570,8 +1657,10 @@ export function ScenariosPage() {
             </p>
           ) : null}
         </article>
-        <details className="scenario-secondary-details scenario-method-details">
-          <summary>Show placement and uncertainty methods</summary>
+        <LazyDetails
+          className="scenario-secondary-details scenario-method-details"
+          summary="Show placement and uncertainty methods"
+          renderContent={() => (
         <article className="panel-card premium-section-card" id="scenario-math-proof">
           <h2>Why the math justifies the placement</h2>
           <p className="muted">
@@ -1916,7 +2005,8 @@ export function ScenariosPage() {
             </>
           ) : null}
         </article>
-        </details>
+          )}
+        />
         <article className="panel-card premium-section-card" id="scenario-table">
           <h2>Scenario table</h2>
           <p className="muted">This table keeps the main comparison surface visible while unsupported benefit fields stay blank instead of being guessed.</p>
@@ -1945,12 +2035,13 @@ export function ScenariosPage() {
         </article>
       </div>
 
-      <details
+      <LazyDetails
         className="panel-card premium-section-card"
         id="scenario-audit"
-        onToggle={(event) => setAuditOpen(event.currentTarget.open)}
-      >
-        <summary className="premium-summary">Show advanced evidence and audit details</summary>
+        summary="Show advanced evidence and audit details"
+        summaryClassName="premium-summary"
+        onToggle={setAuditOpen}
+        renderContent={() => (
         <div className="premium-details-stack">
           <article className="panel-card nested-card premium-scenario-card">
             <h2>Scenario provenance</h2>
@@ -2474,7 +2565,8 @@ export function ScenariosPage() {
             </div>
           </article>
         </div>
-      </details>
+        )}
+      />
     </section>
   );
 }

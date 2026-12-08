@@ -247,6 +247,7 @@ function fetchPublicComputation<T>(
   path: string,
   parameters: Record<string, PublicComputationValue>,
   timeoutMs = PUBLIC_COMPUTATION_TIMEOUT_MS,
+  signal?: AbortSignal,
 ): Promise<T> {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(parameters)) {
@@ -256,7 +257,7 @@ function fetchPublicComputation<T>(
   }
   const serialized = query.toString();
   const suffix = serialized ? `?${serialized}` : "";
-  return fetchJson<T>(`${path}${suffix}`, { method: "GET" }, timeoutMs);
+  return fetchJson<T>(`${path}${suffix}`, { method: "GET", signal }, timeoutMs);
 }
 
 export function configureApiAccess(input: { apiKey?: string | null; workspaceId?: string | null }) {
@@ -333,8 +334,8 @@ export async function listCities(): Promise<CityProfile[]> {
   }
 }
 
-export async function getCity(cityId: string): Promise<CityProfile> {
-  return fetchJson<CityProfile>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}`);
+export async function getCity(cityId: string, signal?: AbortSignal): Promise<CityProfile> {
+  return fetchJson<CityProfile>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}`, { signal });
 }
 
 export async function getCityOnboardingContract(cityId: string): Promise<CityOnboardingContract> {
@@ -362,8 +363,8 @@ export async function validateBundledPackage(packageId: string): Promise<Package
   return fetchJson<PackageValidation>(`/v1/bundled-packages/${encodeURIComponent(packageId)}/validate`);
 }
 
-export async function getCityExperience(cityId: string): Promise<CityExperience> {
-  return normalizeCityExperience(await fetchJson<CityExperience>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/experience`));
+export async function getCityExperience(cityId: string, signal?: AbortSignal): Promise<CityExperience> {
+  return normalizeCityExperience(await fetchJson<CityExperience>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/experience`, { signal }));
 }
 
 export async function getCityMap(cityId: string, signal?: AbortSignal): Promise<CityMapData> {
@@ -439,8 +440,8 @@ export async function getHeatSinkAnalysis(
   );
 }
 
-export async function getCityLiveThermal(cityId: string): Promise<CityLiveThermalAdapter> {
-  return fetchJson<CityLiveThermalAdapter>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/live-thermal`);
+export async function getCityLiveThermal(cityId: string, signal?: AbortSignal): Promise<CityLiveThermalAdapter> {
+  return fetchJson<CityLiveThermalAdapter>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/live-thermal`, { signal });
 }
 
 export async function enableCityLiveThermal(cityId: string) {
@@ -461,20 +462,20 @@ export async function refreshCityLiveThermal(cityId: string) {
   });
 }
 
-export async function getCityReadiness(cityId: string): Promise<PlanningReadiness> {
-  return normalizePlanningReadiness(await fetchJson<PlanningReadiness>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/readiness`));
+export async function getCityReadiness(cityId: string, signal?: AbortSignal): Promise<PlanningReadiness> {
+  return normalizePlanningReadiness(await fetchJson<PlanningReadiness>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/readiness`, { signal }));
 }
 
-export async function getCityPlannerValidation(cityId: string): Promise<PlannerValidation> {
-  return fetchJson<PlannerValidation>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/planner-validation`);
+export async function getCityPlannerValidation(cityId: string, signal?: AbortSignal): Promise<PlannerValidation> {
+  return fetchJson<PlannerValidation>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/planner-validation`, { signal });
 }
 
-export async function getCityBenchmarkSuite(cityId: string): Promise<BenchmarkSuite> {
-  return fetchJson<BenchmarkSuite>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/benchmarks`);
+export async function getCityBenchmarkSuite(cityId: string, signal?: AbortSignal): Promise<BenchmarkSuite> {
+  return fetchJson<BenchmarkSuite>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/benchmarks`, { signal });
 }
 
-export async function getCityTrustAudit(cityId: string): Promise<TrustAudit> {
-  return normalizeTrustAudit(await fetchJson<TrustAudit>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/trust-audit`));
+export async function getCityTrustAudit(cityId: string, signal?: AbortSignal): Promise<TrustAudit> {
+  return normalizeTrustAudit(await fetchJson<TrustAudit>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/trust-audit`, { signal }));
 }
 
 export async function registerCityData(
@@ -496,8 +497,8 @@ export async function registerCityData(
   });
 }
 
-export async function getCityDataRegistration(cityId: string): Promise<CityDataRegistration> {
-  return fetchJson<CityDataRegistration>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/data-registration`);
+export async function getCityDataRegistration(cityId: string, signal?: AbortSignal): Promise<CityDataRegistration> {
+  return fetchJson<CityDataRegistration>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/data-registration`, { signal });
 }
 
 export async function uploadCityData(cityId: string, role: CityDataUploadRole, fileName: string, content: string): Promise<CityDataUploadResult> {
@@ -507,8 +508,8 @@ export async function uploadCityData(cityId: string, role: CityDataUploadRole, f
   });
 }
 
-export async function getCitySpectral(cityId: string): Promise<CitySpectral> {
-  return fetchJson<CitySpectral>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/spectral`);
+export async function getCitySpectral(cityId: string, signal?: AbortSignal): Promise<CitySpectral> {
+  return fetchJson<CitySpectral>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/spectral`, { signal });
 }
 
 export async function onboardCity(input: CityOnboardingInput): Promise<CityOnboardingResult> {
@@ -529,9 +530,9 @@ export async function onboardCity(input: CityOnboardingInput): Promise<CityOnboa
   });
 }
 
-export async function listScenarios(cityId?: string): Promise<ScenarioRecord[]> {
+export async function listScenarios(cityId?: string, signal?: AbortSignal): Promise<ScenarioRecord[]> {
   const query = cityId ? `?city_id=${encodeURIComponent(normalizeCityKey(cityId))}` : "";
-  return fetchJson<ScenarioRecord[]>(`/v1/scenarios${query}`);
+  return fetchJson<ScenarioRecord[]>(`/v1/scenarios${query}`, { signal });
 }
 
 type WhatIfGenerationOptions = { label?: string; presetKey?: string | null; planningMode?: PlanningMode };
@@ -542,6 +543,7 @@ export async function previewWhatIfScenario(
   budgetUsd: number,
   planningMode: PlanningMode,
   options?: Pick<WhatIfGenerationOptions, "label" | "presetKey">,
+  signal?: AbortSignal,
 ): Promise<ScenarioRecord> {
   return fetchPublicComputation<ScenarioRecord>(
     "/v1/scenarios/preview",
@@ -553,6 +555,7 @@ export async function previewWhatIfScenario(
       preset_key: options?.presetKey?.trim(),
     },
     SCENARIO_PREVIEW_TIMEOUT_MS,
+    signal,
   );
 }
 
@@ -599,9 +602,9 @@ export async function resetAndGenerateScenarios(
   });
 }
 
-export async function listRuns(cityId?: string): Promise<RunRecord[]> {
+export async function listRuns(cityId?: string, signal?: AbortSignal): Promise<RunRecord[]> {
   const query = cityId ? `?city_id=${encodeURIComponent(normalizeCityKey(cityId))}` : "";
-  const response = await fetchJson<{ runs: any[] }>(`/v1/runs${query}`);
+  const response = await fetchJson<{ runs: any[] }>(`/v1/runs${query}`, { signal });
   
   // Normalize response to ensure required fields are present and correctly named
   const runs = response.runs ?? [];

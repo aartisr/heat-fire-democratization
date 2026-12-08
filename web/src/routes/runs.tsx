@@ -9,11 +9,13 @@ import type { RunRecord } from "../lib/types";
 import { buildBundledCityIds, getFirstBundledExperience } from "../lib/city-readiness";
 
 const columnHelper = createColumnHelper<RunRecord>();
+const EMPTY_RUN_ROWS: RunRecord[] = [];
 
 export function RunsPage() {
   const runsQuery = useQuery({ queryKey: ["runs"], queryFn: () => listRuns() });
   const citiesQuery = useQuery({ queryKey: ["cities"], queryFn: listCities });
   const experiencesQuery = useQuery({ queryKey: ["city-experiences"], queryFn: listCityExperiences });
+  const runs = runsQuery.data ?? EMPTY_RUN_ROWS;
 
   const columns = useMemo(() => [
     columnHelper.accessor("id", {
@@ -32,12 +34,12 @@ export function RunsPage() {
   ], []);
 
   const bundledCityIds = buildBundledCityIds(citiesQuery.data ?? []);
-  const bundledRuns = (runsQuery.data ?? []).filter((run) => bundledCityIds.has(run.cityId));
+  const bundledRuns = runs.filter((run) => bundledCityIds.has(run.cityId));
   const featuredBundledCity = getFirstBundledExperience(citiesQuery.data ?? [], experiencesQuery.data ?? []) ?? experiencesQuery.data?.[0];
-  const queued = (runsQuery.data ?? []).filter((run) => run.status === "queued" || run.status === "running").length;
+  const queued = runs.filter((run) => run.status === "queued" || run.status === "running").length;
 
   const table = useReactTable({
-    data: runsQuery.data ?? [],
+    data: runs,
     columns,
     getCoreRowModel: getCoreRowModel(),
   });
