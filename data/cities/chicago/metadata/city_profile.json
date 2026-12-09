@@ -1,0 +1,18 @@
+{
+  "id": "chicago",
+  "name": "Chicago",
+  "region": "Unknown",
+  "population": "Unknown",
+  "timezone": "UTC",
+  "baselineTempC": null,
+  "canopyCoverage": "Unknown",
+  "planningCostMultiplier": 1.0,
+  "description": "Urban heat study for Chicago",
+  "releaseStage": "thermal_only",
+  "onboardingStage": 3,
+  "lastUpdated": "2026-12-09T02:06:47.725224Z",
+  "keywords": [
+    "urban_heat",
+    "equity"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "cityId": "los-angeles",
+  "status": "promoted",
+  "promotionEligible": true,
+  "boundaryId": "los-angeles-boundary",
+  "source": "Official GIS",
+  "sourcePath": null,
+  "checksum": null,
+  "featureCount": null,
+  "geometry": "MultiPolygon",
+  "areaKm2": null,
+  "acquisitionDate": null,
+  "qa": {
+    "topologyValid": true,
+    "projectionValid": "EPSG:4326",
+    "featuresDense": true
+  },
+  "approvedBy": "admin",
+  "approvedAt": "2026-12-09T02:06:47.747383Z",
+  "registeredAt": "data/cities/los-angeles/boundary/registered/boundary.geojson",
+  "registeredChecksum": null,
+  "notes": "Boundary registered from existing data"
+}

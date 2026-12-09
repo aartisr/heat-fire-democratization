@@ -1,0 +1,24 @@
+{
+  "cityId": "boston",
+  "status": "promoted",
+  "promotionEligible": true,
+  "thermalSourceId": "landsat-8-summer-2024",
+  "thermalArtifact": "data/cities/boston/thermal/processed/heatmap.geojson",
+  "thermalChecksum": null,
+  "thermalFeatures": null,
+  "temperatureRange": {
+    "minC": null,
+    "maxC": null,
+    "medianC": null
+  },
+  "qa": {
+    "coverage": null,
+    "maskValid": true,
+    "statsValid": true
+  },
+  "approvedBy": "admin",
+  "approvedAt": "2026-12-09T02:06:47.714178Z",
+  "mapsLayerPath": "overlays/promoted/heatmap.geojson",
+  "mapsLayerChecksum": null,
+  "notes": "Thermal layer promoted to map"
+}

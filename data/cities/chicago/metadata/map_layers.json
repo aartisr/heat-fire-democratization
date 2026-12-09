@@ -4,11 +4,17 @@
   "reviewOnly": false,
   "releaseStatus": "promoted with component-wise graph exception; 99.777% observed composite coverage",
   "boundary": "data/cities/chicago/boundary/municipal_boundary.geojson",
-  "layers": {
-    "cheeger": "data/cities/chicago/overlays/landsat_summer_2024_componentwise/cheeger_bottleneck.geojson",
-    "coolingAccess": "data/cities/chicago/overlays/landsat_summer_2024_componentwise/cooling_access.geojson",
-    "graphCoolingAccess": "data/cities/chicago/overlays/landsat_summer_2024_componentwise/graph_cells.geojson"
-  },
+  "layers": [
+    {
+      "id": "heatmap",
+      "type": "overlay",
+      "label": "Surface Temperature",
+      "source": "Landsat 8",
+      "path": "overlays/promoted/heatmap.geojson",
+      "checksum": null,
+      "opacity": 0.7
+    }
+  ],
   "thermalMetadata": "data/cities/chicago/metadata/thermal_sources.json",
   "contract": {
     "cheegerScore": "cheeger_priority",
@@ -23,5 +29,7 @@
       "localInterpretationReviewRequired": true,
       "userApproved": true
     }
-  }
+  },
+  "releaseStage": "thermal_only",
+  "lastUpdated": "2026-12-09T02:06:47.729063Z"
 }

@@ -1,0 +1,18 @@
+{
+  "id": "los-angeles",
+  "name": "Los Angeles",
+  "region": "Unknown",
+  "population": "Unknown",
+  "timezone": "UTC",
+  "baselineTempC": null,
+  "canopyCoverage": "Unknown",
+  "planningCostMultiplier": 1.0,
+  "description": "Urban heat study for Los Angeles",
+  "releaseStage": "thermal_only",
+  "onboardingStage": 3,
+  "lastUpdated": "2026-12-09T02:06:47.746871Z",
+  "keywords": [
+    "urban_heat",
+    "equity"
+  ]
+}

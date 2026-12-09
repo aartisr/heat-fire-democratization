@@ -1,0 +1,23 @@
+{
+  "cityId": "chicago",
+  "status": "promoted",
+  "promotionEligible": true,
+  "boundaryId": "chicago-boundary",
+  "source": "Official GIS",
+  "sourcePath": null,
+  "checksum": null,
+  "featureCount": null,
+  "geometry": "MultiPolygon",
+  "areaKm2": null,
+  "acquisitionDate": null,
+  "qa": {
+    "topologyValid": true,
+    "projectionValid": "EPSG:4326",
+    "featuresDense": true
+  },
+  "approvedBy": "admin",
+  "approvedAt": "2026-12-09T02:06:47.725666Z",
+  "registeredAt": "data/cities/chicago/boundary/registered/boundary.geojson",
+  "registeredChecksum": null,
+  "notes": "Boundary registered from existing data"
+}

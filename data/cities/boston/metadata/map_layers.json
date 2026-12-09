@@ -2,15 +2,23 @@
   "schemaVersion": 1,
   "cityId": "boston",
   "boundary": "data/cities/boston/boundary/municipal_boundary.geojson",
-  "layers": {
-    "cheeger": "data/cities/boston/overlays/cheeger_bottleneck.geojson",
-    "coolingAccess": "data/cities/boston/overlays/cooling_access.geojson",
-    "graphCoolingAccess": "data/cities/boston/overlays/cooling_access.geojson"
-  },
+  "layers": [
+    {
+      "id": "heatmap",
+      "type": "overlay",
+      "label": "Surface Temperature",
+      "source": "Landsat 8",
+      "path": "overlays/promoted/heatmap.geojson",
+      "checksum": null,
+      "opacity": 0.7
+    }
+  ],
   "thermalMetadata": "data/cities/boston/metadata/thermal_sources.json",
   "contract": {
     "cheegerScore": "cheeger_priority",
     "coolingAccessScore": "cooling_access_score",
     "actionReadinessScore": "street_intervention_signal"
-  }
+  },
+  "releaseStage": "thermal_only",
+  "lastUpdated": "2026-12-09T02:06:47.717249Z"
 }

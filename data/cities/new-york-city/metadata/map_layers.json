@@ -4,11 +4,17 @@
   "reviewOnly": false,
   "releaseStatus": "promoted with component-wise graph exception; 99.594% observed composite coverage",
   "boundary": "data/cities/new-york-city/boundary/municipal_boundary.geojson",
-  "layers": {
-    "cheeger": "data/cities/new-york-city/overlays/landsat_composite_2024/cheeger_bottleneck.geojson",
-    "coolingAccess": "data/cities/new-york-city/overlays/landsat_composite_2024/cooling_access.geojson",
-    "graphCoolingAccess": "data/cities/new-york-city/overlays/landsat_composite_2024/graph_cells.geojson"
-  },
+  "layers": [
+    {
+      "id": "heatmap",
+      "type": "overlay",
+      "label": "Surface Temperature",
+      "source": "Landsat 8",
+      "path": "overlays/promoted/heatmap.geojson",
+      "checksum": null,
+      "opacity": 0.7
+    }
+  ],
   "thermalMetadata": "data/cities/new-york-city/metadata/thermal_sources.json",
   "contract": {
     "cheegerScore": "cheeger_priority",
@@ -22,5 +28,7 @@
       "graphMetricsRemainComponentwise": true,
       "userApproved": true
     }
-  }
+  },
+  "releaseStage": "thermal_only",
+  "lastUpdated": "2026-12-09T02:06:47.756418Z"
 }

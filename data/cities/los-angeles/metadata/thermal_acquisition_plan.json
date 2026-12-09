@@ -1,0 +1,14 @@
+{
+  "cityId": "los-angeles",
+  "objective": "Summer thermal surface for Los Angeles",
+  "selectedSensor": "landsat-8",
+  "temporalWindow": "2024-06-01 to 2024-09-30",
+  "desiredResolution": "30m",
+  "targetCoverage": 90.0,
+  "status": "processing_approved",
+  "processingReview": {
+    "selectedSceneId": null,
+    "sceneQaSha256": null,
+    "approvedAt": "2026-12-09T02:06:47.747808Z"
+  }
+}
