@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "cityId": "bengaluru",
+  "status": "geometry_persistence_passed_pending_independent_review",
+  "sourceMetadata": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_metadata.json",
+  "sourceMetadataSha256": "949708d12c0e91388fd3f84fe45bba51a23f3269bcb13450d7ad09cdc553c172",
+  "thresholds": {
+    "partitionAreaAgreement": 0.75,
+    "seamOverlapCoefficient": 0.35
+  },
+  "minimumPartitionAreaAgreement": 0.9891057222760561,
+  "minimumSeamOverlapCoefficient": 0.9385683760682004,
+  "comparisons": [
+    {
+      "leftDimension": 80,
+      "rightDimension": 120,
+      "partitionAreaAgreement": 0.990194061549364,
+      "labelInversionApplied": false,
+      "seamOverlapCoefficient": 0.9820478723403743
+    },
+    {
+      "leftDimension": 80,
+      "rightDimension": 160,
+      "partitionAreaAgreement": 0.9891057222760561,
+      "labelInversionApplied": false,
+      "seamOverlapCoefficient": 0.9855435363247095
+    },
+    {
+      "leftDimension": 120,
+      "rightDimension": 160,
+      "partitionAreaAgreement": 0.994604418874797,
+      "labelInversionApplied": false,
+      "seamOverlapCoefficient": 0.9385683760682004
+    }
+  ],
+  "runs": [
+    {
+      "maxAnalyzedDimension": 80,
+      "fiedlerFeatureCount": 3350,
+      "seamFeatureCount": 251
+    },
+    {
+      "maxAnalyzedDimension": 120,
+      "fiedlerFeatureCount": 7691,
+      "seamFeatureCount": 376
+    },
+    {
+      "maxAnalyzedDimension": 160,
+      "fiedlerFeatureCount": 12136,
+      "seamFeatureCount": 468
+    }
+  ],
+  "outputsPromoted": false,
+  "interpretation": "Fiedler labels are matched with orientation invariance. Cheeger seam persistence uses overlap relative to the smaller seam area; neither metric is a citywide finding.",
+  "nextStep": "Run independent-evidence comparison and accountable domain/release review; this diagnostic cannot promote overlays by itself."
+}

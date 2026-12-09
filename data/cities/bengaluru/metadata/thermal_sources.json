@@ -1,0 +1,35 @@
+{
+  "landsat-lc08-l2sp-144051-20260401-02-t1": {
+    "enabled": true,
+    "source": "Landsat Collection 2 Level-2 Surface Temperature",
+    "provider": "USGS LandsatLook STAC",
+    "sensor": "Landsat OLI/TIRS",
+    "scene_ids": [
+      "LC08_L2SP_144051_20260401_02_T1"
+    ],
+    "captured_at": "2026-04-01T05:10:29.665872Z",
+    "resolution_m": 100,
+    "units": "degrees Celsius",
+    "bounds_wgs84": [
+      77.45925706177042,
+      12.831433647776413,
+      77.7863767943488,
+      13.143908422502852
+    ],
+    "coverageFraction": 0.9991070614579002,
+    "file": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_lst_celsius.npy",
+    "displayFile": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_lst_celsius.npy",
+    "validMaskFile": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_valid_mask.npy",
+    "metadataFile": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_metadata.json",
+    "truthStatus": "observed",
+    "outputsPromoted": true,
+    "citywide": false,
+    "promotionException": "99.911% of the registered boundary has valid observations from one daytime scene; missing pixels remain unavailable and interpretation is limited to scoped investigation.",
+    "limitations": [
+      "Land-surface temperature is not near-surface air temperature or personal exposure.",
+      "Cloud, shadow, snow, fill, and related QA pixels were excluded using QA_PIXEL bits.",
+      "Radiometric saturation and terrain occlusion were excluded using QA_RADSAT.",
+      "This is one daytime scene and does not represent a seasonal or citywide average."
+    ]
+  }
+}

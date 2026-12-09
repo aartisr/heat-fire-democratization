@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "cityId": "bengaluru",
+  "reviewOnly": false,
+  "releaseStatus": "promoted thermal evidence; spectral, priority, and action layers are not released",
+  "boundary": "data/cities/bengaluru/boundary/municipal_boundary.geojson",
+  "layers": {},
+  "thermalMetadata": "data/cities/bengaluru/metadata/thermal_sources.json",
+  "contract": {
+    "studyArea": "registered municipal boundary",
+    "analysisScope": "single-scene observed land-surface-temperature investigation",
+    "promotionException": {
+      "type": "single_scene_thermal_only",
+      "coverageFraction": 0.9991070614579002,
+      "missingCoverageRemainsUnavailable": true,
+      "spectralLayersReleased": false,
+      "actionReadinessReleased": false,
+      "localInterpretationReviewRequired": true
+    }
+  }
+}

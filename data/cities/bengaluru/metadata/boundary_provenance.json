@@ -1,0 +1,30 @@
+{
+  "cityId": "bengaluru",
+  "derivedArtifact": "data/cities/bengaluru/boundary/candidates/gba-boundary-september-2025.candidate.geojson",
+  "jurisdiction": {
+    "authoritativeCrosscheckUrl": "https://bbmp.gov.in/csr/TENDER%20DOCUMENT_TOWNPLANNING.pdf",
+    "authority": "Greater Bengaluru Authority, Government of Karnataka",
+    "crosscheckResult": "matched",
+    "crosscheckedAt": "2026-12-08",
+    "id": "greater-bengaluru-area",
+    "notificationOrDatasetVersion": "Greater Bengaluru Authority Boundary Map - September 2025; OpenCity resource updated 2025-11-25",
+    "type": "greater_bengaluru_area"
+  },
+  "licenseOrReuseTerms": "Other (Public Domain), as published in OpenCity resource metadata",
+  "promotedArtifact": "data/cities/bengaluru/boundary/municipal_boundary.geojson",
+  "publisher": "OpenCity Urban Data Portal; source attributed to Government of Karnataka GIS viewer",
+  "retrievedAt": "2026-12-08",
+  "schemaVersion": 1,
+  "sha256": "62837c5ddd2932062198309c956fb2d0779ee1dfc44a3075503b683fd84372e3",
+  "sourceArtifact": "data/cities/bengaluru/sources/gba-boundary-september-2025.kml",
+  "sourceSha256": "db5a4ffa54f1bb491aa7505bbfcbb4c8d7eca5b2526b5f6477d705a8171eefc0",
+  "sourceUrl": "https://data.opencity.in/dataset/3faa72e4-688f-4896-bfbb-0ee5a848bbd6/resource/a8a9de49-7455-44bc-80dc-e6640014ac19/download/53329777-285d-43d6-b2cf-dd54900d4dc6.kml",
+  "transformation": {
+    "derivedArtifact": "data/cities/bengaluru/boundary/candidates/gba-boundary-september-2025.candidate.geojson",
+    "derivedSha256": "c60ea1af5edaf3d63f9c54083c22163553bfd51ce3145ff91a5667a2d9955555",
+    "method": "KML polygon coordinates converted to GeoJSON; invalid topology repaired with shapely.make_valid polygonal extraction without simplification",
+    "sourceCrs": "EPSG:4326",
+    "targetCrs": "EPSG:4326"
+  },
+  "truthStatus": "reviewed_boundary"
+}

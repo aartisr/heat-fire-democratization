@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "cityId": "bengaluru",
+  "status": "promoted",
+  "truthStatus": "reviewed_observed_thermal_evidence",
+  "promotedBy": "project-owner",
+  "promotedAt": "2026-12-08",
+  "reviewDossier": "data/cities/bengaluru/metadata/thermal_candidate_review.json",
+  "reviewDossierSha256": "2e31c2e861dd0d1c4a4b4233bde4f4fdc9480ecf861703e3b47ca5361ff98a16",
+  "candidateMetadata": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_metadata.json",
+  "candidateMetadataSha256": "949708d12c0e91388fd3f84fe45bba51a23f3269bcb13450d7ad09cdc553c172",
+  "artifacts": {
+    "temperature": {
+      "path": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_lst_celsius.npy",
+      "sha256": "e33a168a981e4802dc8ba4e7b6cb3dff96b27cccfa3b03dae161895c02ac0f99"
+    },
+    "validMask": {
+      "path": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_valid_mask.npy",
+      "sha256": "19b614329d0d30565866a1ea16e7b47b0778ad107f49472193d3c7bd5fa5a369"
+    }
+  },
+  "thermalSources": "data/cities/bengaluru/metadata/thermal_sources.json",
+  "thermalSourcesSha256": "fc2d1f66d64cea35d5ce41f8d5610e211753dd97df06fa25ce2232d562349159",
+  "mapManifest": "data/cities/bengaluru/metadata/map_layers.json",
+  "mapManifestSha256": "372baaf7895f0d1852c61c59c25c9917e59f60ee49ddf3319e02c99b4099a50b",
+  "limitations": [
+    "Land-surface temperature is not near-surface air temperature or personal exposure.",
+    "Cloud, shadow, snow, fill, and related QA pixels were excluded using QA_PIXEL bits.",
+    "Radiometric saturation and terrain occlusion were excluded using QA_RADSAT.",
+    "This is one daytime scene and does not represent a seasonal or citywide average."
+  ]
+}

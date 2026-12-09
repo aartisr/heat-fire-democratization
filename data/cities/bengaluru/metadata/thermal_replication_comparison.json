@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "cityId": "bengaluru",
+  "status": "temporal_replication_passed_pending_independent_sensor_review",
+  "validationType": "same_sensor_temporal_replication",
+  "primarySceneId": "LC08_L2SP_144051_20260401_02_T1",
+  "replicationSceneId": "LC09_L2SP_144051_20260324_02_T1",
+  "primaryMetadata": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_metadata.json",
+  "primaryMetadataSha256": "949708d12c0e91388fd3f84fe45bba51a23f3269bcb13450d7ad09cdc553c172",
+  "replicationMetadata": "data/cities/bengaluru/thermal/candidates/landsat-2026-03-24-replication/lc09_l2sp_144051_20260324_02_t1_metadata.json",
+  "replicationMetadataSha256": "59e92b5e6214b186a3513e8c29880a6b86949811d9ad0155731ed087d468a642",
+  "replicationPlan": "data/cities/bengaluru/metadata/thermal_replication_plan.json",
+  "replicationPlanSha256": "a7b7c71dd9b729aa2334f8da9de3f5804695a7e86e8f0a8c3a1346b35f43ef0a",
+  "metrics": {
+    "alignedValidPixelCount": 799909,
+    "spatialAnomalyPearsonCorrelation": 0.9145668035902745,
+    "topQuintileHotspotJaccard": 0.5581629525852634,
+    "primaryMeanTempC": 39.51633234566595,
+    "replicationMeanTempC": 40.073646185175924
+  },
+  "thresholds": {
+    "minimumAlignedValidPixels": 10000,
+    "minimumSpatialAnomalyPearsonCorrelation": 0.5,
+    "minimumTopQuintileHotspotJaccard": 0.3
+  },
+  "passed": true,
+  "independentSensor": false,
+  "outputsPromoted": false,
+  "limitations": [
+    "This comparison tests temporal persistence within the Landsat product family, not independent-sensor agreement.",
+    "Hotspot overlap is relative to each acquisition and does not establish a fixed temperature threshold.",
+    "Passing this gate does not release spectral, priority, Action Readiness, or scenario layers."
+  ]
+}

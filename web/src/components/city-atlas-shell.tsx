@@ -16,6 +16,10 @@ type CityAtlasShellProps = {
   onMapRefresh: () => void;
   onRetry?: () => void;
   forceActivated?: boolean;
+  title?: string;
+  readyTitle?: string;
+  readyBody?: string;
+  emptyMessage?: string;
 };
 
 type AtlasErrorBoundaryProps = {
@@ -96,6 +100,10 @@ export function CityAtlasShell({
   onMapRefresh,
   onRetry,
   forceActivated = false,
+  title = `Where should ${cityName} look closer?`,
+  readyTitle = "Start with the highlighted areas.",
+  readyBody = "Choose a layer, inspect one area, then decide if a scenario is worth exploring.",
+  emptyMessage = "Map data is not available for this city yet.",
 }: CityAtlasShellProps) {
   const [activated, setActivated] = useState(false);
 
@@ -114,7 +122,7 @@ export function CityAtlasShell({
         <div className="atlas-shell-intro">
           <div className="atlas-shell-copy">
             <div className="eyebrow">Your first answer</div>
-            <h2>Where should {cityName} look closer?</h2>
+            <h2>{title}</h2>
             <p className="muted">{summary}</p>
           </div>
           {!activated ? (
@@ -133,8 +141,8 @@ export function CityAtlasShell({
             </div>
           ) : (
             <div className="atlas-shell-state">
-              <strong>Start with the highlighted areas.</strong>
-              <p className="muted">Choose a layer, inspect one area, then decide if a scenario is worth exploring.</p>
+              <strong>{readyTitle}</strong>
+              <p className="muted">{readyBody}</p>
             </div>
           )}
         </div>
@@ -166,7 +174,7 @@ export function CityAtlasShell({
               </Suspense>
             </AtlasErrorBoundary>
           ) : activated ? (
-            <p className="muted">Map data is not available for this city yet.</p>
+            <p className="muted">{emptyMessage}</p>
           ) : (
             <details className="atlas-shell-preview">
               <summary>What you will learn from the atlas</summary>

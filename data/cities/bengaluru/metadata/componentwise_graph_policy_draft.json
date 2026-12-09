@@ -1,0 +1,21 @@
+{
+  "cityId": "bengaluru",
+  "status": "approved",
+  "basedOn": "data/cities/bengaluru/metadata/componentwise_graph_readiness.json",
+  "decisionRequired": false,
+  "approvedBy": "project-owner",
+  "approvedAt": "2026-12-08",
+  "approvalScope": "Candidate component-wise analysis only; no citywide aggregate metric, ranking, or release.",
+  "recommendedSafetyDefault": "component-wise",
+  "options": [
+    {"id": "component-wise", "label": "Analyze connected components separately", "minimumPixelsForPilot": 1000, "eligibleComponentCount": 1, "validPixelsCovered": 800012, "validPixelCoverageFraction": 1.0, "status": "approved_for_non_promoted_candidate_generation"},
+    {"id": "citywide-with-gap-treatment", "label": "Use a citywide graph after separately approved gap treatment", "status": "not_implemented"}
+  ],
+  "prohibitedShortcuts": [
+    "Do not bridge disconnected components with virtual edges.",
+    "Do not fill QA-invalid thermal pixels solely to force connectivity.",
+    "Do not report component lambda-two, Cheeger conductance, cooling access, or action signals as citywide Bengaluru values.",
+    "Do not promote candidate overlays without sensitivity, independent-evidence, local/domain, and release review."
+  ],
+  "outputsPromoted": false
+}

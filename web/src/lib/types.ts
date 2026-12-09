@@ -8,12 +8,28 @@ export type CityProfile = {
   status: "Ready" | "Validated review" | "Needs boundary" | "Research";
   /** Canonical package readiness from data/city_catalog.json. */
   bundled: boolean;
-  releaseStage?: "bundled" | "validated_review" | "upload_first";
+  releaseStage?: "bundled" | "validated_review" | "thermal_only" | "upload_first";
   reviewCandidateAvailable?: boolean;
-  baselineTempC: number;
+  boundaryAvailable?: boolean;
+  baselineTempC: number | null;
   canopyCoverage: string;
   planningCostMultiplier: number;
   description: string;
+  onboarding?: CityOnboardingConfig | null;
+  expectedBounds?: [number, number, number, number] | null;
+};
+
+export type JurisdictionOption = {
+  id: string;
+  type: string;
+  label: string;
+  description: string;
+};
+
+export type CityOnboardingConfig = {
+  jurisdictionRequired?: boolean;
+  scopeNotice?: string;
+  jurisdictionOptions?: JurisdictionOption[];
 };
 
 export type AddressAdviceLayer = {
@@ -90,7 +106,7 @@ export type ScenarioEvidenceSummary = {
   readinessLabel: string;
   explanation: string;
   recommendationStatus?: "evidence_anchored_planning_proxy" | "review_required" | "not_releasable" | "benchmark_only";
-  evidenceScope?: "coverage_constrained_review" | "full_study" | "upload_first";
+  evidenceScope?: "coverage_constrained_review" | "full_study" | "thermal_only" | "upload_first";
   truthStatus?: string;
   limitations?: string[];
   plainLanguage?: string;
@@ -370,14 +386,17 @@ export type RobustnessLabExperiment = {
 };
 
 export type CityOnboardingInput = {
+  cityId: string | null;
   name: string;
   region: string;
   population: string;
-  boundarySource: "demo" | "upload" | "catalog";
+  boundarySource: "upload" | "catalog";
   boundaryPath: string;
   boundaryFileName: string | null;
   boundaryGeojsonText: string | null;
   notes: string;
+  jurisdictionId: string | null;
+  jurisdictionType: string | null;
 };
 
 export type CityOnboardingResult = {
@@ -388,8 +407,27 @@ export type CityOnboardingResult = {
 
 export type CityOnboardingCheck = {
   id: string;
-  status: "ready" | "missing" | "partial" | "blocked";
+  status: "ready" | "missing" | "partial" | "blocked" | "review_required" | "waiting" | "prepared";
   detail: string;
+};
+
+export type CityActivationMilestone = {
+  id: "workspace" | "scope-and-boundary" | "thermal-evidence" | "full-study-release";
+  label: string;
+  status: "ready" | "waiting" | "background" | "review_required";
+  targetMinutes: number | null;
+  detail: string;
+};
+
+export type CityActivationSla = {
+  contractVersion: 1;
+  targetMinutes: 30;
+  scope: "interactive_city_workspace";
+  status: "activated" | "waiting_for_scope_or_boundary";
+  achieved: boolean;
+  milestones: CityActivationMilestone[];
+  excludedFromSla: string[];
+  promise: string;
 };
 
 export type CityCandidateEvidence = {
@@ -408,13 +446,15 @@ export type CityOnboardingContract = {
   ready: boolean;
   bundled: boolean;
   contractVersion: 1;
-  releaseStage: "bundled" | "validated_review" | "upload_first" | "blocked";
+  releaseStage: "bundled" | "validated_review" | "thermal_only" | "upload_first" | "blocked";
   readinessLabel: string;
-  evidenceScope: "coverage_constrained_review" | "full_study" | "upload_first";
+  evidenceScope: "coverage_constrained_review" | "candidate_review" | "full_study" | "thermal_only" | "upload_first";
+  activationSla: CityActivationSla;
   capabilities: {
     catalog: boolean;
     boundary: boolean;
     spectral: boolean;
+    actionReadiness: boolean;
     thermal: boolean;
   };
   candidateEvidence: CityCandidateEvidence[];

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -11,7 +12,7 @@ class CityProfile:
     name: str
     region: str = "Unknown"
     population: str = "Unknown"
-    baseline_temp_c: float = 32.0
+    baseline_temp_c: float | None = None
     canopy_coverage: str = "Unknown"
     planning_cost_multiplier: float = 1.0
     default_crs: str = "EPSG:4326"
@@ -20,6 +21,7 @@ class CityProfile:
     demo_notes: str = ""
     requires_uploaded_boundary: bool = False
     bundled: bool = False
+    onboarding: dict[str, object] | None = None
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
@@ -119,7 +121,11 @@ def _load_city_catalog() -> dict[str, CityProfile]:
             name=str(record.get("name", key.replace("-", " ").title())),
             region=str(record.get("region", "Unknown")),
             population=str(record.get("population", "Unknown")),
-            baseline_temp_c=float(record.get("baselineTempC", 32.0)),
+            baseline_temp_c=(
+                float(record["baselineTempC"])
+                if isinstance(record.get("baselineTempC"), (int, float))
+                else None
+            ),
             canopy_coverage=str(record.get("canopyCoverage", "Unknown")),
             planning_cost_multiplier=float(record.get("planningCostMultiplier", 1.0)),
             default_crs=str(record.get("defaultCrs", "EPSG:4326")),
@@ -128,6 +134,7 @@ def _load_city_catalog() -> dict[str, CityProfile]:
             demo_notes=str(record.get("description", "")),
             requires_uploaded_boundary=bool(record.get("requiresUploadedBoundary", True)),
             bundled=bool(record.get("bundled", False)),
+            onboarding=dict(record["onboarding"]) if isinstance(record.get("onboarding"), dict) else None,
         )
     return catalog or _FALLBACK_CITY_REGISTRY
 
@@ -146,15 +153,32 @@ def city_release_stage(city_id: str | None, repo_root: Path | None = None) -> st
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return "upload_first"
-    if not isinstance(manifest, dict) or manifest.get("reviewOnly") is not True:
+    if not isinstance(manifest, dict):
         return "upload_first"
     layers = manifest.get("layers")
+    if (
+        manifest.get("reviewOnly") is False
+        and isinstance(layers, dict)
+        and not layers
+        and isinstance(manifest.get("thermalMetadata"), str)
+    ):
+        # Lazy import avoids a module cycle: thermal promotion normalization
+        # depends on this catalog module, while release classification needs
+        # the complete checksum chain rather than filename inference.
+        from .thermal_promotion import validate_thermal_promotion
+
+        if validate_thermal_promotion(root, key).get("promotionEligible") is True:
+            return "thermal_only"
+    if manifest.get("reviewOnly") is not True:
+        return "upload_first"
     if isinstance(layers, dict) and any(
         isinstance(value, str) and (root / value).resolve().is_file()
         for value in layers.values()
     ):
         return "validated_review"
     return "upload_first"
+
+
 def _load_city_aliases() -> dict[str, str]:
     catalog_path = Path(__file__).resolve().parents[1] / "data" / "city_catalog.json"
     try:
@@ -260,9 +284,7 @@ def resolve_boundary_path(
     if boundary_path:
         candidate = Path(boundary_path).expanduser()
         if not candidate.is_absolute():
-            roots = [Path.cwd()]
-            if repo_root is not None:
-                roots.insert(0, repo_root)
+            roots = [repo_root] if repo_root is not None else [Path.cwd()]
             for root in roots:
                 resolved = (root / candidate).resolve()
                 accepted = _accept(resolved)
@@ -273,9 +295,10 @@ def resolve_boundary_path(
             return accepted
 
     profile = get_city_profile(city)
-    roots = [Path.cwd()]
-    if repo_root is not None:
-        roots.insert(0, repo_root)
+    # An explicit repository root is an isolation boundary. Falling back to
+    # the process cwd can leak a different checkout's registered artifacts
+    # into tests, workers, or multi-tenant validation.
+    roots = [repo_root] if repo_root is not None else [Path.cwd()]
     for candidate in profile.boundary_candidates:
         raw = Path(candidate)
         if raw.is_absolute():
@@ -288,6 +311,41 @@ def resolve_boundary_path(
             accepted = _accept(resolved)
             if accepted is not None:
                 return accepted
+    # Upload-first cities become discoverable only through a committed,
+    # checksum-bound registration marker. Merely placing a canonical-looking
+    # file in the package never activates it.
+    for root in roots:
+        registration_path = root / "data" / "cities" / profile.key / "metadata" / "boundary_registration.json"
+        try:
+            registration = json.loads(registration_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        expected_relative = f"data/cities/{profile.key}/boundary/municipal_boundary.geojson"
+        if not isinstance(registration, dict) or any((
+            registration.get("status") != "registered",
+            registration.get("cityId") != profile.key,
+            registration.get("canonicalArtifact") != expected_relative,
+        )):
+            continue
+        registered = root / expected_relative
+        expected_hash = registration.get("canonicalSha256")
+        if not registered.is_file() or not isinstance(expected_hash, str):
+            continue
+        if sha256(registered.read_bytes()).hexdigest() != expected_hash:
+            continue
+        promotion_relative = registration.get("promotionRecord")
+        promotion_hash = registration.get("promotionSha256")
+        if not isinstance(promotion_relative, str) or not isinstance(promotion_hash, str):
+            continue
+        promotion_path = (root / promotion_relative).resolve()
+        city_root = (root / "data" / "cities" / profile.key).resolve()
+        if not promotion_path.is_file() or city_root not in promotion_path.parents:
+            continue
+        if sha256(promotion_path.read_bytes()).hexdigest() != promotion_hash:
+            continue
+        accepted = _accept(registered.resolve())
+        if accepted is not None:
+            return accepted
     return None
 
 

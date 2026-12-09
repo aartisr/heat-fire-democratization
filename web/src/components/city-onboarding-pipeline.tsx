@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 
@@ -8,6 +7,7 @@ import type { CityOnboardingCheck } from "../lib/types";
 const STEP_COPY: Record<string, { title: string; description: string }> = {
   "city-profile": { title: "City identity", description: "Canonical name, identifier, and coordinate reference system." },
   "geographic-envelope": { title: "Geographic envelope", description: "The declared geographic extent is valid and usable." },
+  "jurisdiction-scope": { title: "Legal study scope", description: "The boundary is tied to one explicit legal or administrative geography." },
   boundary: { title: "Municipal boundary", description: "An authoritative city boundary is present and ready for orientation and clipping." },
   "evidence-package": { title: "Evidence package", description: "Registered inputs and artifacts pass the package contract." },
   "spectral-triad": { title: "Spectral triad", description: "Boundary, bottleneck, and cooling-access artifacts are present." },
@@ -18,21 +18,17 @@ const STEP_COPY: Record<string, { title: string; description: string }> = {
 function stepState(check: CityOnboardingCheck) {
   if (check.status === "ready") return { label: "Verified", className: "is-ready", symbol: "✓" };
   if (check.status === "blocked") return { label: "Blocked", className: "is-blocked", symbol: "!" };
-  return { label: check.status === "partial" ? "Needs work" : "Not supplied", className: "is-pending", symbol: "•" };
+  if (check.status === "prepared") return { label: "Prepared", className: "is-pending", symbol: "•" };
+  if (check.status === "review_required") return { label: "Review needed", className: "is-pending", symbol: "•" };
+  return { label: check.status === "partial" ? "Needs work" : check.status === "waiting" ? "Waiting" : "Not supplied", className: "is-pending", symbol: "•" };
 }
 
 export function CityOnboardingPipeline({ cityId }: { cityId: string }) {
-  const [verifiedAt, setVerifiedAt] = useState<Record<string, string>>({});
   const contractQuery = useQuery({
     queryKey: ["city-onboarding-contract", cityId],
     queryFn: () => getCityOnboardingContract(cityId),
     staleTime: 0,
   });
-
-  const verify = async (stepId: string) => {
-    await contractQuery.refetch();
-    setVerifiedAt((previous) => ({ ...previous, [stepId]: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) }));
-  };
 
   if (contractQuery.isLoading) return <div className="city-onboarding-pipeline"><p className="muted">Checking onboarding gates…</p></div>;
   if (contractQuery.isError || !contractQuery.data) return <div className="city-onboarding-pipeline"><p className="full-span-error">Could not load the onboarding contract. Retry after the API is available.</p></div>;
@@ -43,6 +39,21 @@ export function CityOnboardingPipeline({ cityId }: { cityId: string }) {
   const modeledException = contract.readinessLabel.toLowerCase().includes("modeled");
   const completedChecks = contract.checks.filter((check) => check.status === "ready").length;
   const progressPct = contract.ready ? 100 : Math.round((completedChecks / contract.checks.length) * 100);
+  const activation = contract.activationSla ?? {
+    contractVersion: 1 as const,
+    targetMinutes: 30 as const,
+    scope: "interactive_city_workspace" as const,
+    status: contract.capabilities.boundary ? "activated" as const : "waiting_for_scope_or_boundary" as const,
+    achieved: contract.capabilities.boundary,
+    milestones: [
+      { id: "workspace" as const, label: "City workspace", status: "ready" as const, targetMinutes: 2, detail: "City workspace available." },
+      { id: "scope-and-boundary" as const, label: "Scope and boundary map", status: contract.capabilities.boundary ? "ready" as const : "waiting" as const, targetMinutes: 20, detail: "Boundary workspace state." },
+      { id: "thermal-evidence" as const, label: "Thermal evidence", status: contract.capabilities.thermal ? "ready" as const : "background" as const, targetMinutes: null, detail: "Evidence progresses independently." },
+      { id: "full-study-release" as const, label: "Full study release", status: contract.ready ? "ready" as const : "review_required" as const, targetMinutes: null, detail: "Release review remains separate." },
+    ],
+    excludedFromSla: [],
+    promise: "Users can enter a city-scoped boundary workspace within 30 minutes when identity, legal scope, and a valid boundary are supplied.",
+  };
 
   return (
     <section className="city-onboarding-pipeline" aria-labelledby="onboarding-pipeline-title">
@@ -55,11 +66,24 @@ export function CityOnboardingPipeline({ cityId }: { cityId: string }) {
         <span className={`city-pipeline-status ${finalState}`}>{contract.readinessLabel}</span>
       </div>
       <div className="city-pipeline-progress-summary" aria-live="polite">
-        <div className="city-pipeline-progress-summary-topline"><strong>{progressPct}% complete</strong><span>{completedChecks} of {contract.checks.length} gates verified</span></div>
+        <div className={`city-pipeline-callout ${activation.achieved ? "is-ready" : ""}`}>
+          <strong>{activation.achieved ? "City workspace activated" : "Activate the city workspace first"}</strong>
+          <p>{activation.promise}</p>
+          <div className="quick-links" aria-label="City activation milestones">
+            {activation.milestones.map((milestone) => (
+              <div key={milestone.id} className={`city-activation-milestone is-${milestone.status}`}>
+                <span aria-hidden="true">{milestone.status === "ready" ? "✓" : milestone.status === "background" ? "↻" : "•"}</span>
+                <div><strong>{milestone.label}</strong><small>{milestone.status === "background" ? "Continues in background" : milestone.status === "review_required" ? "Independent review" : milestone.targetMinutes ? `Target: ${milestone.targetMinutes} min` : "Pending"}</small></div>
+              </div>
+            ))}
+          </div>
+          <p className="muted">The 30-minute target covers a usable city boundary workspace. Evidence acquisition and scientific release continue without blocking it.</p>
+        </div>
+        <div className="city-pipeline-progress-summary-topline"><strong>{completedChecks} of {contract.checks.length} gates verified</strong><button type="button" className="text-button" onClick={() => void contractQuery.refetch()} disabled={contractQuery.isFetching}>{contractQuery.isFetching ? "Refreshing…" : "Refresh checks"}</button></div>
         <div className="city-pipeline-progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progressPct} aria-label={`${contract.cityName} onboarding progress`}>
           <span style={{ width: `${progressPct}%` }} />
         </div>
-        <p className="muted">The percentage reflects verified evidence, not data that has merely been named or staged.</p>
+        <p className="muted">Progress reflects verified evidence, not files that have merely been named or staged.</p>
       </div>
       {contract.candidateEvidence.length > 0 ? (
         <div className="city-pipeline-callout city-pipeline-candidate-review">
@@ -102,12 +126,7 @@ export function CityOnboardingPipeline({ cityId }: { cityId: string }) {
                 </div>
                 <p className="muted">{copy.description}</p>
                 <p>{check.detail}</p>
-                <div className="city-pipeline-step-actions">
-                  <button type="button" className="button-link secondary" onClick={() => void verify(check.id)} disabled={contractQuery.isFetching}>
-                    {contractQuery.isFetching ? "Checking…" : "Verify step"}
-                  </button>
-                  {verifiedAt[check.id] ? <span className="muted">Last verified {verifiedAt[check.id]}</span> : <span className="muted">Server-checked on load</span>}
-                </div>
+                <span className="muted">Server-checked</span>
               </div>
             </li>
           );

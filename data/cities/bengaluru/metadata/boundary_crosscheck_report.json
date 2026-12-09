@@ -1,0 +1,86 @@
+{
+  "candidate": {
+    "artifact": "data/cities/bengaluru/sources/gba-boundary-september-2025.kml",
+    "featureCount": 1,
+    "receipt": "data/cities/bengaluru/metadata/source_receipts/gba-boundary-september-2025.json",
+    "repairApplied": true,
+    "repairs": [
+      {
+        "absoluteAreaDeltaKm2": 0.0,
+        "feature": 0,
+        "method": "shapely.make_valid polygonal extraction without simplification",
+        "repairedAreaKm2": 720.052505,
+        "resultGeometryType": "Polygon",
+        "sourceAreaKm2": 720.052505,
+        "sourceIssue": "Self-intersection[77.5412724957163 12.8442872574179]"
+      }
+    ],
+    "sha256": "db5a4ffa54f1bb491aa7505bbfcbb4c8d7eca5b2526b5f6477d705a8171eefc0",
+    "sourceId": "gba-boundary-september-2025",
+    "sourceTopologyValid": false
+  },
+  "candidateOnly": true,
+  "cityId": "bengaluru",
+  "comparedAt": "2026-12-08",
+  "interpretation": "Spatial agreement is review evidence only. It does not establish legal scope, license sufficiency, source authority, or promotion eligibility.",
+  "metrics": {
+    "candidateAreaKm2": 720.052505,
+    "candidateCoveredByReference": 0.999999873536,
+    "candidateInteriorRingAreaM2": 0,
+    "candidateInteriorRingCount": 0,
+    "candidateInteriorRingLengthKm": 0.0,
+    "candidateOnlyAreaKm2": 9.1e-05,
+    "geometryHausdorffDistanceMeters": 11186.503,
+    "intersectionAreaKm2": 720.052414,
+    "intersectionOverUnion": 0.999999873536,
+    "outerBoundaryHausdorffDistanceMeters": 0.0,
+    "referenceAreaKm2": 720.052414,
+    "referenceCoveredByCandidate": 1.0,
+    "referenceInteriorRingAreaM2": 90.802,
+    "referenceInteriorRingCount": 404,
+    "referenceInteriorRingLengthKm": 76.100704,
+    "referenceOnlyAreaKm2": 0.0,
+    "symmetricDifferenceAreaKm2": 9.1e-05
+  },
+  "promotionAllowed": false,
+  "reference": {
+    "artifact": "data/cities/bengaluru/sources/gba-five-corporations-september-2025.kml",
+    "featureCount": 5,
+    "receipt": "data/cities/bengaluru/metadata/source_receipts/gba-five-corporations-september-2025.json",
+    "repairApplied": true,
+    "repairs": [
+      {
+        "absoluteAreaDeltaKm2": 0.0,
+        "feature": 1,
+        "method": "shapely.make_valid polygonal extraction without simplification",
+        "repairedAreaKm2": 163.722381,
+        "resultGeometryType": "Polygon",
+        "sourceAreaKm2": 163.722381,
+        "sourceIssue": "Ring Self-intersection[77.5519557432599 12.9188855664601]"
+      },
+      {
+        "absoluteAreaDeltaKm2": 0.0,
+        "feature": 2,
+        "method": "shapely.make_valid polygonal extraction without simplification",
+        "repairedAreaKm2": 163.517437,
+        "resultGeometryType": "Polygon",
+        "sourceAreaKm2": 163.517437,
+        "sourceIssue": "Self-intersection[77.6776154072572 12.9139627274962]"
+      },
+      {
+        "absoluteAreaDeltaKm2": 0.0,
+        "feature": 3,
+        "method": "shapely.make_valid polygonal extraction without simplification",
+        "repairedAreaKm2": 155.573925,
+        "resultGeometryType": "Polygon",
+        "sourceAreaKm2": 155.573925,
+        "sourceIssue": "Ring Self-intersection[77.5519557432599 12.9188855664601]"
+      }
+    ],
+    "sha256": "e6805a12d137f1d16b3b0556ed5fcba70f57319205b03e65fc0023704198f5ab",
+    "sourceId": "gba-five-corporations-september-2025",
+    "sourceTopologyValid": false
+  },
+  "reviewDecision": "pending",
+  "schemaVersion": 1
+}

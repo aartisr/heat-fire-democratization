@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "cityId": "bengaluru",
+  "status": "scale_sensitive_review_required",
+  "sourceArray": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_lst_celsius.npy",
+  "runs": [
+    {
+      "report": "data/cities/bengaluru/metadata/componentwise_sensitivity_size80.json",
+      "maxAnalyzedDimension": 80,
+      "analyzedCellCount": 3350,
+      "lambda2": 0.0009579600943635882,
+      "cheegerConductance": 0.016215771688970596,
+      "fiedlerCutSize": 1917,
+      "reducedComponentCount": 1
+    },
+    {
+      "report": "data/cities/bengaluru/metadata/componentwise_graph_pilot.json",
+      "maxAnalyzedDimension": 120,
+      "analyzedCellCount": 7691,
+      "lambda2": 0.00041735367998646755,
+      "cheegerConductance": 0.01068808323775159,
+      "fiedlerCutSize": 4481,
+      "reducedComponentCount": 2
+    },
+    {
+      "report": "data/cities/bengaluru/metadata/componentwise_sensitivity_size160.json",
+      "maxAnalyzedDimension": 160,
+      "analyzedCellCount": 12136,
+      "lambda2": 0.00026507031023720746,
+      "cheegerConductance": 0.008526059654359002,
+      "fiedlerCutSize": 7082,
+      "reducedComponentCount": 3
+    }
+  ],
+  "conductanceMaxMinRatio": 1.9019069002971591,
+  "partitionPersistenceAssessed": false,
+  "outputsPromoted": false,
+  "interpretation": "Metric magnitude changes with conservative graph resolution. Spatial partition persistence requires a separate geometry-aligned comparison before release.",
+  "nextStep": "Compare aligned Fiedler partitions and Cheeger seams across scales; do not promote from metric similarity alone."
+}

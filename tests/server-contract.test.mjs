@@ -5,6 +5,7 @@ import http from "node:http";
 import { Readable } from "node:stream";
 
 import { createApp } from "../server.ts";
+import { MAX_INTERACTIVE_GRAPH_CELLS } from "../server/heatSinkAnalysis.ts";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/city_catalog.json", import.meta.url), "utf-8"));
 
@@ -110,6 +111,9 @@ describe("Node HTTP city contract", () => {
       const heatSink = await get(`/api/v1/heat-sink-analysis?cityId=${encodeURIComponent(city.id)}`);
       assert.equal(heatSink.response.statusCode, 200);
       assert.equal(heatSink.body.cityId, city.id);
+      if (heatSink.body.available) {
+        assert.ok(heatSink.body.summary.totalCells <= MAX_INTERACTIVE_GRAPH_CELLS);
+      }
 
       if (city.requiresUploadedBoundary) {
         if (city.id === "los-angeles") {
@@ -126,7 +130,8 @@ describe("Node HTTP city contract", () => {
           assert.match(String(map.body.truthMode?.caution ?? ""), /review|candidate|not promoted/i);
         } else {
           assert.deepEqual(map.body.heatZones, []);
-          assert.deepEqual(map.body.thermalSources, []);
+          assert.ok(Array.isArray(map.body.thermalSources));
+          assert.ok(map.body.thermalSources.every((source) => source.truthStatus === "observed"));
         }
       } else {
         assert.ok(map.body.boundaryGeojson?.features?.length > 0);
@@ -161,6 +166,27 @@ describe("Node HTTP city contract", () => {
         assert.equal(map.body.cityId, city.id);
       }
     }
+  });
+
+  it("serves a checksum-registered onboarding boundary without a manual artifact entry", async () => {
+    const map = await get("/api/v1/cities/bengaluru/map");
+    assert.equal(map.response.statusCode, 200);
+    assert.equal(map.body.cityId, "bengaluru");
+    assert.ok(map.body.boundaryGeojson?.features?.length > 0);
+    assert.deepEqual(map.body.heatZones, []);
+    assert.equal(map.body.thermalSources.length, 1);
+    assert.equal(map.body.thermalSources[0].truthStatus, "observed");
+    assert.equal(map.body.heatGeojson, null);
+    assert.equal(map.body.actionReadinessGeojson, null);
+    assert.ok(map.body.bounds);
+    assert.ok(map.body.bounds.minLng > 77 && map.body.bounds.maxLng < 78);
+    assert.ok(map.body.bounds.minLat > 12 && map.body.bounds.maxLat < 14);
+    assert.match(String(map.body.truthMode?.headline), /reviewed observed thermal evidence/i);
+
+    const cities = await get("/api/v1/cities");
+    const bengaluru = cities.body.cities.find((city) => city.id === "bengaluru");
+    assert.equal(bengaluru?.boundaryAvailable, true);
+    assert.equal(bengaluru?.status, "Research");
   });
 
   it("serves NYC from its registered package without falling back to Boston", async () => {
@@ -204,11 +230,81 @@ describe("Node HTTP city contract", () => {
       "city-profile",
       "geographic-envelope",
       "boundary",
+      "boundary-promotion",
       "evidence-package",
       "spectral-triad",
       "action-readiness",
       "thermal-metadata",
+      "thermal-acquisition-plan",
     ]);
+  });
+
+  it("applies the configured jurisdiction gate without city-specific route logic", async () => {
+    const before = await get("/api/v1/cities/bengaluru/onboarding-contract");
+    const scopeBefore = before.body.checks.find((check) => check.id === "jurisdiction-scope");
+    assert.equal(before.body.status, "upload_first");
+    assert.equal(scopeBefore?.status, "ready");
+    assert.equal(scopeBefore?.detail, "Study scope is explicitly set to Greater Bengaluru Area.");
+    assert.equal(before.body.checks.find((check) => check.id === "boundary-promotion")?.status, "ready");
+    assert.equal(before.body.checks.find((check) => check.id === "thermal-acquisition-plan")?.status, "review_required");
+    assert.deepEqual(before.body.onboardingGates, {
+      boundaryPromotion: true,
+      boundaryPromotionStatus: "approved",
+      thermalAcquisition: false,
+      thermalAcquisitionStatus: "processing_approved",
+    });
+    assert.equal(before.body.capabilities.thermal, true);
+    assert.equal(before.body.activationSla.achieved, true);
+    assert.equal(before.body.activationSla.targetMinutes, 30);
+    assert.equal(before.body.activationSla.scope, "interactive_city_workspace");
+    assert.equal(before.body.activationSla.milestones.at(-1).status, "review_required");
+    assert.equal(before.body.candidateEvidence.length, 0);
+
+    const inherited = await request("POST", "/api/v1/cities/onboard", {
+      cityId: "bengaluru",
+      name: "Bengaluru",
+      boundarySource: "upload",
+      boundary_geojson_text: JSON.stringify({
+        type: "Feature",
+        geometry: { type: "Polygon", coordinates: [[[77.5, 12.9], [77.6, 12.9], [77.6, 13], [77.5, 12.9]]] },
+        properties: {},
+      }),
+    });
+    assert.equal(inherited.response.statusCode, 201);
+
+    const invalid = await request("POST", "/api/v1/cities/onboard", {
+      cityId: "bengaluru",
+      name: "Bengaluru",
+      boundarySource: "upload",
+      jurisdictionId: "bengaluru-urban-district",
+      jurisdictionType: "district",
+      boundary_geojson_text: JSON.stringify({
+        type: "Feature",
+        geometry: { type: "Polygon", coordinates: [[[77.5, 12.9], [77.6, 12.9], [77.6, 13], [77.5, 12.9]]] },
+        properties: {},
+      }),
+    });
+    assert.equal(invalid.response.statusCode, 400);
+    assert.match(String(invalid.body.detail), /jurisdiction/i);
+
+    const valid = await request("POST", "/api/v1/cities/onboard", {
+      cityId: "bengaluru",
+      name: "Bengaluru",
+      boundarySource: "upload",
+      jurisdictionId: "greater-bengaluru-area",
+      jurisdictionType: "greater_bengaluru_area",
+      boundary_geojson_text: JSON.stringify({
+        type: "Feature",
+        geometry: { type: "Polygon", coordinates: [[[77.5, 12.9], [77.6, 12.9], [77.6, 13], [77.5, 12.9]]] },
+        properties: {},
+      }),
+    });
+    assert.equal(valid.response.statusCode, 201);
+    assert.equal(valid.body.city.status, "Research");
+    assert.equal(valid.body.city.baselineTempC, null);
+    const after = await get("/api/v1/cities/bengaluru/onboarding-contract");
+    assert.equal(after.body.checks.find((check) => check.id === "jurisdiction-scope")?.status, "ready");
+    assert.equal(after.body.status, "upload_first");
   });
 
   it("keys mitigation baselines by city and reports missing evidence explicitly", async () => {

@@ -36,6 +36,81 @@ def test_unknown_city_is_also_upload_first_and_never_inherits_boston():
     assert report["capabilities"]["thermal"] is False
 
 
+def test_bengaluru_exposes_thermal_only_without_claiming_full_study_readiness():
+    report = validate_city_onboarding(ROOT, "bangalore")
+    assert report["cityId"] == "bengaluru"
+    assert report["cityName"] == "Bengaluru"
+    assert report["status"] == "upload_first"
+    assert report["releaseStage"] == "thermal_only"
+    assert report["evidenceScope"] == "thermal_only"
+    assert report["readinessLabel"] == "Thermal evidence available"
+    assert report["activationSla"]["achieved"] is True
+    assert report["activationSla"]["targetMinutes"] == 30
+    assert report["activationSla"]["milestones"][3]["status"] == "review_required"
+    assert report["bundled"] is False
+    assert report["capabilities"] == {
+        "catalog": True,
+        "boundary": True,
+        "spectral": False,
+        "actionReadiness": False,
+        "thermal": True,
+    }
+    assert report["errors"] == []
+    scope_check = next(check for check in report["checks"] if check["id"] == "jurisdiction-scope")
+    assert scope_check == {
+        "id": "jurisdiction-scope",
+        "status": "ready",
+        "detail": "Study scope is explicitly set to Greater Bengaluru Area.",
+    }
+    checks = {check["id"]: check for check in report["checks"]}
+    assert checks["boundary-promotion"]["status"] == "ready"
+    assert checks["thermal-acquisition-plan"]["status"] == "review_required"
+    assert report["onboardingGates"] == {
+        "boundaryPromotion": True,
+        "boundaryPromotionStatus": "approved",
+        "thermalAcquisition": False,
+        "thermalAcquisitionStatus": "processing_approved",
+        "independentSensorSelection": True,
+        "independentSensorComparison": True,
+        "independentSensorReview": False,
+        "independentSensorReviewStatus": "review_required",
+        "independentSensorReviewPacket": True,
+        "scopedSpectralPreflight": True,
+        "scopedSpectralPreflightStatus": "blocked_preconditions",
+    }
+    assert checks["independent-sensor-selection"]["status"] == "prepared"
+    assert checks["independent-sensor-comparison"]["status"] == "review_required"
+    assert checks["independent-sensor-review"]["status"] == "review_required"
+    assert checks["independent-sensor-review-packet"]["status"] == "ready"
+    assert checks["scoped-spectral-preflight"]["status"] == "prepared"
+    assert report["candidateEvidence"] == []
+
+    payload = city_map_payload("bengaluru-india")
+    assert payload["cityId"] == "bengaluru"
+    assert payload["boundaryGeojson"] is not None
+    assert payload["heatGeojson"] is None
+    assert payload["accessGeojson"] is None
+    assert len(payload["thermalSources"]) == 1
+    assert payload["thermalSources"][0]["truthStatus"] == "observed"
+    assert payload["thermalSources"][0]["citywide"] is False
+
+
+def test_generic_runtime_jurisdiction_selection_satisfies_only_its_own_gate():
+    report = validate_city_onboarding(ROOT, "bengaluru", {
+        "jurisdictionId": "bengaluru-east",
+        "jurisdictionType": "city_corporation",
+    })
+    scope_check = next(check for check in report["checks"] if check["id"] == "jurisdiction-scope")
+    assert scope_check == {
+        "id": "jurisdiction-scope",
+        "status": "ready",
+        "detail": "Study scope is explicitly set to Bengaluru East City Corporation.",
+    }
+    assert report["status"] == "upload_first"
+    assert report["capabilities"]["boundary"] is False
+    assert report["capabilities"]["thermal"] is False
+
+
 def test_houston_promotes_citywide_surface_with_explicit_modeled_exception():
     report = validate_city_onboarding(ROOT, "houston")
     assert report["cityId"] == "houston"

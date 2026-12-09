@@ -7,6 +7,10 @@ import json
 from pathlib import Path
 
 from core.cities import list_city_profiles, normalize_city_key
+from core.city_jurisdiction import jurisdiction_contract
+from core.city_source_research import validate_source_research
+from core.boundary_promotion import validate_boundary_promotion
+from core.thermal_acquisition_plan import validate_thermal_acquisition_plan
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,6 +33,18 @@ def main() -> int:
         for alias in record.get("aliases", []):
             if normalize_city_key(alias) != record["id"]:
                 raise SystemExit(f"alias {alias!r} does not normalize to {record['id']!r}")
+        jurisdiction = jurisdiction_contract(ROOT, str(record["id"]))
+        if jurisdiction is not None and jurisdiction["status"] == "blocked":
+            raise SystemExit(f"invalid jurisdiction contract for {record['id']}: {jurisdiction['detail']}")
+        source_research = validate_source_research(ROOT, str(record["id"]))
+        if source_research["status"] == "blocked":
+            raise SystemExit(f"invalid source-research ledger for {record['id']}: {source_research['errors']}")
+        boundary_promotion = validate_boundary_promotion(ROOT, str(record["id"]))
+        if not boundary_promotion["contractValid"]:
+            raise SystemExit(f"invalid boundary-promotion record for {record['id']}: {boundary_promotion['errors']}")
+        thermal_plan = validate_thermal_acquisition_plan(ROOT, str(record["id"]))
+        if not thermal_plan["contractValid"]:
+            raise SystemExit(f"invalid thermal-acquisition plan for {record['id']}: {thermal_plan['errors']}")
     print(f"Validated {len(ids)} canonical cities and {len(aliases)} aliases.")
     return 0
 

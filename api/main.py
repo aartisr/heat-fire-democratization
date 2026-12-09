@@ -62,7 +62,7 @@ from core.city_strategies import (
     exhaustive_estimate_summary,
     normalize_planning_mode,
 )
-from core.cities import city_onboarding_summary, city_release_stage, get_city_profile, is_bundled_city, list_city_profiles, normalize_city_key
+from core.cities import city_onboarding_summary, city_release_stage, get_city_profile, is_bundled_city, list_city_profiles, normalize_city_key, resolve_boundary_path, validate_boundary_bounds
 from core.percolation import percolation_scan
 from core.graph import build_weighted_grid
 from core.pipeline import _preprocess, _sink_nodes
@@ -169,10 +169,13 @@ class CityProfileResponse(BaseModel):
     bundled: bool = False
     releaseStage: str = "upload_first"
     reviewCandidateAvailable: bool = False
-    baselineTempC: float
+    boundaryAvailable: bool = False
+    baselineTempC: float | None
     canopyCoverage: str
     planningCostMultiplier: float
     description: str
+    onboarding: dict[str, object] | None = None
+    expectedBounds: tuple[float, float, float, float] | None = None
 
 
 class AddressAdviceLayerResponse(BaseModel):
@@ -793,6 +796,7 @@ def _profile_to_city_response(profile_dict: dict[str, object]) -> dict[str, obje
     demo_notes = str(profile_dict.get("demo_notes", ""))
     bundled = is_bundled_city(key)
     release_stage = city_release_stage(key)
+    boundary_available = resolve_boundary_path(key, repo_root=_repo_root()) is not None
     return {
         "id": key,
         "name": name,
@@ -802,10 +806,17 @@ def _profile_to_city_response(profile_dict: dict[str, object]) -> dict[str, obje
         "bundled": bundled,
         "releaseStage": release_stage,
         "reviewCandidateAvailable": release_stage == "validated_review",
-        "baselineTempC": float(profile_dict.get("baseline_temp_c", 32.0) or 32.0),
+        "boundaryAvailable": boundary_available,
+        "baselineTempC": (
+            float(profile_dict["baseline_temp_c"])
+            if isinstance(profile_dict.get("baseline_temp_c"), (int, float))
+            else None
+        ),
         "canopyCoverage": str(profile_dict.get("canopy_coverage", "Unknown")),
         "planningCostMultiplier": float(profile_dict.get("planning_cost_multiplier", 1.0) or 1.0),
         "description": demo_notes or (f"{name} is bundled for immediate study." if bundled else f"{name} ready for onboarding."),
+        "onboarding": profile_dict.get("onboarding") if isinstance(profile_dict.get("onboarding"), dict) else None,
+        "expectedBounds": profile_dict.get("expected_bounds"),
     }
 
 
@@ -2067,16 +2078,19 @@ def _planning_readiness(city_id: str) -> dict[str, object]:
             ),
         },
     ]
+    release_stage = city_release_stage(city_key)
     narrative = (
         f"{city_name} is available as a bundled study city with real local layers and a guided analysis workflow."
         if bundled
+        else f"{city_name} has reviewed thermal evidence available; spectral, priority, and scenario capabilities remain unreleased."
+        if release_stage == "thermal_only"
         else f"{city_name} is available as an upload-first city and its readiness now reflects whether a real boundary and downstream layers have actually been added."
     )
     return {
         "cityId": city_key,
         "cityName": city_name,
         "bundled": bundled,
-        "readinessLabel": experience.readiness_label if bundled or city_release_stage(city_key) == "validated_review" else "Upload-first city",
+        "readinessLabel": "Thermal evidence available" if release_stage == "thermal_only" else experience.readiness_label if bundled or release_stage == "validated_review" else "Upload-first city",
         "narrative": narrative,
         "checks": checks,
     }
@@ -2211,7 +2225,7 @@ def _sanitize_filename(value: str | None) -> str:
     return safe or "uploaded-boundary"
 
 
-def _persist_uploaded_boundary(file_name: str | None, geojson_text: str | None) -> Path:
+def _persist_uploaded_boundary(city_id: str, file_name: str | None, geojson_text: str | None) -> Path:
     if not geojson_text or not geojson_text.strip():
         raise HTTPException(status_code=400, detail="Upload boundary requires GeoJSON content.")
     if len(geojson_text.encode("utf-8")) > 8_000_000:
@@ -2230,6 +2244,21 @@ def _persist_uploaded_boundary(file_name: str | None, geojson_text: str | None) 
         raise HTTPException(status_code=400, detail="Uploaded boundary must contain between 1 and 100,000 features.")
     if any(not isinstance(feature, dict) or not isinstance(feature.get("geometry"), dict) for feature in features):
         raise HTTPException(status_code=400, detail="Every uploaded boundary feature must include a GeoJSON geometry.")
+    allowed_geometry_types = {"Polygon", "MultiPolygon"}
+    invalid_geometry = next(
+        (
+            feature.get("geometry", {}).get("type")
+            for feature in features
+            if feature.get("geometry", {}).get("type") not in allowed_geometry_types
+        ),
+        None,
+    )
+    if invalid_geometry is not None:
+        raise HTTPException(status_code=400, detail="Boundary features must use Polygon or MultiPolygon geometry.")
+    try:
+        validate_boundary_bounds(city_id, payload)
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     uploads_dir = _runtime_data_path("uploads")
     suffix = Path(file_name or "").suffix.lower()
     if suffix not in {".geojson", ".json"}:
@@ -3409,14 +3438,17 @@ def _enqueue_run_execution_job(run_id: str, city_id: str, scenario: str) -> str:
 
 
 class CityOnboardingRequest(BaseModel):
+    city_id: str | None = Field(default=None, alias="cityId")
     name: str = Field(default="Custom City")
     region: str = Field(default="Unknown")
     population: str = Field(default="Unknown")
-    boundary_source: str = Field(default="demo", alias="boundarySource")
+    boundary_source: str = Field(default="upload", alias="boundarySource")
     boundary_path: str | None = Field(default=None, alias="boundaryPath")
     boundary_file_name: str | None = Field(default=None, alias="boundaryFileName")
     boundary_geojson_text: str | None = Field(default=None, alias="boundaryGeojsonText")
     notes: str = Field(default="", alias="notes")
+    jurisdiction_id: str | None = Field(default=None, alias="jurisdictionId")
+    jurisdiction_type: str | None = Field(default=None, alias="jurisdictionType")
 
 
 app.include_router(
@@ -4101,41 +4133,59 @@ async def onboard_city(request: CityOnboardingRequest, http_request: Request):
         minimum_role="editor",
         workspace_id=_workspace_id_from_request(http_request),
     )
+    city_key = normalize_city_key(request.city_id or request.name)
+    profile = get_city_profile(city_key)
+    if request.boundary_source not in {"upload", "catalog"}:
+        raise HTTPException(status_code=400, detail="Boundary source must be an uploaded GeoJSON or a registered catalog boundary.")
+    if request.boundary_source == "catalog" and not profile.boundary_candidates:
+        raise HTTPException(status_code=400, detail="This city has no registered catalog boundary; upload a validated GeoJSON boundary instead.")
+    onboarding = profile.onboarding or {}
+    options = onboarding.get("jurisdictionOptions", []) if isinstance(onboarding.get("jurisdictionOptions"), list) else []
+    option = next((item for item in options if isinstance(item, dict) and item.get("id") == request.jurisdiction_id), None)
+    if onboarding.get("jurisdictionRequired") is True:
+        if option is None or option.get("type") != request.jurisdiction_type:
+            raise HTTPException(status_code=400, detail="Choose a valid legal study jurisdiction before uploading its boundary.")
+
     boundary_path = request.boundary_path
     if request.boundary_source == "upload":
-        upload_path = _persist_uploaded_boundary(request.boundary_file_name, request.boundary_geojson_text)
+        upload_path = _persist_uploaded_boundary(city_key, request.boundary_file_name, request.boundary_geojson_text)
         boundary_path = str(upload_path)
     elif boundary_path is not None:
         boundary_path, _ = _verify_city_path(boundary_path)
-    summary = city_onboarding_summary(request.name, boundary_path, repo_root=_repo_root())
+    summary = city_onboarding_summary(city_key, boundary_path, repo_root=_repo_root())
     city = summary["city"]
     if isinstance(city, dict):
-        if request.boundary_source != "demo" and not summary["boundary_available"]:
+        if not summary["boundary_available"]:
             raise HTTPException(
                 status_code=400,
                 detail="Boundary source requires a valid boundary file, but no resolvable GeoJSON was found.",
             )
         city_profile = {
-            "id": str(city.get("key", request.name.lower().replace(" ", "-"))),
+            "id": city_key,
             "name": request.name.strip() or city.get("name", "Custom City"),
             "region": request.region.strip() or "Custom",
             "population": request.population.strip() or "Unknown",
-            "status": "Ready" if summary["boundary_available"] else "Needs boundary",
-            "baselineTempC": 32.5,
+            "status": "Ready" if is_bundled_city(city_key) else "Research" if summary["boundary_available"] else "Needs boundary",
+            "bundled": is_bundled_city(city_key),
+            "releaseStage": city_release_stage(city_key),
+            "baselineTempC": city.get("baseline_temp_c"),
             "canopyCoverage": "Unknown",
             "planningCostMultiplier": float(city.get("planning_cost_multiplier", 1.0) or 1.0),
             "description": request.notes.strip() or city.get("demo_notes", "Onboarded through the TanStack city wizard."),
             "boundaryPath": summary.get("boundary_path"),
             "boundaryAvailable": bool(summary.get("boundary_available")),
             "boundarySource": request.boundary_source,
-            "thermalInputsRegistered": request.boundary_source == "catalog",
-            "artifactBundleRegistered": request.boundary_source == "catalog",
-            "bottleneckOverlayRegistered": request.boundary_source == "catalog",
-            "coolingOverlayRegistered": request.boundary_source == "catalog",
+            "thermalInputsRegistered": False,
+            "artifactBundleRegistered": False,
+            "bottleneckOverlayRegistered": False,
+            "coolingOverlayRegistered": False,
             "thermalInputsPath": None,
             "artifactBundlePath": None,
             "bottleneckOverlayPath": None,
             "coolingOverlayPath": None,
+            "jurisdictionId": request.jurisdiction_id,
+            "jurisdictionType": request.jurisdiction_type,
+            "onboarding": onboarding or None,
         }
         with _RUNTIME_STATE_LOCK:
             _CITY_STORE[str(city_profile["id"])] = city_profile

@@ -1,0 +1,87 @@
+{
+  "blockingReasons": [],
+  "candidates": [
+    {
+      "adapter": "landsat_c2_l2_st",
+      "id": "landsat-c2-l2-st",
+      "limitations": [
+        "Land-surface temperature is not near-surface air temperature or personal exposure.",
+        "Reported scene cloud cover is only a discovery hint; QA-valid coverage inside the study boundary governs ranking."
+      ],
+      "outputsPromoted": false,
+      "product": "Landsat Collection 2 Level-2 Surface Temperature",
+      "provider": "U.S. Geological Survey Earth Resources Observation and Science Center",
+      "qualityMaskRule": "Apply documented QA_PIXEL and QA_RADSAT exclusions before boundary-coverage diagnostics.",
+      "requiredAssets": [
+        "ST_B10",
+        "QA_PIXEL",
+        "QA_RADSAT"
+      ],
+      "role": "primary",
+      "sourceUnits": "kelvin",
+      "sourceUrl": "https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature",
+      "targetUnits": "degrees Celsius"
+    },
+    {
+      "adapter": "ecostress_l2t_lste_v002",
+      "id": "ecostress-l2t-lste-v002",
+      "limitations": [
+        "Instantaneous land-surface temperature is not near-surface air temperature or personal exposure.",
+        "Different overpass times and resolutions must remain explicit if compared with Landsat."
+      ],
+      "outputsPromoted": false,
+      "product": "ECOSTRESS ECO_L2T_LSTE.002",
+      "provider": "NASA Jet Propulsion Laboratory / NASA Earthdata",
+      "qualityMaskRule": "Require mandatory good-quality QC and exclude cloud and water before boundary-coverage diagnostics.",
+      "requiredAssets": [
+        "LST",
+        "QC",
+        "cloud",
+        "water"
+      ],
+      "role": "secondary",
+      "sourceUnits": "kelvin",
+      "sourceUrl": "https://ecostress.jpl.nasa.gov/data/",
+      "targetUnits": "degrees Celsius"
+    }
+  ],
+  "cityId": "bengaluru",
+  "discoveryPolicy": {
+    "autoPromoteScenes": false,
+    "dateWindow": {
+      "end": "2026-05-31",
+      "start": "2026-03-01"
+    },
+    "dateWindowReview": {
+      "decision": "approved",
+      "evidence": "Project owner approved the Bengaluru March-May 2026 pre-monsoon discovery window on 2026-12-08. Local-season basis: India Meteorological Department Bengaluru 1991-2020 climatology lists mean daily maxima of 33.4 C in March, 34.1 C in April, and 33.1 C in May (https://mausam.imd.gov.in/bengaluru/mcdata/Extremes.pdf). This is an inventory window only; QA-valid boundary coverage remains the selection criterion.",
+      "reviewedAt": "2026-12-08",
+      "reviewer": "project-owner"
+    },
+    "localSeasonPolicy": "Document the locally relevant comparison window before querying; do not infer a heat season from another city.",
+    "preserveRejectedCandidates": true,
+    "rankBy": "qa_valid_boundary_coverage_then_recency",
+    "reportedCloudCoverIsSelectionProof": false
+  },
+  "nextStep": "Process the approved top-ranked Landsat scene as a non-promoted candidate, validate units, range, coverage, and provenance, then obtain a separate evidence-promotion decision.",
+  "outputsPromoted": false,
+  "processingReview": {
+    "decision": "approved",
+    "evidence": "Project owner authorized the next onboarding stages. The checksum-bound Bengaluru QA report evaluated nine accessible Landsat scenes inside the canonical boundary with both QA_PIXEL and QA_RADSAT exclusions and ranked LC08_L2SP_144051_20260401_02_T1 first with 0.9999088645966533 QA-valid boundary coverage. Approval permits non-promoted candidate processing only; it does not promote a thermal surface or heat claim.",
+    "reviewedAt": "2026-12-08",
+    "reviewer": "project-owner",
+    "sceneQaSha256": "6ef3031235ab05a24d0d979ba9eead379c75d54038a0a91332fe9c58292243c6",
+    "selectedSceneId": "LC08_L2SP_144051_20260401_02_T1"
+  },
+  "sceneQa": {
+    "path": "data/cities/bengaluru/thermal/qa/landsat_boundary_qa.json",
+    "sha256": "6ef3031235ab05a24d0d979ba9eead379c75d54038a0a91332fe9c58292243c6"
+  },
+  "sceneInventory": {
+    "path": "data/cities/bengaluru/thermal/scene_inventory.json",
+    "sha256": "c4fcec9114e6d2a7deee548e37fa5169d5bcc031b23ca9c5b2ed695087af8d56"
+  },
+  "schemaVersion": 1,
+  "status": "processing_approved",
+  "truthStatus": "planned_not_observed"
+}

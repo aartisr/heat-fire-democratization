@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "cityId": "bengaluru",
+  "status": "review_packet_ready",
+  "truthStatus": "review_aid_not_released_evidence",
+  "reviewDossier": "data/cities/bengaluru/metadata/independent_sensor_review.json",
+  "reviewDossierSha256": "fcd8d2b5ea3d6eabfc44b5d580a1954323717f970881b7bd1fb8a26909dda28e",
+  "dossierStatus": "review_required",
+  "comparisonReport": "data/cities/bengaluru/metadata/independent_sensor_comparison.json",
+  "boundary": "data/cities/bengaluru/boundary/municipal_boundary.geojson",
+  "weatherContextReceipt": "data/cities/bengaluru/thermal/provider_responses/nasa-power-20260324-20260407_receipt.json",
+  "automatedFindings": [
+    {
+      "independentCapturedAt": "2026-03-27T06:20:07.846Z",
+      "nearestReferenceCapturedAt": "2026-03-24T05:10:48.035789Z",
+      "absoluteTimeDifferenceHours": 73.156,
+      "boundaryCentroidLongitude": 77.602432,
+      "independentLocalSolarHour": 11.509,
+      "independentDaypart": "late_morning",
+      "referenceLocalSolarHour": 10.353,
+      "referenceDaypart": "late_morning",
+      "localSolarTimeSeparationHours": 1.156,
+      "boundaryCoverageFraction": 0.9544598680593733,
+      "sourceTileValidFractionMin": 0.5207091446272386,
+      "sourceTileValidFractionMax": 0.9500850882444815,
+      "alignedValidPixelCount": 762374,
+      "spatialCorrelation": 0.8286140387308495,
+      "hotspotJaccard": 0.516039141665011,
+      "rawMeanOffsetC": 2.602274957105597,
+      "independentWeatherContext": {
+        "T2M": 36.5,
+        "ALLSKY_SFC_SW_DWN": 1029.62,
+        "CLOUD_AMT": 0.14,
+        "PRECTOTCORR": 0.0
+      },
+      "referenceWeatherContext": {
+        "T2M": 32.19,
+        "ALLSKY_SFC_SW_DWN": 896.85,
+        "CLOUD_AMT": 0.84,
+        "PRECTOTCORR": 0.0
+      },
+      "requiresDisagreementInvestigation": false,
+      "automatedInterpretation": "Spatial anomalies and relative hotspots meet the diagnostic agreement markers; accountable review is still required."
+    },
+    {
+      "independentCapturedAt": "2026-04-07T12:26:24.222Z",
+      "nearestReferenceCapturedAt": "2026-04-01T05:10:29.665872Z",
+      "absoluteTimeDifferenceHours": 151.265,
+      "boundaryCentroidLongitude": 77.602432,
+      "independentLocalSolarHour": 17.613,
+      "independentDaypart": "late_afternoon",
+      "referenceLocalSolarHour": 10.348,
+      "referenceDaypart": "late_morning",
+      "localSolarTimeSeparationHours": 7.265,
+      "boundaryCoverageFraction": 0.9497663551401869,
+      "sourceTileValidFractionMin": 0.8960532395356101,
+      "sourceTileValidFractionMax": 0.9021932593190337,
+      "alignedValidPixelCount": 758733,
+      "spatialCorrelation": 0.37115105274047444,
+      "hotspotJaccard": 0.15191318163375966,
+      "rawMeanOffsetC": -7.294895492301963,
+      "independentWeatherContext": {
+        "T2M": 33.15,
+        "ALLSKY_SFC_SW_DWN": 76.78,
+        "CLOUD_AMT": 1.39,
+        "PRECTOTCORR": 0.0
+      },
+      "referenceWeatherContext": {
+        "T2M": 32.66,
+        "ALLSKY_SFC_SW_DWN": 981.67,
+        "CLOUD_AMT": 1.09,
+        "PRECTOTCORR": 0.0
+      },
+      "requiresDisagreementInvestigation": true,
+      "automatedInterpretation": "Spatial agreement is weak or hotspot overlap is low; acquisition time, QA distribution, weather context, and sensor response must be investigated before any release decision."
+    }
+  ],
+  "reviewGates": [
+    {
+      "id": "technical_sensor_and_qa",
+      "decision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "evidence": null,
+      "guidance": "Confirm product identity, QA masks, boundary coverage, spatial alignment, and that reported disagreement remains visible."
+    },
+    {
+      "id": "local_climate_interpretation",
+      "decision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "evidence": null,
+      "guidance": "Assess acquisition time, radiation and weather context, seasonality, sensor response, and locally meaningful omissions."
+    },
+    {
+      "id": "release_scope_and_limitations",
+      "decision": "pending",
+      "reviewer": null,
+      "reviewedAt": null,
+      "evidence": null,
+      "guidance": "Approve or reject the exact public claims, scope, labels, and limitations; do not infer automatic fusion, correction, or promotion."
+    }
+  ],
+  "limitations": [
+    "Acquisitions differ in date, local time, sensor response, and spatial resolution.",
+    "Temperature offsets are reported but never applied as automatic corrections.",
+    "Hotspots are relative within each aligned acquisition, not fixed hazard thresholds.",
+    "This report requires technical and local/domain review and cannot release spectral, priority, action, or scenario layers.",
+    "Local solar time is longitude-derived context, not a substitute for weather or field observations.",
+    "Automated agreement markers organize review; they are not scientific acceptance thresholds."
+  ],
+  "outputsPromoted": false,
+  "nextStep": "Assign accountable reviewers and record each final decision against the checksum-current dossier.",
+  "markdown": "data/cities/bengaluru/metadata/independent_sensor_review_packet.md",
+  "markdownSha256": "3d216f14fbfe24c2cadea9ab3a1550051bef39fd85b39c3d4eccdfc28ed0f9c8"
+}

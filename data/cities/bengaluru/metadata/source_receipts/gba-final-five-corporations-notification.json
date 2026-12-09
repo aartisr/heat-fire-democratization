@@ -1,0 +1,21 @@
+{
+  "acquisitionMethod": "Internet Archive replay of the exact original OpenCity upload captured 2026-01-20",
+  "archiveCdxDigest": "VAJEB3OKZEWLXTRP4DBUTV4NFLHIMOEQ",
+  "archiveReplayUrl": "https://web.archive.org/web/20260120000411id_/https://data.opencity.in/dataset/3faa72e4-688f-4896-bfbb-0ee5a848bbd6/resource/010057fd-0ece-4354-b423-e804a1d8bf66/download/9aa1c130-3247-4e79-ab2a-b64176ce9d8a.pdf",
+  "archiveTimestamp": "20260120000411",
+  "artifact": "data/cities/bengaluru/sources/gba-final-five-corporations-notification.pdf",
+  "bytes": 1172467,
+  "cityId": "bengaluru",
+  "immutable": true,
+  "mediaType": "application/pdf",
+  "promotionStatus": "quarantined",
+  "publisher": "Government of Karnataka, via OpenCity Urban Data Portal",
+  "retrievedAt": "2026-12-08",
+  "reuseEvidenceUrl": "https://data.opencity.in/dataset/greater-bengaluru-authority-corporations-delimitation-2025/resource/010057fd-0ece-4354-b423-e804a1d8bf66",
+  "reuseTerms": "Other (Public Domain), as published in OpenCity resource metadata",
+  "schemaVersion": 1,
+  "sha256": "86112840e52e3197123096d102e7e71073dfa153cc627ae9fb1648cb1805212d",
+  "sourceId": "gba-final-five-corporations-notification",
+  "sourceRole": "jurisdiction_notification",
+  "sourceUrl": "https://data.opencity.in/dataset/3faa72e4-688f-4896-bfbb-0ee5a848bbd6/resource/010057fd-0ece-4354-b423-e804a1d8bf66/download/9aa1c130-3247-4e79-ab2a-b64176ce9d8a.pdf"
+}

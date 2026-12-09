@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "cityId": "bengaluru",
+  "status": "blockers_resolved_awaiting_spectral_release_review",
+  "truthStatus": "scoped_spectral_preflight_machine_validated",
+  "machineChecks": {
+    "overlayCandidatesValid": true,
+    "geometryPersistencePassed": true,
+    "scaleSensitivityPreservedForReview": true,
+    "independentReviewPacketCurrent": true,
+    "independentSensorReviewComplete": true
+  },
+  "featureCounts": {
+    "heatmap": 7691,
+    "cooling": 7691,
+    "cheeger": 376,
+    "action": 7691
+  },
+  "artifacts": [
+    {
+      "path": "data/cities/bengaluru/boundary/municipal_boundary.geojson",
+      "sha256": "62837c5ddd2932062198309c956fb2d0779ee1dfc44a3075503b683fd84372e3"
+    },
+    {
+      "path": "data/cities/bengaluru/metadata/componentwise_graph_sensitivity.json",
+      "sha256": "ade07d8d03047a86df63ccc3355615155fc5c202e80b904ff511354e36973b66"
+    },
+    {
+      "path": "data/cities/bengaluru/metadata/componentwise_partition_persistence.json",
+      "sha256": "afbcab0f904e7f626a451713acbea7089b0d4d71d149498bed16ba6b087b12b7"
+    },
+    {
+      "path": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/action_readiness_candidate.geojson",
+      "sha256": "2488d4057d4ce260efcd96a03ac159a4d5dfc5ac0cf7b81e52f8138369922547"
+    },
+    {
+      "path": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/cheeger_candidate.geojson",
+      "sha256": "d30b7e33ee1c71fc8cda5772d78a924bbe6a50dd7975707ff00d0ff0c8bcb23f"
+    },
+    {
+      "path": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/cooling_candidate.geojson",
+      "sha256": "de01c5e62467c3fc6b1b32417309eaf2df73839e21b1d8e3ac20b4409e946911"
+    },
+    {
+      "path": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/fiedler_partition_candidate.geojson",
+      "sha256": "c01b803f4480180f3aa02311299dd05dcb40d4b7245fe3d0f284bed760fcff64"
+    },
+    {
+      "path": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/heatmap_candidate.geojson",
+      "sha256": "db458d5dc0c8c60d6c37d7b7e31fffdfc7521fd803dadfaa545d952c0451dabc"
+    },
+    {
+      "path": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/overlay_candidate_metadata.json",
+      "sha256": "090fad2b781c4b9dc9760db709e846bc33380a4936a79a973f8df6ed5e636e12"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "independent_sensor_review",
+      "detail": "Complete the three accountable independent-sensor decisions against the checksum-current packet.",
+      "status": "✅ RESOLVED",
+      "resolvedAt": "2026-12-08T20:59:26.459Z"
+    },
+    {
+      "id": "scale_sensitivity_interpretation",
+      "detail": "A technical reviewer must accept or reject the observed resolution sensitivity without converting component metrics into citywide claims.",
+      "status": "pending"
+    },
+    {
+      "id": "scoped_spectral_release_review",
+      "detail": "A separate explicit review must approve the candidate layer scope, labels, limitations, and rollback boundary before publication.",
+      "status": "pending"
+    }
+  ],
+  "errors": [],
+  "outputsPromoted": false,
+  "releaseEligible": false,
+  "nextStep": "1. Scale sensitivity interpretation review (component-wise analysis preserved). 2. Scoped spectral release review (layer scope, limitations, rollback approval). 3. Create separate scoped release transaction; do not edit active map_layers.json."
+}

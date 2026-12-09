@@ -1,0 +1,53 @@
+{
+  "boundaryArtifact": "data/cities/bengaluru/boundary/municipal_boundary.geojson",
+  "boundarySha256": "62837c5ddd2932062198309c956fb2d0779ee1dfc44a3075503b683fd84372e3",
+  "cityId": "bengaluru",
+  "dateWindow": {
+    "end": "2026-05-31",
+    "start": "2026-03-01"
+  },
+  "outputsPromoted": false,
+  "rankingPolicy": "qa_valid_boundary_coverage_then_recency",
+  "requests": [
+    {
+      "adapter": "landsat_c2_l2_st",
+      "candidateId": "landsat-c2-l2-st",
+      "request": {
+        "body": {
+          "bbox": [
+            77.4600506989484,
+            12.8336251406244,
+            77.7843613442316,
+            13.1426598294128
+          ],
+          "collections": [
+            "landsat-c2l2-st"
+          ],
+          "datetime": "2026-03-01T00:00:00Z/2026-05-31T23:59:59Z",
+          "limit": 100
+        },
+        "method": "POST",
+        "url": "https://landsatlook.usgs.gov/stac-server/search"
+      },
+      "role": "primary"
+    },
+    {
+      "adapter": "ecostress_l2t_lste_v002",
+      "candidateId": "ecostress-l2t-lste-v002",
+      "request": {
+        "method": "GET",
+        "query": {
+          "bounding_box": "77.46005070,12.83362514,77.78436134,13.14265983",
+          "page_size": 200,
+          "short_name": "ECO_L2T_LSTE",
+          "temporal": "2026-03-01T00:00:00Z,2026-05-31T23:59:59Z",
+          "version": "002"
+        },
+        "url": "https://cmr.earthdata.nasa.gov/search/granules.json"
+      },
+      "role": "secondary"
+    }
+  ],
+  "schemaVersion": 1,
+  "truthStatus": "inventory_requests_not_observations"
+}

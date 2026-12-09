@@ -1,0 +1,103 @@
+{
+  "cityId": "bengaluru",
+  "generatedAt": "2026-12-08",
+  "geometryQa": {
+    "candidateReport": "data/cities/bengaluru/metadata/boundary_candidate_report.json",
+    "crosscheckReport": "data/cities/bengaluru/metadata/boundary_crosscheck_report.json",
+    "metrics": {
+      "candidateAreaKm2": 720.052505,
+      "candidateCoveredByReference": 0.999999873536,
+      "candidateInteriorRingAreaM2": 0,
+      "candidateInteriorRingCount": 0,
+      "candidateInteriorRingLengthKm": 0.0,
+      "candidateOnlyAreaKm2": 9.1e-05,
+      "geometryHausdorffDistanceMeters": 11186.503,
+      "intersectionAreaKm2": 720.052414,
+      "intersectionOverUnion": 0.999999873536,
+      "outerBoundaryHausdorffDistanceMeters": 0.0,
+      "referenceAreaKm2": 720.052414,
+      "referenceCoveredByCandidate": 1.0,
+      "referenceInteriorRingAreaM2": 90.802,
+      "referenceInteriorRingCount": 404,
+      "referenceInteriorRingLengthKm": 76.100704,
+      "referenceOnlyAreaKm2": 0.0,
+      "symmetricDifferenceAreaKm2": 9.1e-05
+    },
+    "repairApplied": true,
+    "repairs": [
+      {
+        "absoluteAreaDeltaKm2": 0.0,
+        "feature": 0,
+        "method": "shapely.make_valid polygonal extraction without simplification",
+        "repairedAreaKm2": 720.052505,
+        "resultGeometryType": "Polygon",
+        "sourceAreaKm2": 720.052505,
+        "sourceIssue": "Self-intersection[77.5412724957163 12.8442872574179]"
+      }
+    ],
+    "sourceTopologyValid": false,
+    "unresolvedQuestions": [
+      "Accept or reject the disclosed make_valid repair after independent visual inspection.",
+      "Inspect the corporation union's internal micro-gaps separately from outer-boundary agreement.",
+      "Confirm no narrow spike, hole, or disconnected part is hidden by area-only metrics."
+    ]
+  },
+  "instructions": "This dossier contains verified inputs and measurements only. Use the one-way review command to record an accountable human decision; never infer approval from this file.",
+  "jurisdictionScope": {
+    "authority": "Greater Bengaluru Authority, Government of Karnataka",
+    "candidateAreaKm2": 720.0525,
+    "differenceKm2": 33.2325,
+    "differencePct": 4.8386,
+    "legalReferences": [
+      {
+        "artifact": "data/cities/bengaluru/sources/gba-final-five-corporations-notification.pdf",
+        "receipt": "data/cities/bengaluru/metadata/source_receipts/gba-final-five-corporations-notification.json",
+        "sha256": "86112840e52e3197123096d102e7e71073dfa153cc627ae9fb1648cb1805212d",
+        "sourceId": "gba-final-five-corporations-notification",
+        "sourceRole": "jurisdiction_notification",
+        "sourceUrl": "https://data.opencity.in/dataset/3faa72e4-688f-4896-bfbb-0ee5a848bbd6/resource/010057fd-0ece-4354-b423-e804a1d8bf66/download/9aa1c130-3247-4e79-ab2a-b64176ce9d8a.pdf"
+      }
+    ],
+    "notificationOrDatasetVersion": "Greater Bengaluru Authority Boundary Map - September 2025; OpenCity resource updated 2025-11-25",
+    "officialAreaReferenceKm2": 686.82,
+    "selectedId": "greater-bengaluru-area",
+    "selectedType": "greater_bengaluru_area",
+    "unresolvedQuestions": [
+      "Confirm that the acquired outer boundary is the legally intended selected jurisdiction.",
+      "Reconcile the candidate area with the official area reference before approval.",
+      "Confirm the notification schedule and GIS geometry describe the same effective boundary."
+    ]
+  },
+  "promotionAllowed": false,
+  "reuseTerms": {
+    "claim": "Other (Public Domain), as published in OpenCity resource metadata",
+    "evidenceReceipt": {
+      "artifact": "data/cities/bengaluru/sources/gba-boundary-opencity-resource-metadata.html",
+      "receipt": "data/cities/bengaluru/metadata/source_receipts/gba-boundary-opencity-resource-metadata.json",
+      "sha256": "9923d4f152f8823587d1d3f15164fe3257b687acdc00c5c3350123846766844c",
+      "sourceId": "gba-boundary-opencity-resource-metadata",
+      "sourceRole": "reuse_terms_evidence",
+      "sourceUrl": "https://data.opencity.in/dataset/3faa72e4-688f-4896-bfbb-0ee5a848bbd6/resource/a8a9de49-7455-44bc-80dc-e6640014ac19"
+    },
+    "sourceReceipt": {
+      "artifact": "data/cities/bengaluru/sources/gba-boundary-september-2025.kml",
+      "receipt": "data/cities/bengaluru/metadata/source_receipts/gba-boundary-september-2025.json",
+      "sha256": "db5a4ffa54f1bb491aa7505bbfcbb4c8d7eca5b2526b5f6477d705a8171eefc0",
+      "sourceId": "gba-boundary-september-2025",
+      "sourceRole": "boundary_candidate",
+      "sourceUrl": "https://data.opencity.in/dataset/3faa72e4-688f-4896-bfbb-0ee5a848bbd6/resource/a8a9de49-7455-44bc-80dc-e6640014ac19/download/53329777-285d-43d6-b2cf-dd54900d4dc6.kml"
+    },
+    "unresolvedQuestions": [
+      "Confirm that the portal's Public Domain label authorizes repository redistribution.",
+      "Confirm attribution and downstream notice requirements."
+    ]
+  },
+  "reviewDecisions": {
+    "geometry_qa": "pending",
+    "jurisdiction_scope": "pending",
+    "reuse_terms": "pending"
+  },
+  "reviewDecisionScope": "snapshot_at_generation",
+  "schemaVersion": 1,
+  "status": "reviewer_ready"
+}

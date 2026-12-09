@@ -1,0 +1,81 @@
+{
+  "cityId": "bengaluru",
+  "sceneId": "LC08_L2SP_144051_20260401_02_T1",
+  "source": "Landsat Collection 2 Level-2 Surface Temperature",
+  "provider": "USGS LandsatLook STAC",
+  "sourceUrl": "https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-st/items",
+  "sceneAssetUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/144/051/LC08_L2SP_144051_20260401_20260407_02_T1/LC08_L2SP_144051_20260401_20260407_02_T1_ST_B10.TIF",
+  "qaAssetUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/144/051/LC08_L2SP_144051_20260401_20260407_02_T1/LC08_L2SP_144051_20260401_20260407_02_T1_QA_PIXEL.TIF",
+  "qaRadsatAssetUrl": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/144/051/LC08_L2SP_144051_20260401_20260407_02_T1/LC08_L2SP_144051_20260401_20260407_02_T1_QA_RADSAT.TIF",
+  "accessMirror": "Microsoft Planetary Computer public SAS access for the official USGS/NASA product",
+  "capturedAt": "2026-04-01T05:10:29.665872Z",
+  "retrievedAt": "2026-12-08T18:00:00.478290+00:00",
+  "crs": "EPSG:4326",
+  "sourceCrs": "EPSG:32643",
+  "sourceResolutionM": 100,
+  "bounds_wgs84": [
+    77.45925706177042,
+    12.831433647776413,
+    77.7863767943488,
+    13.143908422502852
+  ],
+  "transform_wgs84": [
+    0.0002737129878287858,
+    0.0,
+    77.45925706177042,
+    0.0,
+    -0.0002737129878287858,
+    13.143908422502852,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "gridResolutionDegrees": [
+    0.0002737129878287858,
+    0.0002737129878287858
+  ],
+  "resampling": "nearest",
+  "units": "degrees Celsius",
+  "conversion": "C = DN * 0.00341802 + 149.0 - 273.15",
+  "qaMaskBitsExcluded": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "shape": [
+    1142,
+    1195
+  ],
+  "validPixelCount": 800012,
+  "totalPixelCount": 1364690,
+  "coverageFraction": 0.5862225120723388,
+  "boundaryPixelCount": 800727,
+  "coverageFractionWithinBoundary": 0.9991070614579002,
+  "minTempC": 28.645751953125,
+  "maxTempC": 54.762847900390625,
+  "meanTempC": 39.51544952392578,
+  "stdTempC": 2.4095284938812256,
+  "truthStatus": "observed",
+  "limitations": [
+    "Land-surface temperature is not near-surface air temperature or personal exposure.",
+    "Cloud, shadow, snow, fill, and related QA pixels were excluded using QA_PIXEL bits.",
+    "Radiometric saturation and terrain occlusion were excluded using QA_RADSAT.",
+    "This is one daytime scene and does not represent a seasonal or citywide average."
+  ],
+  "arrayPath": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_lst_celsius.npy",
+  "validMaskPath": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_valid_mask.npy",
+  "arraySha256": "e33a168a981e4802dc8ba4e7b6cb3dff96b27cccfa3b03dae161895c02ac0f99",
+  "validMaskSha256": "19b614329d0d30565866a1ea16e7b47b0778ad107f49472193d3c7bd5fa5a369",
+  "outputsPromoted": false,
+  "promotionStatus": "candidate_not_promoted",
+  "processingApproval": {
+    "plan": "data/cities/bengaluru/metadata/thermal_acquisition_plan.json",
+    "planSha256": "db2f57297b4da35320fc30d2bd04b1395a77850808e6d1512ced1d758558b08e",
+    "sceneQaSha256": "6ef3031235ab05a24d0d979ba9eead379c75d54038a0a91332fe9c58292243c6",
+    "reviewer": "project-owner",
+    "reviewedAt": "2026-12-08"
+  }
+}

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import type { CityCapabilityPresentation } from "../lib/city-capability-presentation";
 
 export type CityExperienceView = "read" | "explore" | "audit";
 
@@ -7,6 +8,7 @@ type CityExperienceNavigationProps = {
   cityName: string;
   view: CityExperienceView;
   isBundled: boolean;
+  presentation?: CityCapabilityPresentation;
 };
 
 const items: Array<{ view: CityExperienceView; label: string; description: string }> = [
@@ -15,8 +17,12 @@ const items: Array<{ view: CityExperienceView; label: string; description: strin
   { view: "audit", label: "3 · Audit", description: "Check sources and limits" },
 ];
 
-export function CityExperienceNavigation({ cityId, cityName, view, isBundled }: CityExperienceNavigationProps) {
-  const context = isBundled
+export function CityExperienceNavigation({ cityId, cityName, view, isBundled, presentation }: CityExperienceNavigationProps) {
+  const context = presentation?.state === "candidate_review"
+    ? "Read what is verified, explore the study boundary, then audit the candidate and its release gates."
+    : presentation?.state === "boundary_ready"
+      ? "Use the verified boundary for orientation, then review what evidence is still required."
+      : isBundled
     ? "Use the same three steps for every ready city: read the brief, explore the map, then audit the evidence."
     : "Use the same three steps for every city. Upload or register local data when the readiness panel asks for it.";
 

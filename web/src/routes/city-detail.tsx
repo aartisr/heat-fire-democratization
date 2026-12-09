@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams, useSearch } from "@tanstack/react-router"
 
 import "../styles/city-detail.css";
 
-import { artifactDownloadUrl, getCity, getCityDataRegistration, getCityExperience, getCityLiveThermal, getCityMap, getCityReadiness, getCitySpectral, getCityTrustAudit, getRobustnessLab, listRuns, listScenarios, queueRun, registerCityData, uploadCityData } from "../lib/api";
+import { artifactDownloadUrl, getCity, getCityDataRegistration, getCityExperience, getCityLiveThermal, getCityMap, getCityOnboardingContract, getCityReadiness, getCitySpectral, getCityTrustAudit, getRobustnessLab, listRuns, listScenarios, queueRun, registerCityData, uploadCityData } from "../lib/api";
 import { CityAtlasShell } from "../components/city-atlas-shell";
 import { CityDetailSectionGrid } from "../components/city-detail-section-grid";
 import { CityEvidenceLedger } from "../components/city-evidence-ledger";
@@ -48,6 +48,7 @@ export function CityDetailPage() {
   });
   const cityQuery = useQuery({ queryKey: ["city", cityId], queryFn: ({ signal }) => getCity(cityId, signal), staleTime: 5 * 60_000 });
   const cityExperienceQuery = useQuery({ queryKey: ["city-experience", cityId], queryFn: ({ signal }) => getCityExperience(cityId, signal), staleTime: 5 * 60_000 });
+  const cityOnboardingQuery = useQuery({ queryKey: ["city-onboarding-contract", cityId], queryFn: ({ signal }) => getCityOnboardingContract(cityId, signal), staleTime: 2 * 60_000 });
   const cityLiveThermalQuery = useQuery({
     queryKey: ["city-live-thermal", cityId],
     queryFn: ({ signal }) => getCityLiveThermal(cityId, signal),
@@ -164,6 +165,7 @@ export function CityDetailPage() {
     cityName,
     cityProfile: cityQuery.data,
     cityExperience: cityExperienceQuery.data,
+    cityOnboarding: cityOnboardingQuery.data,
     cityMap: cityMapQuery.data,
     liveThermalAdapter: cityLiveThermalQuery.data,
     citySpectral: citySpectralQuery.data,
@@ -216,7 +218,7 @@ export function CityDetailPage() {
     <section className="page-stack city-detail-page">
       <CityIntelligenceOverview
         {...detailConfig.overview}
-        onOpenAtlas={openAtlas}
+        onOpenAtlas={detailConfig.presentation.canOpenAtlas ? openAtlas : undefined}
         showJourney={false}
       />
 
@@ -225,15 +227,16 @@ export function CityDetailPage() {
         cityName={cityName}
         view={view}
         isBundled={cityIsBundled}
+        presentation={detailConfig.presentation}
       />
 
       {view === "read" ? (
         <>
           <CityGuidedEvidenceBrief
             cityName={cityName}
-            bundled={cityIsBundled}
             readinessLabel={cityReadinessQuery.data?.readinessLabel}
             spectral={citySpectralQuery.data}
+            presentation={detailConfig.presentation}
             scenarioSearch={detailConfig.scenarioSearch}
             onOpenAtlas={openAtlas}
           />
@@ -246,7 +249,7 @@ export function CityDetailPage() {
                     ...card,
                     children: (
                       <div className="quick-links">
-                        <Link to="/scenarios" search={detailConfig.scenarioSearch} preload="intent" className="button-link">Build a what-if</Link>
+                        {detailConfig.presentation.canPlanScenarios ? <Link to="/scenarios" search={detailConfig.scenarioSearch} preload="intent" className="button-link">Build a what-if</Link> : null}
                         <details className="city-secondary-actions">
                           <summary>More ways to work with this city</summary>
                           <div className="quick-links">
@@ -315,7 +318,13 @@ export function CityDetailPage() {
           scenarios={scenariosQuery.data}
           loading={cityMapQuery.isLoading}
           error={cityMapQuery.error}
-          summary={cityMapQuery.data?.narrative ?? citySpectralQuery.data?.summary ?? "Open the atlas to inspect bottlenecks, cooling gaps, and study-layer evidence."}
+          summary={detailConfig.presentation.hasReleasedEvidence
+            ? cityMapQuery.data?.narrative ?? citySpectralQuery.data?.summary ?? detailConfig.presentation.atlasSummary
+            : detailConfig.presentation.atlasSummary}
+          title={detailConfig.presentation.atlasTitle}
+          readyTitle={detailConfig.presentation.atlasReadyTitle}
+          readyBody={detailConfig.presentation.atlasReadyBody}
+          emptyMessage={detailConfig.presentation.emptyAtlasMessage}
           onActivate={() => setAtlasActivated(true)}
           forceActivated={atlasActivated}
           onRetry={() => {

@@ -2,13 +2,15 @@ import type { ReactNode } from "react";
 
 import type { SectionCard } from "../components/city-detail-section-grid";
 import type { CityIntelligenceOverviewProps, HeroAction } from "../components/city-intelligence-overview";
-import type { CityDataRegistration, CityExperience, CityLiveThermalAdapter, CityMapData, CityProfile, CitySpectral, PlanningReadiness, RobustnessLab, RunRecord, ScenarioRecord, TrustAudit } from "./types";
+import { deriveCityCapabilityPresentation } from "./city-capability-presentation";
+import type { CityDataRegistration, CityExperience, CityLiveThermalAdapter, CityMapData, CityOnboardingContract, CityProfile, CitySpectral, PlanningReadiness, RobustnessLab, RunRecord, ScenarioRecord, TrustAudit } from "./types";
 
 type CityDetailConfigInput = {
   cityId: string;
   cityName: string;
   cityProfile: CityProfile | undefined;
   cityExperience: CityExperience | undefined;
+  cityOnboarding: CityOnboardingContract | undefined;
   cityMap: CityMapData | undefined;
   liveThermalAdapter: CityLiveThermalAdapter | undefined;
   citySpectral: CitySpectral | undefined;
@@ -75,6 +77,7 @@ export function buildCityDetailViewConfig(input: CityDetailConfigInput) {
     cityName,
     cityProfile,
     cityExperience,
+    cityOnboarding,
     cityMap,
     liveThermalAdapter,
     citySpectral,
@@ -95,6 +98,15 @@ export function buildCityDetailViewConfig(input: CityDetailConfigInput) {
   const highPriorityCount = mapStats?.highHeatZones ?? 0;
   const suggestedBudget = recommendedBudget(highPriorityCount);
   const scenarioSearch = buildScenarioSearch(cityId, suggestedBudget);
+  const presentation = deriveCityCapabilityPresentation({
+    cityName,
+    profile: cityProfile,
+    onboarding: cityOnboarding,
+    experience: cityExperience,
+    spectral: citySpectral,
+    scenarios,
+    runs,
+  });
   const liveAdapter = cityMap?.liveThermalAdapter ?? liveThermalAdapter;
   const liveCue = liveAdapter?.autoRefreshAvailable
     ? {
@@ -120,9 +132,9 @@ export function buildCityDetailViewConfig(input: CityDetailConfigInput) {
         cadence: `Refresh cadence: ${formatCadence(liveAdapter.refreshIntervalSec)}`,
       }
     : null;
-  const pageNarrative = thermalSources.length
-    ? `${cityMap?.narrative ?? "City map evidence is available."} Compare ${thermalSourceNames} with the derived spectral layer, then inspect the stated graph assumptions and caveats before moving into scenarios.`
-    : citySpectral?.summary ?? cityMap?.narrative ?? "Use this page to read the city, understand the evidence, and move naturally into planning.";
+  const pageNarrative = presentation.hasReleasedEvidence && thermalSources.length
+    ? `${cityMap?.narrative ?? presentation.narrative} Compare ${thermalSourceNames} with the derived spectral layer, then inspect the stated assumptions and caveats before moving into scenarios.`
+    : presentation.narrative;
 
   const storyJourney = {
     title: "City decision storyline",
@@ -140,10 +152,8 @@ export function buildCityDetailViewConfig(input: CityDetailConfigInput) {
   const journeyCards: CityIntelligenceOverviewProps["journeyCards"] = [
     {
       eyebrow: "1. Observe",
-      title: "Start with the map",
-      description: cityMap
-        ? "Use the map first to see where spectral bottlenecks and cooling gaps cluster."
-        : "Start with the city summary and readiness checks while map artifacts load or are prepared.",
+      title: presentation.hasReleasedEvidence ? "Start with the evidence map" : presentation.hasBoundary ? "Start with the verified boundary" : "Start with study-area readiness",
+      description: presentation.atlasSummary,
     },
     {
       eyebrow: "2. Understand",
@@ -152,26 +162,24 @@ export function buildCityDetailViewConfig(input: CityDetailConfigInput) {
     },
     {
       eyebrow: "3. Act",
-      title: "Move into scenarios naturally",
-      description: `Use the carried-over city context to test a realistic starting budget of about $${suggestedBudget.toLocaleString()}.`,
+      title: presentation.canPlanScenarios ? "Move into scenarios naturally" : "Keep planning claims gated",
+      description: presentation.canPlanScenarios
+        ? `Use the carried-over city context to test a realistic starting budget of about $${suggestedBudget.toLocaleString()}.`
+        : "City-specific scenarios unlock only after the action-readiness and evidence release gates pass.",
     },
   ];
 
-  const heroActions: HeroAction[] = [
-    { label: cityExperience?.bundled ? "Try a budget scenario" : "Finish readiness registration", to: "/scenarios", search: scenarioSearch, className: "button-link secondary" },
-  ];
+  const heroActions: HeroAction[] = presentation.canPlanScenarios
+    ? [{ label: "Try a budget scenario", to: "/scenarios", search: scenarioSearch, className: "button-link secondary" }]
+    : [];
 
   const overview: CityIntelligenceOverviewProps = {
-    eyebrow: cityExperience?.bundled ? "Bundled city intelligence page" : "City intelligence page",
-    title: `${cityName}: heat evidence you can use`,
+    eyebrow: presentation.eyebrow,
+    title: presentation.title,
     narrative: pageNarrative,
     heroActions,
-    heroMetrics: [
-      { value: String(availablePackageIds.length), label: "study packages" },
-      { value: String(citySpectral?.cheegerFeatureCount ?? 0), label: "priority heat areas" },
-      { value: String(citySpectral?.coolingZoneCount ?? 0), label: "cooling-access gaps" },
-      { value: String((scenarios?.length ?? 0) + (runs?.length ?? 0)), label: "saved planning records" },
-    ],
+    heroMetrics: presentation.metrics,
+    atlasActionLabel: presentation.atlasActionLabel,
     liveCue,
     journeyCards,
     whyTitle: "Why this page matters",
@@ -202,7 +210,7 @@ export function buildCityDetailViewConfig(input: CityDetailConfigInput) {
         body: "The current overlay counts suggest a scale that is meaningful enough to compare options without overwhelming first-time users.",
       },
     ],
-    nextAction: { label: "Test the city in scenarios", to: "/scenarios", search: scenarioSearch, className: "button-link" },
+    nextAction: presentation.canPlanScenarios ? { label: "Test the city in scenarios", to: "/scenarios", search: scenarioSearch, className: "button-link" } : null,
   };
 
   const evidenceCards: SectionCard[] = cityMap?.truthMode ? [
@@ -235,16 +243,20 @@ export function buildCityDetailViewConfig(input: CityDetailConfigInput) {
           <div><span>Population</span><strong>{cityProfile?.population ?? "-"}</strong></div>
           <div><span>Baseline heat</span><strong>{cityProfile?.baselineTempC != null ? `${cityProfile.baselineTempC.toFixed(1)}°C` : "-"}</strong></div>
           <div><span>Canopy coverage</span><strong>{cityProfile?.canopyCoverage ?? "-"}</strong></div>
-          <div><span>Bundled packages</span><strong>{availablePackageIds.length}</strong></div>
-          <div><span>Bottleneck cells</span><strong>{citySpectral?.cheegerFeatureCount ?? 0}</strong></div>
-          <div><span>Low-access zones</span><strong>{citySpectral?.coolingZoneCount ?? 0}</strong></div>
+          <div><span>Study boundary</span><strong>{presentation.hasBoundary ? "Verified" : "Needed"}</strong></div>
+          <div><span>Local evidence</span><strong>{presentation.hasReleasedEvidence ? "Released" : presentation.state === "candidate_review" ? "In review" : "Not released"}</strong></div>
+          <div><span>Planning scenarios</span><strong>{presentation.canPlanScenarios ? "Available" : "Not available"}</strong></div>
           <div><span>Reliability demo</span><strong>{robustness?.reliabilityIntervention != null ? robustness.reliabilityIntervention.toFixed(2) : "-"}</strong></div>
         </div>
       ),
     },
     {
       title: "Available actions",
-      body: `Scenarios: ${scenarios?.length ?? 0}, Runs: ${runs?.length ?? 0}`,
+      body: presentation.canPlanScenarios
+        ? `Scenarios: ${scenarios?.length ?? 0}, Runs: ${runs?.length ?? 0}`
+        : presentation.hasBoundary
+          ? "View the verified study area and continue evidence review. City-specific planning stays gated until release."
+          : "Complete study-area onboarding before opening city-specific evidence or planning tools.",
     },
   ];
 
@@ -338,6 +350,7 @@ export function buildCityDetailViewConfig(input: CityDetailConfigInput) {
   ] : [];
 
   return {
+    presentation,
     suggestedBudget,
     scenarioSearch,
     overview,

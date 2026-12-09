@@ -82,6 +82,35 @@
       "bundled": true
     },
     {
+      "id": "bengaluru",
+      "name": "Bengaluru",
+      "region": "Karnataka, India",
+      "population": "Not registered",
+      "baselineTempC": null,
+      "canopyCoverage": "Not registered",
+      "planningCostMultiplier": 1.0,
+      "defaultCrs": "EPSG:4326",
+      "boundaryCandidates": [],
+      "expectedBounds": null,
+      "aliases": ["bangalore", "bengaluru-india"],
+      "description": "Upload-first Bengaluru workspace. Select and document the governing jurisdiction before registering a boundary or local evidence; no thermal baseline or analysis package is currently registered.",
+      "onboarding": {
+        "jurisdictionRequired": true,
+        "scopeNotice": "Choose the legal jurisdiction represented by the boundary. Greater Bengaluru, its city corporations, Bengaluru Urban district, the metropolitan area, legacy BBMP limits, and wards are not interchangeable.",
+        "jurisdictionOptions": [
+          {"id": "greater-bengaluru-area", "type": "greater_bengaluru_area", "label": "Greater Bengaluru Area", "description": "Use only with the current authoritative Greater Bengaluru Area notification and boundary."},
+          {"id": "bengaluru-central", "type": "city_corporation", "label": "Bengaluru Central City Corporation", "description": "A corporation-scoped study; it must not be presented as all of Greater Bengaluru."},
+          {"id": "bengaluru-east", "type": "city_corporation", "label": "Bengaluru East City Corporation", "description": "A corporation-scoped study; it must not be presented as all of Greater Bengaluru."},
+          {"id": "bengaluru-north", "type": "city_corporation", "label": "Bengaluru North City Corporation", "description": "A corporation-scoped study; it must not be presented as all of Greater Bengaluru."},
+          {"id": "bengaluru-south", "type": "city_corporation", "label": "Bengaluru South City Corporation", "description": "A corporation-scoped study; it must not be presented as all of Greater Bengaluru."},
+          {"id": "bengaluru-west", "type": "city_corporation", "label": "Bengaluru West City Corporation", "description": "A corporation-scoped study; it must not be presented as all of Greater Bengaluru."},
+          {"id": "named-ward", "type": "ward", "label": "Named ward or bounded pilot", "description": "Record the ward or pilot name, version, and parent corporation in the notes and provenance."}
+        ]
+      },
+      "requiresUploadedBoundary": true,
+      "bundled": false
+    },
+    {
       "id": "custom",
       "name": "Custom City",
       "region": "Custom",

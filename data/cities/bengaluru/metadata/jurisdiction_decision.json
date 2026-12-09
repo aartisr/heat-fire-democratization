@@ -1,0 +1,16 @@
+{
+  "authority": "Greater Bengaluru Authority, Government of Karnataka",
+  "cityId": "bengaluru",
+  "decisionNotes": "Selected the current Greater Bengaluru Area as the study jurisdiction. Legacy BBMP, Bengaluru Urban district, Bengaluru Metropolitan Area, corporation, and ward scopes are excluded from implicit substitution. Exact boundary geometry remains pending independent scope and geometry review.",
+  "effectiveDate": "2025-05-15",
+  "licenseOrReuseTerms": "Official government publication; redistribution terms not stated. Boundary artifact reuse is reviewed separately.",
+  "notificationOrDatasetVersion": "Greater Bengaluru Area notification dated 2025-05-15; OpenCity boundary resource updated 2025-11-25",
+  "schemaVersion": 1,
+  "selectedJurisdiction": {
+    "id": "greater-bengaluru-area",
+    "type": "greater_bengaluru_area"
+  },
+  "sourceCrs": "EPSG:4326 for the acquired KML boundary artifact",
+  "sourceUrl": "https://bbmp.gov.in/csr/TENDER%20DOCUMENT_TOWNPLANNING.pdf",
+  "status": "selected"
+}

@@ -1,0 +1,53 @@
+{
+  "cityId": "bengaluru",
+  "status": "diagnostic_not_promoted",
+  "arrayPath": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_lst_celsius.npy",
+  "connectivity": 8,
+  "minimumSourcePixels": 1000,
+  "maxComponents": 9,
+  "maxAnalyzedDimension": 80,
+  "sourceComponentCount": 1,
+  "components": [
+    {
+      "componentLabel": 1,
+      "sourcePixelCount": 800012,
+      "analyzedShape": [
+        73,
+        77
+      ],
+      "analyzedCellCount": 3350,
+      "graphNodeCount": 3350,
+      "graphEdgeCount": 12879,
+      "connected": true,
+      "reducedComponentCount": 1,
+      "spectralComponentCount": 1,
+      "spectralComponents": [
+        {
+          "analyzedShape": [
+            73,
+            77
+          ],
+          "analyzedCellCount": 3350,
+          "graphNodeCount": 3350,
+          "graphEdgeCount": 12879,
+          "lambda2": 0.0009579600943635882,
+          "cheegerConductance": 0.016215771688970596,
+          "fiedlerCutSize": 1917,
+          "reducedComponentLabel": 1
+        }
+      ],
+      "spectralStatus": "computed_componentwise_diagnostic_only",
+      "lambda2": 0.0009579600943635882,
+      "cheegerConductance": 0.016215771688970596,
+      "fiedlerCutSize": 1917
+    }
+  ],
+  "outputsPromoted": false,
+  "metricScope": "connected reduced component",
+  "limitations": [
+    "Component-wise pilot only; no citywide metric is computed.",
+    "Conservative block reduction retains a cell only when every source pixel is QA-valid.",
+    "Disconnected reduced subcomponents are analyzed separately; none are bridged.",
+    "Metrics are diagnostic candidates pending technical and local review."
+  ]
+}

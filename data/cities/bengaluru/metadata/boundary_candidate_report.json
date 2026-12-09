@@ -1,0 +1,43 @@
+{
+  "areaKm2": 720.0525,
+  "areaTolerancePct": 5.0,
+  "candidateGeojsonArtifact": "data/cities/bengaluru/boundary/candidates/gba-boundary-september-2025.candidate.geojson",
+  "candidateOnly": true,
+  "catalogBoundsWgs84": null,
+  "cityId": "bengaluru",
+  "crs": "EPSG:4326",
+  "errors": [],
+  "expectedAreaKm2": 686.82,
+  "features": 1,
+  "geometryTypes": [
+    "Polygon"
+  ],
+  "nextSteps": [
+    "Verify publisher, license, notification/version, and source URL.",
+    "Compare geometry with the authoritative viewer and legal boundary description.",
+    "Create provenance and validation records before any catalog registration."
+  ],
+  "observedBoundsWgs84": [
+    77.4600506989484,
+    12.8336251406244,
+    77.7843613442316,
+    13.1426598294128
+  ],
+  "registrationEligible": false,
+  "repairApplied": true,
+  "repairs": [
+    {
+      "absoluteAreaDeltaKm2": 0.0,
+      "feature": 0,
+      "method": "shapely.make_valid polygonal extraction without simplification",
+      "repairedAreaKm2": 720.052505,
+      "resultGeometryType": "Polygon",
+      "sourceAreaKm2": 720.052505,
+      "sourceIssue": "Self-intersection[77.5412724957163 12.8442872574179]"
+    }
+  ],
+  "sha256": "db5a4ffa54f1bb491aa7505bbfcbb4c8d7eca5b2526b5f6477d705a8171eefc0",
+  "sourceFile": "data/cities/bengaluru/sources/gba-boundary-september-2025.kml",
+  "sourceTopologyValid": false,
+  "valid": true
+}

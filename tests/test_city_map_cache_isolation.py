@@ -6,7 +6,23 @@ mutated the returned dictionary.
 """
 
 import pytest
-from core.city_maps import city_map_payload
+from core.city_maps import _city_map_artifact_version, city_map_payload
+
+
+def test_city_map_cache_version_tracks_registered_metadata_and_assets() -> None:
+    """A promoted source must invalidate a warm city map without a restart."""
+    version = _city_map_artifact_version("bengaluru")
+    paths = {path for path, _mtime_ns, _size in version}
+
+    assert any(path.endswith("/metadata/thermal_sources.json") for path in paths)
+    assert any(path.endswith("_lst_celsius.npy") for path in paths)
+    required_inputs = [
+        (mtime_ns, size)
+        for path, mtime_ns, size in version
+        if path.endswith("/metadata/thermal_sources.json") or path.endswith("_lst_celsius.npy")
+    ]
+    assert required_inputs
+    assert all(mtime_ns > 0 and size > 0 for mtime_ns, size in required_inputs)
 
 
 def test_city_map_payload_does_not_corrupt_cache_on_repeated_calls() -> None:

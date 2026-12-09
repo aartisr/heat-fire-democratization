@@ -1,0 +1,80 @@
+{
+  "cityId": "bengaluru",
+  "source": "NASA ECOSTRESS ECO_L2T_LSTE.002",
+  "sensor": "ECOSTRESS",
+  "capturedAt": "2026-03-27T06:20:07.846Z",
+  "downloadManifest": "data/cities/bengaluru/thermal/ecostress-2026-03-27/download_manifest.json",
+  "downloadManifestSha256": "0113198804fe5289507ace04b5eb84dbfd3196a1ba26a88c954b5a5ef8220cc2",
+  "crs": "EPSG:4326",
+  "transform_wgs84": [
+    0.0006420789152057225,
+    0.0,
+    76.84053685738611,
+    0.0,
+    -0.0006420789152057225,
+    13.561612388170916,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "bounds_wgs84": [
+    76.84053685738611,
+    12.549696017806697,
+    78.78410973371383,
+    13.561612388170916
+  ],
+  "shape": [
+    1576,
+    3027
+  ],
+  "validPixelCount": 138893,
+  "totalPixelCount": 4770552,
+  "studyAreaPixelCount": 145520,
+  "coverageFraction": 0.9544598680593733,
+  "units": "degrees Celsius",
+  "conversion": "LST Kelvin - 273.15",
+  "sourceReports": [
+    {
+      "granuleId": "ECOv002_L2T_LSTE_43789_001_43PGQ_20260327T062007_0713_02",
+      "validPixelCount": 2335902,
+      "totalPixelCount": 2458624,
+      "validFraction": 0.9500850882444815,
+      "crs": "EPSG:32643",
+      "bounds": [
+        699960.0,
+        1390240.0,
+        809720.0,
+        1500000.0
+      ],
+      "qcRule": "(QC & 3) == 0",
+      "cloudRule": "cloud == 0",
+      "waterRule": "water == 0"
+    },
+    {
+      "granuleId": "ECOv002_L2T_LSTE_43789_001_43PHQ_20260327T062007_0713_02",
+      "validPixelCount": 1280228,
+      "totalPixelCount": 2458624,
+      "validFraction": 0.5207091446272386,
+      "crs": "EPSG:32643",
+      "bounds": [
+        799980.0,
+        1390240.0,
+        909740.0,
+        1500000.0
+      ],
+      "qcRule": "(QC & 3) == 0",
+      "cloudRule": "cloud == 0",
+      "waterRule": "water == 0"
+    }
+  ],
+  "arrayPath": "data/cities/bengaluru/thermal/ecostress-2026-03-27/processed/ecostress_bengaluru_candidate_lst_celsius.npy",
+  "validMaskPath": "data/cities/bengaluru/thermal/ecostress-2026-03-27/processed/ecostress_bengaluru_candidate_valid_mask.npy",
+  "truthStatus": "observed_candidate",
+  "outputsPromoted": false,
+  "limitations": [
+    "Instantaneous ECOSTRESS land-surface temperature, not air temperature or personal exposure.",
+    "Candidate contains exactly one selected overpass and uses strict QC/cloud/water masking.",
+    "Coverage fraction is computed within the bengaluru boundary, not across the full tile mosaic.",
+    "Not yet harmonized with Landsat or registered as a production bengaluru source."
+  ]
+}

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from scripts.process_landsat_surface_temperature import QA_BITS_TO_MASK, ST_OFFSET_K, ST_SCALE, load_scene, sign_planetary_computer_href
+from scripts.process_landsat_surface_temperature import QA_BITS_TO_MASK, ST_OFFSET_K, ST_SCALE, load_scene, load_scene_inventory, sign_planetary_computer_href
 import scripts.check_landsat_scene_access as access
 
 
@@ -15,6 +15,15 @@ def test_landsat_processing_uses_explicit_scale_and_qa_contract():
     assert scene["properties"]["eo:cloud_cover"] < 5
     assert scene["assets"]["lwir11"]["roles"] == ["data", "temperature"]
     assert "qa_pixel" in scene["assets"]
+
+
+def test_checksum_bound_city_inventory_resolves_registered_landsat_response():
+    inventory = ROOT / "data/cities/bengaluru/thermal/scene_inventory.json"
+    payload = load_scene_inventory(inventory)
+    assert payload["type"] == "FeatureCollection"
+    assert len(payload["features"]) == 11
+    scene = load_scene(inventory, "LC08_L2SP_144051_20260401_20260407_02_T1_ST")
+    assert scene["properties"]["eo:cloud_cover"] == 0.23
 
 
 def test_landsat_access_contract_rejects_html_redirects(monkeypatch):

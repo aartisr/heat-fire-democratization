@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
   "maxApiOverlayFeatures": 1200,
+  "maxThermalDisplayCells": 1600,
   "description": "Cross-runtime rendering limits shared by the local Node adapter and the deployed Python adapter. Full overlays are lazy-loaded after the map is ready."
 }

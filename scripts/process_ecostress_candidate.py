@@ -16,11 +16,37 @@ from rasterio.vrt import WarpedVRT
 from rasterio.warp import calculate_default_transform, reproject, transform_geom, transform_bounds
 from shapely.geometry import shape
 
+from core.ecostress_acquisition import validate_download_manifest
 
-def process(raw_dir: Path, boundary_path: Path, output_dir: Path, city_id: str) -> dict[str, object]:
+
+def process(
+    raw_dir: Path,
+    boundary_path: Path,
+    output_dir: Path,
+    city_id: str,
+    *,
+    download_manifest: Path,
+) -> dict[str, object]:
+    manifest_validation = validate_download_manifest(download_manifest, city_id=city_id)
+    if not manifest_validation["contractValid"]:
+        raise ValueError("Invalid ECOSTRESS download manifest: " + "; ".join(manifest_validation["errors"]))
+    expected_files = {path.resolve() for path in manifest_validation["files"]}
+    raw_root = raw_dir.resolve()
+    if any(raw_root not in path.parents for path in expected_files):
+        raise ValueError("Every manifest asset must be inside the declared raw directory")
+    captured_at = manifest_validation["capturedAt"]
+    from core.ecostress_acquisition import file_sha256
+    manifest_sha256 = file_sha256(download_manifest)
     lst_paths = sorted(raw_dir.glob("*_lst.tif"))
     if not lst_paths:
         raise ValueError(f"No ECOSTRESS LST files found in {raw_dir}")
+    actual_assets = {
+        path.resolve()
+        for suffix in ("*_lst.tif", "*_qc.tif", "*_cloud.tif", "*_water.tif")
+        for path in raw_dir.glob(suffix)
+    }
+    if actual_assets != expected_files:
+        raise ValueError("Raw directory assets must exactly match the checksum-bound download manifest")
     geometries = json.loads(boundary_path.read_text(encoding="utf-8"))
     if geometries.get("type") == "FeatureCollection":
         geometries = [feature["geometry"] for feature in geometries["features"]]
@@ -50,9 +76,12 @@ def process(raw_dir: Path, boundary_path: Path, output_dir: Path, city_id: str) 
             profile = lst_ds.profile.copy()
             profile.update(dtype="float32", count=1, nodata=np.nan)
             mem = rasterio.io.MemoryFile()
-            ds = mem.open(**profile)
-            ds.write(celsius, 1)
-            datasets.append((mem, ds))
+            writer = mem.open(**profile)
+            writer.write(celsius, 1)
+            writer.close()
+            # WarpedVRT requires read-only sources. Reopening the in-memory
+            # dataset avoids Rasterio's deprecated update-mode VRT behavior.
+            datasets.append((mem, mem.open()))
             source_reports.append({"granuleId": prefix, "validPixelCount": int(valid.sum()), "totalPixelCount": int(valid.size), "validFraction": float(valid.mean()), "crs": str(lst_ds.crs), "bounds": list(lst_ds.bounds), "qcRule": "(QC & 3) == 0", "cloudRule": "cloud == 0", "waterRule": "water == 0"})
     # ECOSTRESS tiles can straddle UTM zones. Normalize each valid surface to
     # the city's target UTM zone before mosaicking; merging mixed CRSs directly
@@ -79,7 +108,7 @@ def process(raw_dir: Path, boundary_path: Path, output_dir: Path, city_id: str) 
     np.save(array_path, result)
     np.save(mask_path, np.isfinite(result))
     study_area_pixels = int(boundary_mask.sum())
-    metadata = {"cityId": city_id, "source": "NASA ECOSTRESS ECO_L2T_LSTE.002", "sensor": "ECOSTRESS", "crs": dst_crs, "transform_wgs84": list(dst_transform), "bounds_wgs84": list(transform_bounds(dst_crs, dst_crs, *array_bounds(result.shape[0], result.shape[1], dst_transform))), "shape": list(result.shape), "validPixelCount": int(finite.size), "totalPixelCount": int(result.size), "studyAreaPixelCount": study_area_pixels, "coverageFraction": float(finite.size / study_area_pixels) if study_area_pixels else 0.0, "units": "degrees Celsius", "conversion": "LST Kelvin - 273.15", "sourceReports": source_reports, "arrayPath": str(array_path), "validMaskPath": str(mask_path), "truthStatus": "observed", "outputsPromoted": False, "limitations": ["Instantaneous ECOSTRESS land-surface temperature, not air temperature or personal exposure.", "Candidate uses selected ECOSTRESS tiles and strict QC/cloud/water masking.", f"Coverage fraction is computed within the {city_id} boundary, not across the full tile mosaic.", f"Not yet harmonized with Landsat or registered as a production {city_id} source."]}
+    metadata = {"cityId": city_id, "source": "NASA ECOSTRESS ECO_L2T_LSTE.002", "sensor": "ECOSTRESS", "capturedAt": captured_at, "downloadManifest": str(download_manifest) if download_manifest else None, "downloadManifestSha256": manifest_sha256, "crs": dst_crs, "transform_wgs84": list(dst_transform), "bounds_wgs84": list(transform_bounds(dst_crs, dst_crs, *array_bounds(result.shape[0], result.shape[1], dst_transform))), "shape": list(result.shape), "validPixelCount": int(finite.size), "totalPixelCount": int(result.size), "studyAreaPixelCount": study_area_pixels, "coverageFraction": float(finite.size / study_area_pixels) if study_area_pixels else 0.0, "units": "degrees Celsius", "conversion": "LST Kelvin - 273.15", "sourceReports": source_reports, "arrayPath": str(array_path), "validMaskPath": str(mask_path), "truthStatus": "observed_candidate", "outputsPromoted": False, "limitations": ["Instantaneous ECOSTRESS land-surface temperature, not air temperature or personal exposure.", "Candidate contains exactly one selected overpass and uses strict QC/cloud/water masking.", f"Coverage fraction is computed within the {city_id} boundary, not across the full tile mosaic.", f"Not yet harmonized with Landsat or registered as a production {city_id} source."]}
     metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     for vrt in warped:
         vrt.close()
@@ -94,8 +123,15 @@ def main() -> int:
     parser.add_argument("--boundary", required=True, type=Path)
     parser.add_argument("--city-id", required=True)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--download-manifest", required=True, type=Path)
     args = parser.parse_args()
-    metadata = process(args.raw_dir, args.boundary, args.output_dir, args.city_id)
+    metadata = process(
+        args.raw_dir,
+        args.boundary,
+        args.output_dir,
+        args.city_id,
+        download_manifest=args.download_manifest,
+    )
     print(json.dumps({k: metadata[k] for k in ("cityId", "shape", "validPixelCount", "coverageFraction", "outputsPromoted")}, indent=2))
     return 0
 

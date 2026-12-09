@@ -1,0 +1,43 @@
+{
+  "areaKm2": 720.0525,
+  "catalogBoundsWgs84": null,
+  "cityId": "bengaluru",
+  "crs": "EPSG:4326",
+  "features": 1,
+  "geometryTypes": [
+    "Polygon"
+  ],
+  "observedBoundsWgs84": [
+    77.4600506989484,
+    12.8336251406244,
+    77.7843613442316,
+    13.1426598294128
+  ],
+  "reviews": [
+    {
+      "decision": "approved",
+      "evidence": "Project owner explicitly approved all pending Bengaluru onboarding reviews in chat on 2026-12-08 after the checksum-bound boundary dossier was presented; the Greater Bengaluru Area jurisdiction, 2025 notification, and exact outer-boundary cross-check are accepted.",
+      "reviewedAt": "2026-12-08",
+      "reviewer": "project-owner",
+      "type": "jurisdiction_scope"
+    },
+    {
+      "decision": "approved",
+      "evidence": "Project owner explicitly approved all pending Bengaluru onboarding reviews in chat on 2026-12-08 after the checksum-bound boundary dossier was presented; the OpenCity Public Domain reuse evidence receipt and attribution record are accepted.",
+      "reviewedAt": "2026-12-08",
+      "reviewer": "project-owner",
+      "type": "reuse_terms"
+    },
+    {
+      "decision": "approved",
+      "evidence": "Project owner explicitly approved all pending Bengaluru onboarding reviews in chat on 2026-12-08 after the checksum-bound boundary dossier was presented; the disclosed make_valid repair, official-area variance, identical exterior boundary, and corporation-union micro-gap findings are accepted.",
+      "reviewedAt": "2026-12-08",
+      "reviewer": "project-owner",
+      "type": "geometry_qa"
+    }
+  ],
+  "schemaVersion": 1,
+  "sourceArtifact": "data/cities/bengaluru/boundary/municipal_boundary.geojson",
+  "valid": true,
+  "validatedAt": "2026-12-08"
+}

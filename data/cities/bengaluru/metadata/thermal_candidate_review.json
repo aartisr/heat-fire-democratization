@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "cityId": "bengaluru",
+  "status": "approved",
+  "truthStatus": "candidate_review_not_released_evidence",
+  "outputsPromoted": false,
+  "candidate": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_metadata.json",
+  "candidateSha256": "949708d12c0e91388fd3f84fe45bba51a23f3269bcb13450d7ad09cdc553c172",
+  "sceneId": "LC08_L2SP_144051_20260401_02_T1",
+  "evidenceChain": {
+    "boundary": "data/cities/bengaluru/boundary/municipal_boundary.geojson",
+    "boundarySha256": "62837c5ddd2932062198309c956fb2d0779ee1dfc44a3075503b683fd84372e3",
+    "sceneQa": "data/cities/bengaluru/thermal/qa/landsat_boundary_qa.json",
+    "sceneQaSha256": "6ef3031235ab05a24d0d979ba9eead379c75d54038a0a91332fe9c58292243c6",
+    "processingPlan": "data/cities/bengaluru/metadata/thermal_acquisition_plan.json",
+    "processingPlanSha256": "db2f57297b4da35320fc30d2bd04b1395a77850808e6d1512ced1d758558b08e"
+  },
+  "automatedChecks": [
+    {
+      "id": "candidate_contract",
+      "passed": true,
+      "detail": "Candidate arrays, mask, units, paths, checksums, and non-promotion state passed."
+    },
+    {
+      "id": "qa_selection",
+      "passed": true,
+      "detail": "Candidate matches the approved top-ranked QA scene."
+    },
+    {
+      "id": "boundary_binding",
+      "passed": true,
+      "detail": "QA report remains bound to the canonical boundary checksum."
+    },
+    {
+      "id": "within_boundary_coverage",
+      "passed": true,
+      "detail": "Post-reprojection valid coverage is 99.910706%; the generic review floor is 95%."
+    },
+    {
+      "id": "non_promotion",
+      "passed": true,
+      "detail": "Candidate remains unavailable to released map and scenario capabilities."
+    }
+  ],
+  "reviewGates": [
+    {
+      "id": "source_and_qa",
+      "decision": "approved",
+      "reviewer": "project-owner",
+      "reviewedAt": "2026-12-08",
+      "evidence": "The checksum-bound candidate matches QA-ranked scene LC08_L2SP_144051_20260401_02_T1. QA_PIXEL and QA_RADSAT exclusions, source units, Celsius conversion, array/mask alignment, and immutable candidate hashes passed the shared validator."
+    },
+    {
+      "id": "spatial_coverage",
+      "decision": "approved",
+      "reviewer": "project-owner",
+      "reviewedAt": "2026-12-08",
+      "evidence": "The candidate is bound to canonical Greater Bengaluru Area boundary SHA-256 62837c5ddd2932062198309c956fb2d0779ee1dfc44a3075503b683fd84372e3 and retains 99.910706% valid post-reprojection coverage inside that boundary, above the generic 95% review floor; missing pixels remain unavailable."
+    },
+    {
+      "id": "interpretation_and_scope",
+      "decision": "approved",
+      "reviewer": "project-owner",
+      "reviewedAt": "2026-12-08",
+      "evidence": "Approved only as one daytime observed land-surface-temperature scene for scoped investigation. It is not air temperature, personal exposure, a seasonal mean, citywide risk, or an intervention recommendation; those limitations must remain visible through promotion."
+    }
+  ],
+  "promotionEligible": true,
+  "limitations": [
+    "Land-surface temperature is not near-surface air temperature or personal exposure.",
+    "Cloud, shadow, snow, fill, and related QA pixels were excluded using QA_PIXEL bits.",
+    "Radiometric saturation and terrain occlusion were excluded using QA_RADSAT.",
+    "This is one daytime scene and does not represent a seasonal or citywide average."
+  ],
+  "nextStep": "Promote this exact checksum-bound candidate through the thermal promotion transaction; do not edit runtime manifests by hand."
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "cityId": "bengaluru",
+  "status": "processing_approved",
+  "validationType": "same_sensor_temporal_replication",
+  "purpose": "Test temporal persistence against a different acquisition without changing released evidence.",
+  "reviewer": "project-owner",
+  "reviewedAt": "2026-12-08",
+  "primaryPromotion": "data/cities/bengaluru/metadata/thermal_promotion.json",
+  "primaryPromotionSha256": "c418c1dbb64d882a60276603113c315c9f25e6693806df9c1f6b1b52a68013c6",
+  "sceneQaReport": "data/cities/bengaluru/thermal/qa/landsat_boundary_qa.json",
+  "sceneQaReportSha256": "6ef3031235ab05a24d0d979ba9eead379c75d54038a0a91332fe9c58292243c6",
+  "selectedCandidate": {
+    "sceneId": "LC09_L2SP_144051_20260324_02_T1",
+    "qaRank": 2,
+    "acquiredAt": "2026-03-24T05:10:48.035789Z",
+    "validFractionWithinBoundary": 0.9998614247779988,
+    "independentSensor": false
+  },
+  "outputsPromoted": false,
+  "limitations": [
+    "This is same-product temporal replication, not independent-sensor validation.",
+    "The replication output cannot replace or modify released thermal evidence.",
+    "A separate independent source and accountable review are still required before graph-layer release."
+  ]
+}

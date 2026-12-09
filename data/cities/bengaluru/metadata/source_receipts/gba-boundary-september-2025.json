@@ -1,0 +1,21 @@
+{
+  "acquisitionMethod": "Internet Archive replay of the exact original OpenCity upload captured 2026-01-20",
+  "archiveCdxDigest": "IECI4AEV2D7DQMVR5YM3LGTVRX6MLEJ4",
+  "archiveReplayUrl": "https://web.archive.org/web/20260120004726id_/https://data.opencity.in/dataset/3faa72e4-688f-4896-bfbb-0ee5a848bbd6/resource/a8a9de49-7455-44bc-80dc-e6640014ac19/download/53329777-285d-43d6-b2cf-dd54900d4dc6.kml",
+  "archiveTimestamp": "20260120004726",
+  "artifact": "data/cities/bengaluru/sources/gba-boundary-september-2025.kml",
+  "bytes": 101662,
+  "cityId": "bengaluru",
+  "immutable": true,
+  "mediaType": "application/vnd.google-earth.kml+xml",
+  "promotionStatus": "quarantined",
+  "publisher": "OpenCity Urban Data Portal; source attributed to Government of Karnataka GIS viewer",
+  "retrievedAt": "2026-12-08",
+  "reuseEvidenceUrl": "https://data.opencity.in/dataset/3faa72e4-688f-4896-bfbb-0ee5a848bbd6/resource/a8a9de49-7455-44bc-80dc-e6640014ac19",
+  "reuseTerms": "Other (Public Domain), as published in OpenCity resource metadata",
+  "schemaVersion": 1,
+  "sha256": "db5a4ffa54f1bb491aa7505bbfcbb4c8d7eca5b2526b5f6477d705a8171eefc0",
+  "sourceId": "gba-boundary-september-2025",
+  "sourceRole": "boundary_candidate",
+  "sourceUrl": "https://data.opencity.in/dataset/3faa72e4-688f-4896-bfbb-0ee5a848bbd6/resource/a8a9de49-7455-44bc-80dc-e6640014ac19/download/53329777-285d-43d6-b2cf-dd54900d4dc6.kml"
+}

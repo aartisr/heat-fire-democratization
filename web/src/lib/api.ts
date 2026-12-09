@@ -338,8 +338,8 @@ export async function getCity(cityId: string, signal?: AbortSignal): Promise<Cit
   return fetchJson<CityProfile>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}`, { signal });
 }
 
-export async function getCityOnboardingContract(cityId: string): Promise<CityOnboardingContract> {
-  return fetchJson<CityOnboardingContract>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/onboarding-contract`);
+export async function getCityOnboardingContract(cityId: string, signal?: AbortSignal): Promise<CityOnboardingContract> {
+  return fetchJson<CityOnboardingContract>(`/v1/cities/${encodeURIComponent(normalizeCityKey(cityId))}/onboarding-contract`, { signal });
 }
 
 export async function getAddressAdviceContext(cityId: string): Promise<AddressAdviceContext> {
@@ -518,11 +518,14 @@ export async function onboardCity(input: CityOnboardingInput): Promise<CityOnboa
   return fetchJson("/v1/cities/onboard", {
     method: "POST",
     body: JSON.stringify({
+      cityId: input.cityId,
       name: input.name,
       region: input.region,
       population: input.population,
       boundarySource: input.boundarySource,
       notes: input.notes,
+      jurisdictionId: input.jurisdictionId,
+      jurisdictionType: input.jurisdictionType,
       boundary_path: isCatalog ? input.boundaryPath || null : null,
       boundary_file_name: isUpload ? input.boundaryFileName : null,
       boundary_geojson_text: isUpload ? input.boundaryGeojsonText : null,

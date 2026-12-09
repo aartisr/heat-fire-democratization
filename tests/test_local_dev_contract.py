@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+from core.city_release_contract import validate_city_release_state
+
 
 def test_web_dev_starts_api_capable_runner_and_vite_proxies_api():
     root = Path(__file__).parents[1]
@@ -161,18 +163,32 @@ def test_city_directory_has_generated_catalog_fallback_and_truthful_api_states()
     assert "citiesQuery.refetch()" in page
 
 
-def test_every_catalog_city_uses_the_same_manifest_layer_contract():
+def test_catalog_cities_use_the_release_contract_without_faking_capabilities():
     root = Path(__file__).parents[1]
     catalog = __import__("json").loads((root / "data/city_catalog.json").read_text())
     for city in catalog["cities"]:
         if city["id"] == "custom":
             continue
+        release = validate_city_release_state(root, city["id"])
+        assert release["valid"] is True, release["errors"]
         manifest_path = root / f"data/cities/{city['id']}/metadata/map_layers.json"
-        assert manifest_path.exists(), f"{city['id']} must declare one map-layer manifest"
+        if not manifest_path.exists():
+            assert release["mode"] in {"identity_only", "boundary_only"}
+            continue
         manifest = __import__("json").loads(manifest_path.read_text())
         assert manifest["cityId"] == city["id"]
         assert manifest["schemaVersion"] == 1
-        assert set(("cheeger", "coolingAccess")).issubset(manifest["layers"])
+        if release["mode"] in {"full_study", "scoped_review"}:
+            assert set(("cheeger", "coolingAccess")).issubset(manifest["layers"])
+        elif release["mode"] == "thermal_only":
+            assert manifest["layers"] == {}
+            assert manifest.get("reviewOnly") is False
+            assert release["capabilities"] == {
+                "boundary": True,
+                "thermal": True,
+                "spectral": False,
+                "actionReadiness": False,
+            }
         for relative_path in [manifest["boundary"], *manifest["layers"].values()]:
             if not isinstance(relative_path, str) or not relative_path.startswith(f"data/cities/{city['id']}/"):
                 continue
@@ -226,9 +242,10 @@ def test_action_view_is_exclusive_and_has_distinct_amber_encoding():
 def test_city_switch_resets_city_scoped_map_layers_and_source_selection():
     component = (Path(__file__).parents[1] / "web/src/components/city-heat-map.tsx").read_text()
     city_reset = component.split("// Layer visibility is city-scoped.", 1)[1].split("}, [data.cityId]);", 1)[0]
-    assert 'setMapLens("priority")' in city_reset
-    assert "setShowActionReadiness(false)" in city_reset
-    assert "setShowThermalSurface(false)" in city_reset
+    assert "deriveCityMapDefaultExperience(data)" in city_reset
+    assert "setMapLens(nextExperience.lens)" in city_reset
+    assert "setShowActionReadiness(nextExperience.showActionReadiness)" in city_reset
+    assert "setShowThermalSurface(nextExperience.showThermalSurface)" in city_reset
     assert 'setSelectedThermalSourceId(data.thermalSources[0]?.id ?? "none")' in city_reset
 
 

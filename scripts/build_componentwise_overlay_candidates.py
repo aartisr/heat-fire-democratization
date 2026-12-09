@@ -218,7 +218,7 @@ def build_candidates(metadata_path: Path, boundary_path: Path, output_dir: Path,
     for name, features in output_features.items():
         path = output_dir / f"{name}_candidate.geojson"
         path.write_text(json.dumps({"type": "FeatureCollection", "features": features}, indent=2) + "\n", encoding="utf-8")
-    report = {"cityId": metadata["cityId"], "status": "componentwise_candidate_not_promoted", "inputMetadata": str(metadata_path), "componentCountInSourceMask": count, "eligibleSourceComponents": len(candidates), "spectralComponents": metrics, "overlayFiles": {name: str(output_dir / f"{name}_candidate.geojson") for name in output_features}, "outputsPromoted": False, "interpretation": "All overlays are component-level candidates. Features carry component IDs and must not be interpreted as a citywide field or ranking."}
+    report = {"schemaVersion": 1, "cityId": metadata["cityId"], "status": "componentwise_candidate_not_promoted", "inputMetadata": str(metadata_path), "minimumSourcePixels": minimum_pixels, "maxComponents": max_components, "maxAnalyzedDimension": max_size, "componentCountInSourceMask": count, "eligibleSourceComponents": len(candidates), "spectralComponents": metrics, "overlayFiles": {name: str(output_dir / f"{name}_candidate.geojson") for name in output_features}, "outputsPromoted": False, "interpretation": "All overlays are component-level candidates. Features carry component IDs and must not be interpreted as a citywide field or ranking."}
     (output_dir / "overlay_candidate_metadata.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
 

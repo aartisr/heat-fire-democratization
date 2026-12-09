@@ -54,6 +54,7 @@ export type CityIntelligenceOverviewProps = {
   nextCards: InfoCard[];
   nextAction?: HeroAction | null;
   onOpenAtlas?: () => void;
+  atlasActionLabel?: string | null;
   showJourney?: boolean;
 };
 
@@ -67,6 +68,7 @@ export function CityIntelligenceOverview({
   journeyCards,
   nextAction,
   onOpenAtlas,
+  atlasActionLabel = "See where heat needs attention",
   showJourney = true,
 }: CityIntelligenceOverviewProps) {
   const primaryJourney = journeyCards.slice(0, 3);
@@ -78,9 +80,9 @@ export function CityIntelligenceOverview({
           <h1>{title}</h1>
           <p>{narrative}</p>
           <div className="quick-links">
-            {onOpenAtlas ? (
+            {onOpenAtlas && atlasActionLabel ? (
               <button type="button" className="button-link" onClick={onOpenAtlas}>
-                See where heat needs attention
+                {atlasActionLabel}
               </button>
             ) : null}
             {heroActions.map((action) => (

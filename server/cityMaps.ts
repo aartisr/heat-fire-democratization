@@ -37,14 +37,14 @@ interface Bounds {
 
 const THERMAL_CORRIDOR_QUANTILE = 0.85;
 const renderContractPath = resolveSafeRepoPath("data/render_contract.json");
-let renderContract: { maxApiOverlayFeatures?: number; maxBrowserOverlayBytes?: number } = {};
+let renderContract: { maxApiOverlayFeatures?: number; maxBrowserOverlayBytes?: number; maxThermalDisplayCells?: number } = {};
 try {
   if (renderContractPath) renderContract = JSON.parse(fs.readFileSync(renderContractPath, "utf-8")) as typeof renderContract;
 } catch {
   renderContract = {};
 }
 
-const MAX_THERMAL_DISPLAY_CELLS = 25_000;
+const MAX_THERMAL_DISPLAY_CELLS = renderContract.maxThermalDisplayCells ?? 1_600;
 const MAX_SPATIAL_PATTERN_PREVIEW_CELLS = 1_200;
 const MAX_API_OVERLAY_FEATURES = renderContract.maxApiOverlayFeatures ?? 1_200;
 
@@ -139,7 +139,9 @@ function loadCityMapManifest(cityId: string): CityMapManifest | null {
   if (!resolved || !fs.existsSync(resolved)) return null;
   try {
     const parsed = JSON.parse(fs.readFileSync(resolved, "utf-8")) as CityMapManifest;
-    if (parsed.cityId !== cityId || !parsed.boundary || !parsed.layers?.cheeger || !parsed.layers?.coolingAccess) return null;
+    const hasSpectralTriad = Boolean(parsed.layers?.cheeger && parsed.layers?.coolingAccess);
+    const hasThermalEvidence = typeof parsed.thermalMetadata === "string";
+    if (parsed.cityId !== cityId || !parsed.boundary || !parsed.layers || (!hasSpectralTriad && !hasThermalEvidence)) return null;
     return parsed;
   } catch {
     return null;
@@ -448,9 +450,9 @@ function loadThermalSources(cityId: string, boundaryFc: GeoJsonFeatureCollection
       rowEnd = Math.min(rows, Math.ceil((maxLat - boundaryBounds.minLat) / latStep) + 3);
     }
     const croppedArea = Math.max(1, (rowEnd - rowStart) * (colEnd - colStart));
-    const displayStride = Math.max(1, Math.ceil(Math.sqrt(croppedArea / MAX_THERMAL_DISPLAY_CELLS)));
+    let displayStride = Math.max(1, Math.ceil(Math.sqrt(croppedArea / MAX_THERMAL_DISPLAY_CELLS)));
 
-    const cellsInside: Array<{
+    type SampledThermalCell = {
       row: number;
       col: number;
       value: number;
@@ -458,23 +460,41 @@ function loadThermalSources(cityId: string, boundaryFc: GeoJsonFeatureCollection
       rightLng: number;
       bottomLat: number;
       topLat: number;
-    }> = [];
+    };
 
-    for (let r = rowStart; r < rowEnd; r += displayStride) {
-      const topLat = maxLat - r * latStep;
-      const bottomLat = Math.max(minLat, topLat - latStep * displayStride);
-      const centerLat = 0.5 * (topLat + bottomLat);
-      for (let c = colStart; c < colEnd; c += displayStride) {
-        const value = parsed.data[r][c];
-        if (!Number.isFinite(value)) continue;
-        const leftLng = minLng + c * lngStep;
-        const rightLng = Math.min(maxLng, leftLng + lngStep * displayStride);
-        const centerLng = 0.5 * (leftLng + rightLng);
-        if (boundaryPolygons.length && !pointInBoundary(centerLng, centerLat, boundaryPolygons)) {
-          continue;
+    const sampleCells = (stride: number): SampledThermalCell[] => {
+      const sampled: SampledThermalCell[] = [];
+      for (let r = rowStart; r < rowEnd; r += stride) {
+        const topLat = maxLat - r * latStep;
+        const bottomLat = Math.max(minLat, topLat - latStep * stride);
+        const centerLat = 0.5 * (topLat + bottomLat);
+        for (let c = colStart; c < colEnd; c += stride) {
+          const value = parsed.data[r][c];
+          if (!Number.isFinite(value)) continue;
+          const leftLng = minLng + c * lngStep;
+          const rightLng = Math.min(maxLng, leftLng + lngStep * stride);
+          const centerLng = 0.5 * (leftLng + rightLng);
+          if (boundaryPolygons.length && !pointInBoundary(centerLng, centerLat, boundaryPolygons)) {
+            continue;
+          }
+          sampled.push({ row: r, col: c, value, leftLng, rightLng, bottomLat, topLat });
         }
-        cellsInside.push({ row: r, col: c, value, leftLng, rightLng, bottomLat, topLat });
       }
+      return sampled;
+    };
+
+    let cellsInside = sampleCells(displayStride);
+    const minimumDetailCells = Math.min(1_000, MAX_THERMAL_DISPLAY_CELLS);
+    while (cellsInside.length < minimumDetailCells && displayStride > 1) {
+      displayStride -= 1;
+      cellsInside = sampleCells(displayStride);
+    }
+    if (cellsInside.length > MAX_THERMAL_DISPLAY_CELLS) {
+      const sourceCount = cellsInside.length;
+      cellsInside = Array.from(
+        { length: MAX_THERMAL_DISPLAY_CELLS },
+        (_, index) => cellsInside[Math.floor(index * sourceCount / MAX_THERMAL_DISPLAY_CELLS)],
+      );
     }
 
     if (!cellsInside.length) continue;
@@ -797,6 +817,7 @@ function buildManifestCityMap(cityId: string): Record<string, unknown> {
   }
 
   const manifest = loadCityMapManifest(key);
+  const thermalOnly = Boolean(manifest?.thermalMetadata && !manifest?.layers.cheeger && !manifest?.layers.coolingAccess);
   const boundaryRel = manifest?.boundary ?? `data/cities/${key}/boundary/municipal_boundary.geojson`;
   const bottleneckRel = manifest?.layers.cheeger ?? `data/cities/${key}/overlays/cheeger_bottleneck.geojson`;
   const coolingRel = manifest?.layers.coolingAccess ?? `data/cities/${key}/overlays/cooling_access.geojson`;
@@ -1062,6 +1083,45 @@ function buildManifestCityMap(cityId: string): Record<string, unknown> {
       ? `${profile.name}'s technically validated package has ${heatZones.length} Cheeger boundary candidates, ${accessZones.length} cooling-access cells, and ${thermalSources.length} thermal source surfaces available for coverage-constrained investigation.`
       : `${profile.name}'s bundled analysis has ${heatZones.length} bottleneck cells, ${accessZones.length} cooling-access cells, and ${thermalSources.length} full thermal source surfaces available for study.`,
   };
+
+  if (thermalOnly) {
+    payload.heatZones = [];
+    payload.accessZones = [];
+    payload.fullHeatZoneCount = 0;
+    payload.fullAccessZoneCount = 0;
+    payload.highlights = [];
+    payload.legend = [
+      { label: "Observed land-surface temperature", color: "#f97316", description: "Reviewed QA-masked satellite surface temperature; not air temperature or exposure." },
+      { label: "Municipal boundary", color: "#0f172a", description: `${profile.name} boundary from the registered city manifest.` },
+    ];
+    payload.artifactPaths = [boundaryRel, ...thermalSources.map((source) => String(source.filePath))];
+    payload.heatGeojson = null;
+    payload.accessGeojson = null;
+    payload.actionReadinessGeojson = null;
+    payload.fiedlerPartitionGeojson = null;
+    payload.overlayAssets = { coolingAccessUrl: null, cheegerUrl: null, actionReadinessUrl: null, fiedlerPartitionUrl: null, observedHeatUrl: null };
+    payload.truthMode = {
+      headline: `${profile.name} has reviewed observed thermal evidence within its registered boundary; spectral planning layers are not released.`,
+      interpretationStatus: "observed",
+      methodology: "Loads the checksum-bound thermal source registered by the city manifest and clips display cells to the verified boundary.",
+      caution: "Land-surface temperature is not near-surface air temperature, personal exposure, a seasonal mean, a priority ranking, or an intervention recommendation.",
+      notes: ["Unavailable pixels remain unavailable.", "Candidate spectral and action layers are intentionally hidden until their own release gates pass."],
+    };
+    payload.layerProvenance = [
+      { id: `${profile.id}-boundary`, label: `${profile.name} municipal boundary`, truthStatus: "observed", sourceType: "geojson", filePath: boundaryRel, method: "Registered boundary geometry.", primaryFields: [], limitations: ["Administrative geometry used for clipping and extent framing."] },
+      ...thermalSources.map((source) => ({
+        id: `thermal-${String(source.id)}`,
+        label: String(source.sourceName),
+        truthStatus: String(source.truthStatus),
+        sourceType: "registered_thermal_source",
+        filePath: String(source.filePath),
+        method: "Reviewed georeferenced thermal evidence loaded from the canonical city manifest.",
+        primaryFields: ["temp_c", "row", "col"],
+        limitations: ["Single-scene land-surface temperature is not air temperature, exposure, or a seasonal mean."],
+      })),
+    ];
+    payload.narrative = `${profile.name} has one reviewed observed thermal surface available for scoped inspection; priority and scenario layers remain gated.`;
+  }
 
   cachedManifestMaps.set(key, payload);
   return payload;

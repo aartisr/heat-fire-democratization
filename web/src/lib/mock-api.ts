@@ -203,13 +203,13 @@ export async function listRuns(): Promise<RunRecord[]> {
 
 export async function onboardCity(input: CityOnboardingInput): Promise<CityProfile> {
   const city: CityProfile = {
-    id: normalizeCatalogCityKey(input.name),
+    id: normalizeCatalogCityKey(input.cityId ?? input.name),
     name: input.name.trim(),
     region: input.region.trim() || "Custom",
     population: input.population.trim() || "Unknown",
-    status: input.boundarySource === "demo" ? "Ready" : "Needs boundary",
-    bundled: input.boundarySource === "demo",
-    baselineTempC: 32.5,
+    status: "Needs boundary",
+    bundled: false,
+    baselineTempC: null,
     canopyCoverage: "Unknown",
     planningCostMultiplier: 1.0,
     description: input.notes.trim() || "Onboarded through the TanStack city wizard.",

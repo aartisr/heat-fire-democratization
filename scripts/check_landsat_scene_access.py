@@ -43,9 +43,9 @@ def inspect_asset(url: str, timeout: int = 20) -> dict[str, Any]:
 def check_scene(inventory: Path, scene_id: str) -> dict[str, Any]:
     scene = load_scene(inventory, scene_id)
     assets = scene.get("assets", {})
-    urls = {key: assets[key]["href"] for key in ("lwir11", "qa_pixel") if assets.get(key, {}).get("href")}
+    urls = {key: assets[key]["href"] for key in ("lwir11", "qa_pixel", "qa_radsat") if assets.get(key, {}).get("href")}
     checks = {key: inspect_asset(url) for key, url in urls.items()}
-    readable = len(urls) == 2 and all(item["readable"] for item in checks.values())
+    readable = len(urls) == 3 and all(item["readable"] for item in checks.values())
     return {"sceneId": scene_id, "readable": readable, "assets": checks}
 
 

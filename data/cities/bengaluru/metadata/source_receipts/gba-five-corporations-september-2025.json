@@ -1,0 +1,21 @@
+{
+  "acquisitionMethod": "Internet Archive replay of the exact original OpenCity upload captured 2026-01-19",
+  "archiveCdxDigest": "ZEELHULJEJCEOOTKRRWK7Z4RHBZUZB6F",
+  "archiveReplayUrl": "https://web.archive.org/web/20260119233840id_/https://data.opencity.in/dataset/3faa72e4-688f-4896-bfbb-0ee5a848bbd6/resource/06a9389c-8a3d-4a91-bf61-1df0dc7ffa28/download/790f6df1-45dc-4096-b4ed-53a4c3743d58.kml",
+  "archiveTimestamp": "20260119233840",
+  "artifact": "data/cities/bengaluru/sources/gba-five-corporations-september-2025.kml",
+  "bytes": 347139,
+  "cityId": "bengaluru",
+  "immutable": true,
+  "mediaType": "application/vnd.google-earth.kml+xml",
+  "promotionStatus": "quarantined",
+  "publisher": "OpenCity Urban Data Portal; source attributed to Government of Karnataka GIS viewer",
+  "retrievedAt": "2026-12-08",
+  "reuseEvidenceUrl": "https://data.opencity.in/dataset/greater-bengaluru-authority-corporations-delimitation-2025/resource/06a9389c-8a3d-4a91-bf61-1df0dc7ffa28",
+  "reuseTerms": "Other (Public Domain), as published in OpenCity resource metadata",
+  "schemaVersion": 1,
+  "sha256": "e6805a12d137f1d16b3b0556ed5fcba70f57319205b03e65fc0023704198f5ab",
+  "sourceId": "gba-five-corporations-september-2025",
+  "sourceRole": "boundary_crosscheck",
+  "sourceUrl": "https://data.opencity.in/dataset/3faa72e4-688f-4896-bfbb-0ee5a848bbd6/resource/06a9389c-8a3d-4a91-bf61-1df0dc7ffa28/download/790f6df1-45dc-4096-b4ed-53a4c3743d58.kml"
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "cityId": "bengaluru",
+  "providerAdapter": "ecostress_l2t_lste_v002",
+  "inventoryPath": "data/cities/bengaluru/thermal/provider_responses/ecostress-l2t-lste-v002.json",
+  "inventorySha256": "5c6191810b1dbaaaa00b6864dd62035d26871521af8701a77874e501dd14b3ef",
+  "referenceObservedAt": "2026-04-01T05:10:29.665872Z",
+  "selectionMethod": "paired adjacent tiles first, then minimum absolute time from the registered reference observation",
+  "selectedOverpasses": [
+    {
+      "capturedAt": "2026-03-27T06:20:07.846Z",
+      "differenceFromReferenceHours": 118.839,
+      "tileIds": [
+        "43PGQ",
+        "43PHQ"
+      ],
+      "granuleIds": [
+        "ECOv002_L2T_LSTE_43789_001_43PGQ_20260327T062007_0713_02",
+        "ECOv002_L2T_LSTE_43789_001_43PHQ_20260327T062007_0713_02"
+      ],
+      "coverageStatus": "candidate_pair_requires_boundary_qa"
+    },
+    {
+      "capturedAt": "2026-04-07T12:26:24.222Z",
+      "differenceFromReferenceHours": 151.265,
+      "tileIds": [
+        "43PGQ",
+        "43PHQ"
+      ],
+      "granuleIds": [
+        "ECOv002_L2T_LSTE_43964_020_43PGQ_20260407T122624_0713_01",
+        "ECOv002_L2T_LSTE_43964_020_43PHQ_20260407T122624_0713_01"
+      ],
+      "coverageStatus": "candidate_pair_requires_boundary_qa"
+    }
+  ],
+  "selectedGranuleIds": [
+    "ECOv002_L2T_LSTE_43789_001_43PGQ_20260327T062007_0713_02",
+    "ECOv002_L2T_LSTE_43789_001_43PHQ_20260327T062007_0713_02",
+    "ECOv002_L2T_LSTE_43964_020_43PGQ_20260407T122624_0713_01",
+    "ECOv002_L2T_LSTE_43964_020_43PHQ_20260407T122624_0713_01"
+  ],
+  "status": "ready_for_authenticated_download",
+  "outputsPromoted": false,
+  "limitations": [
+    "Metadata proximity does not establish cloud-free or boundary-complete coverage.",
+    "Every downloaded tile must pass QC, boundary masking, provenance, and independent-sensor comparison before promotion.",
+    "Earthdata credentials and session cookies are runtime-only and are never written to this plan."
+  ]
+}

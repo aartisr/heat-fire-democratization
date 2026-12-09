@@ -19,7 +19,6 @@ _THERMAL_CORRIDOR_QUANTILE = 0.85
 # raster is cropped to the city's boundary before this budget is applied, so
 # increasing it improves city detail without scanning or serializing the full
 # satellite footprint.
-_MAX_THERMAL_DISPLAY_CELLS = 25_000
 _RENDER_CONTRACT_PATH = Path(__file__).resolve().parents[1] / "data" / "render_contract.json"
 try:
     _RENDER_CONTRACT = json.loads(_RENDER_CONTRACT_PATH.read_text(encoding="utf-8"))
@@ -27,6 +26,7 @@ except (OSError, ValueError):
     _RENDER_CONTRACT = {}
 
 _MAX_API_OVERLAY_FEATURES = int(_RENDER_CONTRACT.get("maxApiOverlayFeatures", 1_200))
+_MAX_THERMAL_DISPLAY_CELLS = int(_RENDER_CONTRACT.get("maxThermalDisplayCells", 1_600))
 # LISA is an optional diagnostic, not an authoritative map layer. Keep its
 # bounded preview small enough that a base-map request cannot be dominated by
 # 99-permutation statistics over a citywide thermal surface.
@@ -270,6 +270,11 @@ def _resolve_thermal_metadata_path(repo_root: Path, city_key: str) -> Path | Non
         registered_path = artifact_path(repo_root, artifact_id)
         if registered_path is not None:
             return registered_path
+    canonical = repo_root / "data" / "cities" / city_key / "metadata" / "thermal_sources.json"
+    if canonical.exists():
+        from .thermal_promotion import validate_thermal_promotion
+        if validate_thermal_promotion(repo_root, city_key).get("promotionEligible") is True:
+            return canonical
     for candidate in (
         repo_root / "data" / "metadata" / f"{city_key}_thermal_sources.json",
         repo_root / "data" / "thermal" / city_key / "metadata.json",
@@ -367,21 +372,35 @@ def _load_thermal_surfaces(
         cropped_area = max(1, (row_end - row_start) * (col_end - col_start))
         display_stride = max(1, math.ceil(math.sqrt(cropped_area / _MAX_THERMAL_DISPLAY_CELLS)))
 
-        cells_inside: list[tuple[int, int, float, float, float, float, float]] = []
-        for row in range(row_start, row_end, display_stride):
-            top_lat = max_lat - (row * lat_step)
-            bottom_lat = max(min_lat, top_lat - (lat_step * display_stride))
-            center_lat = 0.5 * (top_lat + bottom_lat)
-            for col in range(col_start, col_end, display_stride):
-                value = float(surface[row, col] if hasattr(surface, "shape") else surface[row][col])
-                if not math.isfinite(value):
-                    continue
-                left_lng = min_lng + (col * lng_step)
-                right_lng = min(max_lng, left_lng + (lng_step * display_stride))
-                center_lng = 0.5 * (left_lng + right_lng)
-                if boundary_polygons and not _point_in_boundary(center_lng, center_lat, boundary_polygons, boundary_polygon_bounds):
-                    continue
-                cells_inside.append((row, col, value, left_lng, right_lng, bottom_lat, top_lat))
+        def sample_cells(stride: int) -> list[tuple[int, int, float, float, float, float, float]]:
+            sampled: list[tuple[int, int, float, float, float, float, float]] = []
+            for row in range(row_start, row_end, stride):
+                top_lat = max_lat - (row * lat_step)
+                bottom_lat = max(min_lat, top_lat - (lat_step * stride))
+                center_lat = 0.5 * (top_lat + bottom_lat)
+                for col in range(col_start, col_end, stride):
+                    value = float(surface[row, col] if hasattr(surface, "shape") else surface[row][col])
+                    if not math.isfinite(value):
+                        continue
+                    left_lng = min_lng + (col * lng_step)
+                    right_lng = min(max_lng, left_lng + (lng_step * stride))
+                    center_lng = 0.5 * (left_lng + right_lng)
+                    if boundary_polygons and not _point_in_boundary(center_lng, center_lat, boundary_polygons, boundary_polygon_bounds):
+                        continue
+                    sampled.append((row, col, value, left_lng, right_lng, bottom_lat, top_lat))
+            return sampled
+
+        cells_inside = sample_cells(display_stride)
+        minimum_detail_cells = min(1_000, _MAX_THERMAL_DISPLAY_CELLS)
+        # Bounding-box area overestimates thin or multipart city geometry. Step
+        # down only when the first sample undershoots the useful-detail floor,
+        # then cap deterministically so response size remains contractual.
+        while len(cells_inside) < minimum_detail_cells and display_stride > 1:
+            display_stride -= 1
+            cells_inside = sample_cells(display_stride)
+        if len(cells_inside) > _MAX_THERMAL_DISPLAY_CELLS:
+            source_count = len(cells_inside)
+            cells_inside = [cells_inside[(index * source_count) // _MAX_THERMAL_DISPLAY_CELLS] for index in range(_MAX_THERMAL_DISPLAY_CELLS)]
 
         if not cells_inside:
             continue
@@ -412,6 +431,7 @@ def _load_thermal_surfaces(
                 "gridCols": cols,
                 "is_heat_corridor": value >= threshold,
                 "truthStatus": str(raw_meta.get("truthStatus", "derived")),
+                "citywide": bool(raw_meta.get("citywide", False)),
                 "isModeled": bool(modeled_mask is not None and modeled_mask[row, col]),
                 "cellTruthStatus": "modeled" if modeled_mask is not None and modeled_mask[row, col] else "observed",
             }
@@ -442,6 +462,7 @@ def _load_thermal_surfaces(
                 "corridorQuantile": _THERMAL_CORRIDOR_QUANTILE,
                 "gridBoundsWgs84": [min_lng, min_lat, max_lng, max_lat],
                 "truthStatus": str(raw_meta.get("truthStatus", "derived")),
+                "citywide": bool(raw_meta.get("citywide", False)),
                 "modeledCellCount": int(raw_meta.get("modeledCellCount", 0) or 0),
                 "observedCellCount": int(raw_meta.get("observedCellCount", 0) or 0),
                 "validationRmseC": float(raw_meta.get("validation", {}).get("rmseC", 0.0) or 0.0) if isinstance(raw_meta.get("validation"), dict) else None,
@@ -946,8 +967,82 @@ def _overlay_features(path: Path, score_key: str, score_label: str, bounds: tupl
     return overlays
 
 
+def _city_map_artifact_version(city_key: str) -> tuple[tuple[str, int, int], ...]:
+    """Version the cache from every registered input that can change a map.
+
+    City evidence is promoted by writing manifests and immutable artifacts. A
+    cache keyed only by city name can therefore survive a promotion and serve
+    a truthful-but-obsolete empty atlas until the process restarts. This cheap
+    stat-based version is the runtime half of the city evidence contract: a
+    changed registration or referenced artifact always creates a new cache
+    entry, while unchanged cities retain the expensive parsed geometry.
+    """
+    repo_root = Path(__file__).resolve().parents[1]
+    city_root = repo_root / "data" / "cities" / city_key
+    metadata_root = city_root / "metadata"
+    candidates: set[Path] = {
+        _RENDER_CONTRACT_PATH,
+        metadata_root / "map_layers.json",
+        metadata_root / "thermal_sources.json",
+    }
+    candidates.update(metadata_root.glob("*.json"))
+
+    boundary_path = resolve_boundary_path(city_key, repo_root=repo_root)
+    if boundary_path is not None:
+        candidates.add(boundary_path)
+
+    experience = resolve_city_experience(city_key)
+    bundle = experience.spectral_bundle
+    if bundle is not None:
+        for artifact_id in (
+            bundle.boundary_artifact_id,
+            bundle.bottleneck_artifact_id,
+            bundle.cooling_artifact_id,
+            bundle.action_readiness_artifact_id,
+        ):
+            if artifact_id:
+                resolved = artifact_path(repo_root, artifact_id)
+                if resolved is not None:
+                    candidates.add(resolved)
+
+    # Metadata is the authoritative registration layer. Include every local
+    # referenced file so replacing a raster or overlay without changing its
+    # path still invalidates the parsed map.
+    def add_references(value: Any) -> None:
+        if isinstance(value, dict):
+            for nested in value.values():
+                add_references(nested)
+        elif isinstance(value, list):
+            for nested in value:
+                add_references(nested)
+        elif isinstance(value, str) and value.startswith("data/"):
+            candidates.add(repo_root / value)
+
+    for metadata_path in tuple(candidates):
+        if metadata_path.suffix.lower() != ".json" or not metadata_path.exists():
+            continue
+        try:
+            add_references(json.loads(metadata_path.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            continue
+
+    versions: list[tuple[str, int, int]] = []
+    for path in sorted(candidates, key=str):
+        try:
+            stat = path.stat()
+            versions.append((str(path), stat.st_mtime_ns, stat.st_size))
+        except OSError:
+            versions.append((str(path), 0, 0))
+    return tuple(versions)
+
+
 @lru_cache(maxsize=32)
-def _bundled_map(city_key: str, city_name: str) -> dict[str, Any]:
+def _bundled_map_cached(
+    city_key: str,
+    city_name: str,
+    artifact_version: tuple[tuple[str, int, int], ...],
+) -> dict[str, Any]:
+    del artifact_version
     repo_root = Path(__file__).resolve().parents[1]
     experience = resolve_city_experience(city_key)
     spectral_bundle = experience.spectral_bundle
@@ -1251,8 +1346,13 @@ def _bundled_map(city_key: str, city_name: str) -> dict[str, Any]:
 
 
 @lru_cache(maxsize=32)
-def _registered_evidence_map(city_key: str, city_name: str) -> dict[str, Any] | None:
+def _registered_evidence_map_cached(
+    city_key: str,
+    city_name: str,
+    artifact_version: tuple[tuple[str, int, int], ...],
+) -> dict[str, Any] | None:
     """Render registered observed evidence before a city has a spectral triad."""
+    del artifact_version
     repo_root = Path(__file__).resolve().parents[1]
     boundary_path = resolve_boundary_path(city_key, repo_root=repo_root)
     if boundary_path is None:
@@ -1277,11 +1377,16 @@ def _registered_evidence_map(city_key: str, city_name: str) -> dict[str, Any] | 
     ]) or boundary_bounds
     candidate_root = repo_root / "data" / "cities" / city_key / "overlays"
     candidate_dir = None
-    for metadata_path in sorted(candidate_root.glob("*/overlay_candidate_metadata.json")):
-        metadata = _load_json(metadata_path)
-        if isinstance(metadata, dict) and metadata.get("status") == "componentwise_candidate_not_promoted" and metadata.get("outputsPromoted") is False:
-            candidate_dir = metadata_path.parent
-            break
+    release_manifest = _load_json(repo_root / "data" / "cities" / city_key / "metadata" / "map_layers.json")
+    # Staging folders are not runtime registration. Candidate overlays become
+    # visible only through an explicit review-only manifest; a thermal-only
+    # release must never expose the next unfinished analysis slice by filename.
+    if isinstance(release_manifest, dict) and release_manifest.get("reviewOnly") is True:
+        for metadata_path in sorted(candidate_root.glob("*/overlay_candidate_metadata.json")):
+            metadata = _load_json(metadata_path)
+            if isinstance(metadata, dict) and metadata.get("status") == "componentwise_candidate_not_promoted" and metadata.get("outputsPromoted") is False:
+                candidate_dir = metadata_path.parent
+                break
     if candidate_dir is None:
         candidate_dir = candidate_root / "__no_candidate__"
     candidate_cheeger_path = candidate_dir / "cheeger_candidate.geojson"
@@ -1456,10 +1561,11 @@ def _generic_map(city_key: str, city_name: str) -> dict[str, Any]:
 def city_map_payload(city: str | None) -> dict[str, Any]:
     profile = get_city_profile(city)
     key = normalize_city_key(city or profile.key)
+    artifact_version = _city_map_artifact_version(key)
     if resolve_city_experience(key).spectral_bundle is not None:
-        cached_payload = _bundled_map(profile.key, profile.name)
+        cached_payload = _bundled_map_cached(profile.key, profile.name, artifact_version)
     else:
-        evidence_map = _registered_evidence_map(profile.key, profile.name)
+        evidence_map = _registered_evidence_map_cached(profile.key, profile.name, artifact_version)
         cached_payload = evidence_map if evidence_map is not None else _generic_map(profile.key, profile.name)
     # Only top-level live-adapter fields and thermalSources are changed below.
     # A full JSON round-trip copied the entire 10+ MB GeoJSON graph for every

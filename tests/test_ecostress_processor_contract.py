@@ -11,3 +11,5 @@ def test_ecostress_processor_has_explicit_quality_and_promotion_gates():
     assert "water == 0" in source
     assert '"outputsPromoted": False' in source
     assert "studyAreaPixelCount" in source
+    assert "validate_download_manifest" in source
+    assert "exactly one selected overpass" in source

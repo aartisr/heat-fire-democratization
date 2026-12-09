@@ -10,7 +10,7 @@ interface CityCatalogRecord {
   name: string;
   region: string;
   population: string;
-  baselineTempC: number;
+  baselineTempC: number | null;
   canopyCoverage: string;
   planningCostMultiplier: number;
   defaultCrs: string;
@@ -19,9 +19,23 @@ interface CityCatalogRecord {
   description: string;
   requiresUploadedBoundary: boolean;
   bundled: boolean;
+  onboarding?: CityOnboardingConfig | null;
 }
 
-export type CityReleaseStage = "bundled" | "validated_review" | "upload_first";
+export interface JurisdictionOption {
+  id: string;
+  type: string;
+  label: string;
+  description: string;
+}
+
+export interface CityOnboardingConfig {
+  jurisdictionRequired?: boolean;
+  scopeNotice?: string;
+  jurisdictionOptions?: JurisdictionOption[];
+}
+
+export type CityReleaseStage = "bundled" | "validated_review" | "thermal_only" | "upload_first";
 
 function loadCityCatalog(): CityCatalogRecord[] {
   try {
@@ -70,14 +84,19 @@ export interface CityProfileRecord {
   region: string;
   population: string;
   status: "Ready" | "Validated review" | "Needs boundary" | "Research";
-  baselineTempC: number;
+  baselineTempC: number | null;
   canopyCoverage: string;
   planningCostMultiplier: number;
   description: string;
   bundled: boolean;
   releaseStage?: CityReleaseStage;
   reviewCandidateAvailable?: boolean;
+  /** True only when a catalog, uploaded, or checksum-registered boundary resolves now. */
+  boundaryAvailable?: boolean;
   expectedBounds?: [number, number, number, number];
+  onboarding?: CityOnboardingConfig | null;
+  jurisdictionId?: string | null;
+  jurisdictionType?: string | null;
 }
 
 export interface ArtifactSpec {
@@ -306,6 +325,7 @@ const SEED_CITIES: CityProfileRecord[] = CITY_CATALOG.length
       planningCostMultiplier: city.planningCostMultiplier,
       description: city.description,
       bundled: city.bundled,
+      onboarding: city.onboarding ?? null,
       ...(city.expectedBounds ? { expectedBounds: city.expectedBounds } : {}),
     }))
   : LEGACY_SEED_CITIES;
@@ -408,12 +428,21 @@ export function listCities(): CityProfileRecord[] {
   const entries = Array.from(cityStore.values()).map((city) => {
     const fullyOnboarded = isCityFullyOnboarded(city.id);
     const releaseStage = cityReleaseStage(city.id);
+    const boundaryAvailable = hasRegisteredBoundary(city.id) || uploadedBoundaries.has(city.id);
+    const status: CityProfileRecord["status"] = fullyOnboarded
+      ? "Ready"
+      : releaseStage === "validated_review"
+        ? "Validated review"
+        : boundaryAvailable || city.id === "custom"
+          ? "Research"
+          : "Needs boundary";
     return {
       ...city,
-      status: fullyOnboarded ? "Ready" : releaseStage === "validated_review" ? "Validated review" : city.id === "custom" ? "Research" : city.status,
+      status,
       bundled: fullyOnboarded,
       releaseStage,
       reviewCandidateAvailable: releaseStage === "validated_review",
+      boundaryAvailable,
     };
   });
   return [...entries.filter((c) => c.id !== "custom"), ...entries.filter((c) => c.id === "custom")];
@@ -434,7 +463,7 @@ export function getCityProfile(cityId?: string | null): CityProfileRecord {
     region: "Custom",
     population: "User supplied",
     status: uploadedBoundaries.has(key) ? "Research" : "Needs boundary",
-    baselineTempC: 32.5,
+    baselineTempC: null,
     canopyCoverage: "Unknown",
     planningCostMultiplier: 1.0,
     description: "Upload-first city workspace.",
@@ -472,10 +501,18 @@ export function getCityArtifactSpecs(cityId: string): ArtifactSpec[] {
 
 export function findCityArtifact(cityId: string, roles: string[]): ArtifactSpec | null {
   const normalizedRoles = roles.map((role) => role.toLowerCase());
-  return getCityArtifactSpecs(cityId).find((spec) => {
+  const catalogArtifact = getCityArtifactSpecs(cityId).find((spec) => {
     const haystack = `${spec.id} ${spec.name} ${spec.relativePath}`.toLowerCase();
     return normalizedRoles.every((role) => haystack.includes(role));
   }) ?? null;
+  if (catalogArtifact) return catalogArtifact;
+
+  // Future cities promote a canonical boundary through the shared registration
+  // contract instead of editing this server's artifact table. Keep the fallback
+  // deliberately narrow: no other role may be inferred from registration.
+  return normalizedRoles.length === 1 && normalizedRoles[0] === "boundary"
+    ? registeredBoundaryArtifact(cityId)
+    : null;
 }
 
 export function isArtifactAvailable(spec: ArtifactSpec | null | undefined): boolean {
@@ -531,6 +568,40 @@ function manifestPathExists(cityId: string, key: string): boolean {
   return Boolean(resolved && fs.existsSync(resolved));
 }
 
+/** Runtime half of the shared thermal-release contract. Fail closed on any drift. */
+function thermalPromotionEligible(cityId: string): boolean {
+  const key = normalizeCityKey(cityId);
+  const read = (name: string): { value: Record<string, any>; file: string } | null => {
+    const file = resolveSafeRepoPath(`data/cities/${key}/metadata/${name}`);
+    if (!file || !fs.existsSync(file)) return null;
+    try { return { value: JSON.parse(fs.readFileSync(file, "utf-8")), file }; } catch { return null; }
+  };
+  const promotion = read("thermal_promotion.json");
+  const review = read("thermal_candidate_review.json");
+  const sources = read("thermal_sources.json");
+  const manifest = read("map_layers.json");
+  if (!promotion || !review || !sources || !manifest) return false;
+  const hash = (file: string) => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+  const record = promotion.value;
+  const gates = Array.isArray(review.value.reviewGates) ? review.value.reviewGates : [];
+  if (record.schemaVersion !== 1 || record.cityId !== key || record.status !== "promoted"
+    || review.value.cityId !== key || review.value.status !== "approved" || review.value.promotionEligible !== true
+    || gates.length !== 3 || gates.some((gate: any) => gate?.decision !== "approved")
+    || hash(review.file) !== record.reviewDossierSha256
+    || hash(sources.file) !== record.thermalSourcesSha256
+    || hash(manifest.file) !== record.mapManifestSha256
+    || manifest.value.cityId !== key || manifest.value.reviewOnly !== false
+    || manifest.value.thermalMetadata !== `data/cities/${key}/metadata/thermal_sources.json`) return false;
+  const candidate = typeof record.candidateMetadata === "string" ? resolveSafeRepoPath(record.candidateMetadata) : null;
+  if (!candidate || !fs.existsSync(candidate) || hash(candidate) !== record.candidateMetadataSha256) return false;
+  const artifacts = record.artifacts ?? {};
+  return [artifacts.temperature, artifacts.validMask].every((artifact: any) => {
+    if (!artifact || typeof artifact.path !== "string" || typeof artifact.sha256 !== "string") return false;
+    const resolved = resolveSafeRepoPath(artifact.path);
+    return Boolean(resolved && fs.existsSync(resolved) && hash(resolved) === artifact.sha256);
+  });
+}
+
 export function cityHasSpectralBundle(cityId: string): boolean {
   const key = normalizeCityKey(cityId);
   const manifest = loadCityLayerManifest(key);
@@ -568,7 +639,8 @@ export function cityReleaseStage(cityId: string): CityReleaseStage {
     const resolved = resolveSafeRepoPath(value);
     return Boolean(resolved && fs.existsSync(resolved));
   }));
-  return candidateLayerAvailable ? "validated_review" : "upload_first";
+  if (candidateLayerAvailable) return "validated_review";
+  return thermalPromotionEligible(key) && !cityHasSpectralBundle(key) ? "thermal_only" : "upload_first";
 }
 
 function hasRegisteredBoundary(cityId: string): boolean {
@@ -823,6 +895,412 @@ function validateActionReadinessContract(cityId: string): { ready: boolean; deta
   }
 }
 
+export function validateJurisdictionSelection(
+  profile: CityProfileRecord,
+  jurisdictionId?: string | null,
+  jurisdictionType?: string | null,
+) {
+  const config = profile.onboarding;
+  if (!config?.jurisdictionRequired) {
+    return { required: false, ready: true, status: "ready" as const, detail: "No separate jurisdiction selection is required.", selected: null };
+  }
+  const options = Array.isArray(config.jurisdictionOptions) ? config.jurisdictionOptions : [];
+  const ids = new Set(options.map((option) => option.id));
+  const configurationValid = options.length > 0
+    && ids.size === options.length
+    && options.every((option) => option.id && option.type && option.label && option.description);
+  if (!configurationValid) {
+    return { required: true, ready: false, status: "blocked" as const, detail: "The city catalog jurisdiction configuration is incomplete or ambiguous.", selected: null };
+  }
+  let selectedId = jurisdictionId ?? profile.jurisdictionId;
+  let selectedType = jurisdictionType ?? profile.jurisdictionType;
+  if (!selectedId) {
+    const decisionPath = path.join(DATA_ROOT, "cities", profile.id, "metadata", "jurisdiction_decision.json");
+    try {
+      const decision = JSON.parse(fs.readFileSync(decisionPath, "utf-8")) as {
+        cityId?: unknown;
+        selectedJurisdiction?: { id?: unknown; type?: unknown } | null;
+      };
+      if (decision.cityId !== undefined && normalizeCityKey(String(decision.cityId)) !== profile.id) {
+        return { required: true, ready: false, status: "blocked" as const, detail: "The jurisdiction decision record belongs to a different city.", selected: null };
+      }
+      if (decision.selectedJurisdiction && typeof decision.selectedJurisdiction === "object") {
+        selectedId = typeof decision.selectedJurisdiction.id === "string" ? decision.selectedJurisdiction.id : null;
+        selectedType = typeof decision.selectedJurisdiction.type === "string" ? decision.selectedJurisdiction.type : null;
+      }
+    } catch (error) {
+      const code = error instanceof Error && "code" in error ? String((error as NodeJS.ErrnoException).code) : "";
+      if (code !== "ENOENT") {
+        return { required: true, ready: false, status: "blocked" as const, detail: "The jurisdiction decision record is unreadable or invalid JSON.", selected: null };
+      }
+    }
+  }
+  if (!selectedId) {
+    return { required: true, ready: false, status: "missing" as const, detail: config.scopeNotice || "Choose the legal study geography before registering a boundary.", selected: null };
+  }
+  const option = options.find((candidate) => candidate.id === selectedId);
+  if (!option || option.type !== selectedType) {
+    return { required: true, ready: false, status: "blocked" as const, detail: "The selected jurisdiction does not match a configured city-catalog option.", selected: null };
+  }
+  return { required: true, ready: true, status: "ready" as const, detail: `Study scope is explicitly set to ${option.label}.`, selected: option };
+}
+
+export function validateBoundaryGeojson(profile: CityProfileRecord, payload: Record<string, unknown>): string | null {
+  if (payload.type !== "Feature" && payload.type !== "FeatureCollection") return "Uploaded GeoJSON must be a Feature or FeatureCollection.";
+  const features = payload.type === "FeatureCollection" ? payload.features : [payload];
+  if (!Array.isArray(features) || features.length === 0 || features.length > 100_000) return "Boundary GeoJSON must contain between 1 and 100,000 features.";
+  const coordinates: Array<[number, number]> = [];
+  const walk = (node: unknown): boolean => {
+    if (!Array.isArray(node)) return false;
+    if (node.length >= 2 && typeof node[0] === "number" && typeof node[1] === "number" && Number.isFinite(node[0]) && Number.isFinite(node[1])) {
+      coordinates.push([node[0], node[1]]);
+      return true;
+    }
+    return node.every((item) => walk(item));
+  };
+  for (const feature of features) {
+    if (!feature || typeof feature !== "object") return "Every boundary feature must be a GeoJSON object.";
+    const geometry = (feature as { geometry?: { type?: unknown; coordinates?: unknown } }).geometry;
+    if (!geometry || (geometry.type !== "Polygon" && geometry.type !== "MultiPolygon")) return "Boundary features must use Polygon or MultiPolygon geometry.";
+    if (!walk(geometry.coordinates)) return "Boundary coordinates must be finite numeric longitude/latitude pairs.";
+  }
+  if (!coordinates.length) return "Boundary GeoJSON contains no coordinates.";
+  if (profile.expectedBounds) {
+    const xs = coordinates.map(([x]) => x);
+    const ys = coordinates.map(([, y]) => y);
+    const actual = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+    const expected = profile.expectedBounds;
+    if (actual[0] < expected[0] || actual[1] < expected[1] || actual[2] > expected[2] || actual[3] > expected[3]) {
+      return `Boundary falls outside the expected geographic envelope for ${profile.name}.`;
+    }
+  }
+  return null;
+}
+
+type OnboardingGate = {
+  status: string;
+  eligible: boolean;
+  contractValid: boolean;
+  detail: string;
+};
+
+function readCityMetadata(cityId: string, fileName: string): Record<string, any> | null {
+  const key = normalizeCityKey(cityId);
+  const relative = `data/cities/${key}/metadata/${fileName}`;
+  const resolved = resolveSafeRepoPath(relative);
+  if (!resolved || !fs.existsSync(resolved)) return null;
+  try {
+    const payload = JSON.parse(fs.readFileSync(resolved, "utf-8"));
+    return payload && typeof payload === "object" && !Array.isArray(payload) ? payload : null;
+  } catch {
+    return { __invalid: true };
+  }
+}
+
+function cityArtifactWithHash(cityId: string, relative: unknown, expectedHash: unknown): boolean {
+  if (typeof relative !== "string" || typeof expectedHash !== "string" || !/^[0-9a-f]{64}$/.test(expectedHash)) return false;
+  const key = normalizeCityKey(cityId);
+  const normalized = relative.replace(/^\/+/, "");
+  if (!normalized.startsWith(`data/cities/${key}/`)) return false;
+  const resolved = resolveSafeRepoPath(normalized);
+  if (!resolved || !fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) return false;
+  return crypto.createHash("sha256").update(fs.readFileSync(resolved)).digest("hex") === expectedHash;
+}
+
+function boundaryPromotionGate(profile: CityProfileRecord): OnboardingGate {
+  const record = readCityMetadata(profile.id, "boundary_promotion.json");
+  if (!record) return {
+    status: "not_started", eligible: false, contractValid: true,
+    detail: "No boundary promotion record is present.",
+  };
+  if (record.__invalid || record.schemaVersion !== 1 || normalizeCityKey(String(record.cityId ?? "")) !== profile.id) {
+    return {
+      status: "blocked", eligible: false, contractValid: false,
+      detail: "The boundary promotion record is unreadable or violates its identity contract.",
+    };
+  }
+  if (record.status === "blocked") {
+    const reasonsValid = Array.isArray(record.blockingReasons)
+      && record.blockingReasons.length > 0
+      && record.blockingReasons.every((reason: unknown) => typeof reason === "string" && reason.trim());
+    return {
+      status: "blocked", eligible: false, contractValid: reasonsValid,
+      detail: reasonsValid
+        ? "Boundary promotion is waiting on documented acquisition or review blockers."
+        : "The blocked boundary promotion record must declare its blockers.",
+    };
+  }
+  if (!new Set(["review_required", "approved"]).has(String(record.status))) {
+    return { status: "blocked", eligible: false, contractValid: false, detail: "The boundary promotion status is invalid." };
+  }
+  const source = record.source ?? {};
+  const transformation = record.transformation ?? {};
+  const validation = record.validation ?? {};
+  const jurisdiction = record.jurisdiction ?? {};
+  const sourceValid = typeof source.sourceUrl === "string"
+    && source.sourceUrl.startsWith("https://")
+    && [source.publisher, source.licenseOrReuseTerms, source.retrievedAt].every((value) => typeof value === "string" && value.trim())
+    && cityArtifactWithHash(profile.id, source.artifact, source.sha256);
+  let sourceReceiptValid = true;
+  if (source.sourceReceipt !== undefined) {
+    sourceReceiptValid = false;
+    const receiptRelative = typeof source.sourceReceipt === "string" ? source.sourceReceipt.replace(/^\/+/, "") : "";
+    const receiptPath = receiptRelative.startsWith(`data/cities/${profile.id}/metadata/source_receipts/`)
+      ? resolveSafeRepoPath(receiptRelative)
+      : null;
+    if (receiptPath && fs.existsSync(receiptPath)) {
+      try {
+        const receipt = JSON.parse(fs.readFileSync(receiptPath, "utf-8"));
+        sourceReceiptValid = receipt?.schemaVersion === 1
+          && normalizeCityKey(String(receipt.cityId ?? "")) === profile.id
+          && receipt.immutable === true
+          && receipt.promotionStatus === "quarantined"
+          && path.basename(receiptPath) === `${receipt.sourceId}.json`
+          && source.artifact === receipt.artifact
+          && source.sha256 === receipt.sha256
+          && source.sourceUrl === receipt.sourceUrl
+          && source.publisher === receipt.publisher
+          && source.retrievedAt === receipt.retrievedAt
+          && source.licenseOrReuseTerms === receipt.reuseTerms
+          && cityArtifactWithHash(profile.id, receipt.artifact, receipt.sha256);
+      } catch {
+        sourceReceiptValid = false;
+      }
+    }
+  }
+  const derivedValid = transformation.targetCrs === "EPSG:4326"
+    && typeof transformation.sourceCrs === "string"
+    && typeof transformation.method === "string"
+    && cityArtifactWithHash(profile.id, transformation.derivedArtifact, transformation.derivedSha256);
+  const reportPath = typeof validation.candidateReport === "string" ? resolveSafeRepoPath(validation.candidateReport) : null;
+  let reportValid = false;
+  if (reportPath && validation.candidateReport.startsWith(`data/cities/${profile.id}/`) && fs.existsSync(reportPath)) {
+    try {
+      const report = JSON.parse(fs.readFileSync(reportPath, "utf-8"));
+      reportValid = report.cityId === profile.id
+        && report.valid === true
+        && report.candidateOnly === true
+        && report.registrationEligible === false
+        && report.sha256 === source.sha256;
+    } catch {
+      reportValid = false;
+    }
+  }
+  const jurisdictionDecision = validateJurisdictionSelection(profile);
+  const jurisdictionValid = jurisdictionDecision.ready
+    && jurisdictionDecision.selected?.id === jurisdiction.id
+    && jurisdictionDecision.selected?.type === jurisdiction.type
+    && typeof jurisdiction.authoritativeCrosscheckUrl === "string"
+    && jurisdiction.authoritativeCrosscheckUrl.startsWith("https://")
+    && jurisdiction.crosscheckResult === "matched";
+  const requiredReviews = new Set(["jurisdiction_scope", "reuse_terms", "geometry_qa"]);
+  const reviews = Array.isArray(record.reviews) ? record.reviews : [];
+  const reviewTypes = reviews.map((review: any) => review?.type);
+  const reviewsShapeValid = reviews.length === requiredReviews.size
+    && new Set(reviewTypes).size === requiredReviews.size
+    && [...requiredReviews].every((reviewType) => reviewTypes.includes(reviewType))
+    && reviews.every((review: any) => {
+      if (!review?.reviewer || !new Set(["pending", "approved", "rejected"]).has(review?.decision)) return false;
+      if (review.decision === "pending") return !review.reviewedAt && !review.evidence;
+      return Boolean(review.reviewedAt && review.evidence);
+    });
+  const allReviewsApproved = reviewsShapeValid && reviews.every((review: any) => review.decision === "approved");
+  const reviewsValid = reviewsShapeValid && (record.status !== "approved" || allReviewsApproved);
+  const checksValid = validation.areaCheck === "passed"
+    && validation.topologyCheck === "passed"
+    && validation.boundsCheck === "passed";
+  const contractValid = sourceValid && sourceReceiptValid && derivedValid && reportValid && jurisdictionValid && reviewsValid && checksValid;
+  const eligible = record.status === "approved" && contractValid;
+  return {
+    status: String(record.status),
+    eligible,
+    contractValid,
+    detail: eligible
+      ? "Boundary provenance, jurisdiction, geometry, hashes, and reviews make the candidate promotion-eligible."
+      : contractValid
+        ? "Boundary evidence is complete and awaits final approval."
+        : "Boundary promotion remains fail-closed until provenance, jurisdiction, geometry, hashes, and reviews pass.",
+  };
+}
+
+/**
+ * Resolve a dynamically onboarded boundary only after every immutable link in
+ * the registration chain has been verified. This mirrors Python's
+ * resolve_boundary_path contract so API runtimes cannot disagree about which
+ * current or future cities have a usable map boundary.
+ */
+function registeredBoundaryArtifact(cityId: string): ArtifactSpec | null {
+  const key = normalizeCityKey(cityId);
+  const registration = readCityMetadata(key, "boundary_registration.json");
+  if (!registration
+    || registration.__invalid
+    || registration.schemaVersion !== 1
+    || registration.status !== "registered"
+    || normalizeCityKey(String(registration.cityId ?? "")) !== key) return null;
+
+  const canonicalPath = `data/cities/${key}/boundary/municipal_boundary.geojson`;
+  if (registration.canonicalArtifact !== canonicalPath
+    || !cityArtifactWithHash(key, canonicalPath, registration.canonicalSha256)) return null;
+
+  const promotionPath = typeof registration.promotionRecord === "string"
+    ? registration.promotionRecord.replace(/^\/+/, "")
+    : "";
+  if (promotionPath !== `data/cities/${key}/metadata/boundary_promotion.json`
+    || !cityArtifactWithHash(key, promotionPath, registration.promotionSha256)) return null;
+
+  const profile = getCityProfile(key);
+  if (!boundaryPromotionGate(profile).eligible) return null;
+  return {
+    id: `${key}-registered-boundary`,
+    name: `${profile.name} registered municipal boundary`,
+    kind: "geojson",
+    description: "Canonical municipal boundary verified through the shared checksum and promotion contract.",
+    relativePath: canonicalPath,
+  };
+}
+
+function thermalAcquisitionGate(profile: CityProfileRecord, boundaryEligible: boolean): OnboardingGate {
+  const record = readCityMetadata(profile.id, "thermal_acquisition_plan.json");
+  if (!record) return {
+    status: "not_started", eligible: false, contractValid: true,
+    detail: "No thermal acquisition plan is present.",
+  };
+  const identityValid = !record.__invalid
+    && record.schemaVersion === 1
+    && normalizeCityKey(String(record.cityId ?? "")) === profile.id
+    && record.outputsPromoted === false
+    && record.truthStatus === "planned_not_observed";
+  const candidates = Array.isArray(record.candidates) ? record.candidates : [];
+  const adapters = new Set(["landsat_c2_l2_st", "ecostress_l2t_lste_v002"]);
+  const candidatesValid = candidates.length > 0
+    && candidates.filter((candidate: any) => candidate?.role === "primary").length === 1
+    && candidates.every((candidate: any) => adapters.has(candidate?.adapter)
+      && candidate?.outputsPromoted === false
+      && typeof candidate?.sourceUrl === "string"
+      && candidate.sourceUrl.startsWith("https://"));
+  const discovery = record.discoveryPolicy ?? {};
+  const discoveryValid = discovery.rankBy === "qa_valid_boundary_coverage_then_recency"
+    && discovery.reportedCloudCoverIsSelectionProof === false
+    && discovery.autoPromoteScenes === false;
+  if (record.status === "blocked_by_boundary") {
+    const blockersValid = Array.isArray(record.blockingReasons) && record.blockingReasons.length > 0;
+    const contractValid = identityValid && candidatesValid && discoveryValid && blockersValid && !boundaryEligible;
+    return {
+      status: "blocked_by_boundary", eligible: false, contractValid,
+      detail: contractValid
+        ? "Thermal discovery is prepared but waits for a promotion-eligible boundary."
+        : "The boundary-blocked thermal acquisition plan violates its shared contract.",
+    };
+  }
+  const allowed = new Set(["research", "inventory_ready", "processing_approved"]);
+  const dateWindow = discovery.dateWindow;
+  const datesValid = dateWindow && /^\d{4}-\d{2}-\d{2}$/.test(String(dateWindow.start))
+    && /^\d{4}-\d{2}-\d{2}$/.test(String(dateWindow.end))
+    && String(dateWindow.start) <= String(dateWindow.end);
+  const dateWindowReview = discovery.dateWindowReview;
+  const dateWindowReviewValid = dateWindowReview?.decision === "approved"
+    && typeof dateWindowReview.reviewer === "string" && Boolean(dateWindowReview.reviewer.trim())
+    && /^\d{4}-\d{2}-\d{2}$/.test(String(dateWindowReview.reviewedAt))
+    && typeof dateWindowReview.evidence === "string" && Boolean(dateWindowReview.evidence.trim());
+  const inventoryValid = record.status === "research" || cityArtifactWithHash(
+    profile.id,
+    record.sceneInventory?.path,
+    record.sceneInventory?.sha256,
+  );
+  let processingValid = record.status !== "processing_approved";
+  if (record.status === "processing_approved") {
+    const sceneQa = record.sceneQa ?? {};
+    const review = record.processingReview ?? {};
+    const qaPath = typeof sceneQa.path === "string" ? resolveSafeRepoPath(sceneQa.path) : null;
+    let qa: Record<string, any> | null = null;
+    if (qaPath && cityArtifactWithHash(profile.id, sceneQa.path, sceneQa.sha256)) {
+      try {
+        qa = JSON.parse(fs.readFileSync(qaPath, "utf-8"));
+      } catch {
+        qa = null;
+      }
+    }
+    const rankedScenes = Array.isArray(qa?.scenes) ? qa.scenes : [];
+    const selected = rankedScenes.find((scene: any) => scene?.sceneId === review.selectedSceneId);
+    processingValid = qa?.schemaVersion === 1
+      && normalizeCityKey(String(qa?.cityId ?? "")) === profile.id
+      && qa?.status === "diagnostic"
+      && qa?.truthStatus === "qa_diagnostic_not_observation"
+      && qa?.outputsPromoted === false
+      && qa?.rankingPolicy === "qa_valid_boundary_coverage_then_recency"
+      && review?.decision === "approved"
+      && typeof review?.reviewer === "string" && Boolean(review.reviewer.trim())
+      && /^\d{4}-\d{2}-\d{2}$/.test(String(review?.reviewedAt))
+      && typeof review?.evidence === "string" && Boolean(review.evidence.trim())
+      && review?.sceneQaSha256 === sceneQa.sha256
+      && selected?.qaRank === 1
+      && Number(selected?.validFractionWithinBoundary) > 0;
+  }
+  const contractValid = allowed.has(String(record.status))
+    && identityValid && candidatesValid && discoveryValid && boundaryEligible
+    && Boolean(datesValid) && dateWindowReviewValid && inventoryValid && processingValid;
+  return {
+    status: String(record.status),
+    eligible: record.status === "research" && contractValid,
+    contractValid,
+    detail: contractValid ? "Thermal acquisition planning is validated." : "Thermal acquisition planning violates the shared contract.",
+  };
+}
+
+function thermalCandidateEvidence(profile: CityProfileRecord): Array<Record<string, unknown>> {
+  if (thermalPromotionEligible(profile.id)) return [];
+  const plan = readCityMetadata(profile.id, "thermal_acquisition_plan.json");
+  const review = plan?.processingReview;
+  if (plan?.status !== "processing_approved"
+    || typeof review?.selectedSceneId !== "string"
+    || typeof review?.sceneQaSha256 !== "string") return [];
+  const candidateRoot = resolveSafeRepoPath(`data/cities/${profile.id}/thermal/candidates`);
+  const planPath = resolveSafeRepoPath(`data/cities/${profile.id}/metadata/thermal_acquisition_plan.json`);
+  const planSha256 = planPath && fs.existsSync(planPath)
+    ? crypto.createHash("sha256").update(fs.readFileSync(planPath)).digest("hex")
+    : null;
+  if (!candidateRoot || !fs.existsSync(candidateRoot)) return [];
+  const metadataPaths: string[] = [];
+  for (const entry of fs.readdirSync(candidateRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const directory = path.join(candidateRoot, entry.name);
+    for (const child of fs.readdirSync(directory, { withFileTypes: true })) {
+      if (child.isFile() && child.name.endsWith("_metadata.json")) metadataPaths.push(path.join(directory, child.name));
+    }
+  }
+  return metadataPaths.flatMap((metadataPath) => {
+    let metadata: Record<string, any>;
+    try {
+      metadata = JSON.parse(fs.readFileSync(metadataPath, "utf-8"));
+    } catch {
+      return [];
+    }
+    const approval = metadata.processingApproval ?? {};
+    const artifactPaths = [metadata.arrayPath, metadata.validMaskPath]
+      .filter((value): value is string => typeof value === "string");
+    const artifactsExist = artifactPaths.length === 2 && artifactPaths.every((value) => {
+      const resolved = resolveSafeRepoPath(value);
+      return Boolean(resolved && fs.existsSync(resolved) && resolved.startsWith(`${candidateRoot}${path.sep}`));
+    });
+    if (normalizeCityKey(String(metadata.cityId ?? "")) !== profile.id
+      || metadata.outputsPromoted !== false
+      || metadata.promotionStatus !== "candidate_not_promoted"
+      || metadata.sceneId !== review.selectedSceneId
+      || approval.sceneQaSha256 !== review.sceneQaSha256
+      || approval.plan !== `data/cities/${profile.id}/metadata/thermal_acquisition_plan.json`
+      || approval.planSha256 !== planSha256
+      || !artifactsExist) return [];
+    return [{
+      id: `${profile.id}-${metadata.sceneId}`,
+      label: "Thermal surface candidate",
+      status: "review_required",
+      detail: "A processed, QA-selected land-surface-temperature candidate is available for evidence review. It is explicitly non-promoted and is not a released city heat layer.",
+      path: path.relative(REPO_ROOT, metadataPath),
+      artifacts: artifactPaths,
+    }];
+  });
+}
+
 export function buildCityOnboardingContract(cityId: string) {
   const profile = getCityProfile(cityId);
   const key = profile.id;
@@ -836,10 +1314,11 @@ export function buildCityOnboardingContract(cityId: string) {
     && registration.coolingOverlayRegistered
     && !reviewOnlyManifest;
   const spectralReady = cityHasSpectralBundle(key) || runtimeSpectralReady;
-  const thermalReady = Boolean(manifest?.thermalMetadata && manifestPathExists(key, "thermalMetadata")) || registration.thermalInputsRegistered;
+  const thermalPromotionReady = thermalPromotionEligible(key);
   const profileReady = Boolean(profile.id && profile.name);
   const bounds = profile.expectedBounds;
   const boundsReady = !bounds || (bounds.length === 4 && bounds[0] < bounds[2] && bounds[1] < bounds[3]);
+  const jurisdiction = validateJurisdictionSelection(profile);
   // A boundary uploaded through the UI lives in the runtime upload store rather
   // than in the repository artifact catalog. Treat it as verified here so the
   // onboarding contract reflects what the user just supplied.
@@ -847,6 +1326,10 @@ export function buildCityOnboardingContract(cityId: string) {
     (boundaryArtifact && isArtifactAvailable(boundaryArtifact)) || getUploadedBoundary(key),
   );
   const actionReadiness = validateActionReadinessContract(key);
+  const boundaryPromotion = boundaryPromotionGate(profile);
+  const thermalAcquisition = thermalAcquisitionGate(profile, boundaryPromotion.eligible);
+  const thermalReady = (thermalPromotionReady && boundaryPromotion.eligible)
+    || Boolean(registration.thermalInputsRegistered && registration.verifiedPaths.thermalInputsPath);
   const actionReady = !reviewOnlyManifest && (actionReadiness.ready || runtimeSpectralReady);
   const packageReady = packages.length === 0
     ? registration.artifactBundleRegistered
@@ -857,33 +1340,75 @@ export function buildCityOnboardingContract(cityId: string) {
   const checks = [
     { id: "city-profile", status: profileReady ? "ready" : "blocked", detail: `Canonical profile loaded for ${profile.name} (${key}).` },
     { id: "geographic-envelope", status: boundsReady ? "ready" : "blocked", detail: boundsReady ? "Expected geographic envelope is valid." : "Expected geographic envelope is invalid." },
+    ...(jurisdiction.required ? [{ id: "jurisdiction-scope", status: jurisdiction.status, detail: jurisdiction.detail }] : []),
     { id: "boundary", status: boundaryReady ? "ready" : "missing", detail: boundaryReady
       ? boundaryArtifact && isArtifactAvailable(boundaryArtifact)
         ? `Boundary artifact is available at ${boundaryArtifact.relativePath}.`
         : "Boundary uploaded through the onboarding workspace and recorded for this city."
       : "No city-specific boundary artifact is registered." },
+    { id: "boundary-promotion", status: boundaryPromotion.eligible ? "ready" : boundaryPromotion.status === "blocked" ? "waiting" : boundaryPromotion.status === "not_started" ? "missing" : "review_required", detail: boundaryPromotion.detail },
     { id: "evidence-package", status: packageReady ? "ready" : packages.length > 0 ? "blocked" : "missing", detail: packageReady
       ? packages.length > 0 ? `Validated ${packages.length} registered evidence package(s).` : "Artifact bundle uploaded and validated through the onboarding workspace."
       : packages.length > 0 ? "One or more registered evidence packages failed validation." : "Upload a validated artifact bundle before release." },
     { id: "spectral-triad", status: spectralReady ? "ready" : "missing", detail: spectralReady ? "Boundary, bottleneck, and cooling-access artifacts are all available." : "No complete spectral triad is registered for this city." },
     { id: "action-readiness", status: actionReady ? "ready" : packages.length > 0 ? "blocked" : "missing", detail: reviewOnlyManifest ? "Action-readiness candidate is available for scoped review but is not promoted to a release capability." : actionReady && !actionReadiness.ready ? "Uploaded bottleneck and cooling-access GeoJSON layers are registered for the action-readiness gate." : actionReadiness.detail },
     { id: "thermal-metadata", status: thermalReady ? "ready" : "missing", detail: thermalReady ? "Thermal metadata artifact is available." : "No city-specific thermal metadata artifact is available." },
-  ] as Array<{ id: string; status: "ready" | "missing" | "partial" | "blocked"; detail: string }>;
+    { id: "thermal-acquisition-plan", status: thermalAcquisition.eligible ? "ready" : thermalAcquisition.status === "blocked_by_boundary" ? "prepared" : thermalAcquisition.status === "not_started" ? "missing" : "review_required", detail: thermalAcquisition.detail },
+  ] as Array<{ id: string; status: "ready" | "missing" | "partial" | "blocked" | "waiting" | "review_required" | "prepared"; detail: string }>;
+  if (!boundaryPromotion.contractValid) checks.find((check) => check.id === "boundary-promotion")!.status = "blocked";
+  if (!thermalAcquisition.contractValid) checks.find((check) => check.id === "thermal-acquisition-plan")!.status = "blocked";
   const errors = checks.filter((check) => check.status === "blocked").map((check) => check.detail);
-  const warnings = checks.filter((check) => check.status === "missing" || check.status === "partial").map((check) => check.detail);
-  const ready = errors.length === 0 && packageReady && spectralReady && actionReady && thermalReady;
+  const informationalGateIds = new Set(["boundary-promotion", "thermal-acquisition-plan"]);
+  const warnings = checks
+    .filter((check) => (check.status === "missing" || check.status === "partial") && !informationalGateIds.has(check.id))
+    .map((check) => check.detail);
+  const ready = errors.length === 0 && jurisdiction.ready && packageReady && spectralReady && actionReady && thermalReady;
+  const status = errors.length > 0 ? "blocked" : ready ? "ready" : "upload_first";
+  const candidateEvidence = thermalCandidateEvidence(profile);
+  const activationAchieved = profileReady && jurisdiction.ready && boundaryReady;
+  const activationSla = {
+    contractVersion: 1,
+    targetMinutes: 30,
+    scope: "interactive_city_workspace",
+    status: activationAchieved ? "activated" : "waiting_for_scope_or_boundary",
+    achieved: activationAchieved,
+    milestones: [
+      { id: "workspace", label: "City workspace", status: profileReady ? "ready" : "waiting", targetMinutes: 2, detail: "Canonical identity and a city-scoped workspace are available." },
+      { id: "scope-and-boundary", label: "Scope and boundary map", status: jurisdiction.ready && boundaryReady ? "ready" : "waiting", targetMinutes: 20, detail: "A legal study scope and structurally valid boundary unlock the map workspace." },
+      { id: "thermal-evidence", label: "Thermal evidence", status: thermalReady ? "ready" : "background", targetMinutes: null, detail: "Source acquisition, QA, and processing continue without blocking workspace use." },
+      { id: "full-study-release", label: "Full study release", status: ready ? "ready" : "review_required", targetMinutes: null, detail: "Scientific and local review remain explicit release gates, not loading steps." },
+    ],
+    excludedFromSla: [
+      "external provider availability and downloads",
+      "scientific or local-domain review turnaround",
+      "full-study evidence promotion",
+    ],
+    promise: "Users can enter a city-scoped boundary workspace within 30 minutes when identity, legal scope, and a valid boundary are supplied.",
+  };
   return {
     cityId: key,
     cityName: profile.name,
-    status: errors.length > 0 ? "blocked" : ready ? "ready" : "upload_first",
+    status,
     ready,
     bundled: packages.length > 0,
-    readinessLabel: errors.length > 0 ? "Blocked by contract errors" : ready ? "Ready for full study" : "Upload-first city",
+    contractVersion: 1,
+    releaseStage: status === "blocked" ? "blocked" : ready && profile.bundled ? "bundled" : thermalReady && !spectralReady ? "thermal_only" : "upload_first",
+    readinessLabel: errors.length > 0 ? "Blocked by contract errors" : ready ? "Ready for full study" : thermalReady && !spectralReady ? "Thermal evidence available" : candidateEvidence.length > 0 ? "Candidate evidence under review" : "Upload-first city",
+    evidenceScope: ready ? "full_study" : candidateEvidence.length > 0 ? "candidate_review" : thermalReady && !spectralReady ? "thermal_only" : "upload_first",
+    activationSla,
     capabilities: { catalog: profileReady && boundsReady, boundary: boundaryReady, spectral: spectralReady, actionReadiness: actionReady, thermal: thermalReady },
+    onboardingGates: {
+      boundaryPromotion: boundaryPromotion.eligible,
+      boundaryPromotionStatus: boundaryPromotion.status,
+      thermalAcquisition: thermalAcquisition.eligible,
+      thermalAcquisitionStatus: thermalAcquisition.status,
+    },
+    candidateEvidence,
     checks,
     errors,
     warnings,
     nextSteps: ready ? [] : [
+      ...(jurisdiction.required && !jurisdiction.ready ? ["Select and record the legal study jurisdiction before registering its boundary."] : []),
       ...(boundaryReady ? [] : ["Provide and validate the city boundary GeoJSON."]),
       "Generate the documented spectral boundary, bottleneck, and cooling-access artifacts.",
       "Register thermal metadata and a package only after provenance and schema checks pass.",

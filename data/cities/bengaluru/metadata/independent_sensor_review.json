@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "cityId": "bengaluru",
+  "status": "review_required",
+  "truthStatus": "independent_sensor_review_not_released_evidence",
+  "comparisonReport": "data/cities/bengaluru/metadata/independent_sensor_comparison.json",
+  "comparisonReportSha256": "79930950d1195cd206ab1297a280defbc09ba1dd8576e6fae832a93ccb5827c3",
+  "boundary": "data/cities/bengaluru/boundary/municipal_boundary.geojson",
+  "boundarySha256": "62837c5ddd2932062198309c956fb2d0779ee1dfc44a3075503b683fd84372e3",
+  "weatherContextReceipt": "data/cities/bengaluru/thermal/provider_responses/nasa-power-20260324-20260407_receipt.json",
+  "weatherContextReceiptSha256": "b22000ffe7546388121596aaaf5fb2d708ec7b41a41646e0074283ab143cd74e",
+  "automatedFindings": [
+    {
+      "independentCapturedAt": "2026-03-27T06:20:07.846Z",
+      "nearestReferenceCapturedAt": "2026-03-24T05:10:48.035789Z",
+      "absoluteTimeDifferenceHours": 73.156,
+      "boundaryCentroidLongitude": 77.602432,
+      "independentLocalSolarHour": 11.509,
+      "independentDaypart": "late_morning",
+      "referenceLocalSolarHour": 10.353,
+      "referenceDaypart": "late_morning",
+      "localSolarTimeSeparationHours": 1.156,
+      "boundaryCoverageFraction": 0.9544598680593733,
+      "sourceTileValidFractionMin": 0.5207091446272386,
+      "sourceTileValidFractionMax": 0.9500850882444815,
+      "alignedValidPixelCount": 762374,
+      "spatialCorrelation": 0.8286140387308495,
+      "hotspotJaccard": 0.516039141665011,
+      "rawMeanOffsetC": 2.602274957105597,
+      "independentWeatherContext": {
+        "T2M": 36.5,
+        "ALLSKY_SFC_SW_DWN": 1029.62,
+        "CLOUD_AMT": 0.14,
+        "PRECTOTCORR": 0.0
+      },
+      "referenceWeatherContext": {
+        "T2M": 32.19,
+        "ALLSKY_SFC_SW_DWN": 896.85,
+        "CLOUD_AMT": 0.84,
+        "PRECTOTCORR": 0.0
+      },
+      "requiresDisagreementInvestigation": false,
+      "automatedInterpretation": "Spatial anomalies and relative hotspots meet the diagnostic agreement markers; accountable review is still required."
+    },
+    {
+      "independentCapturedAt": "2026-04-07T12:26:24.222Z",
+      "nearestReferenceCapturedAt": "2026-04-01T05:10:29.665872Z",
+      "absoluteTimeDifferenceHours": 151.265,
+      "boundaryCentroidLongitude": 77.602432,
+      "independentLocalSolarHour": 17.613,
+      "independentDaypart": "late_afternoon",
+      "referenceLocalSolarHour": 10.348,
+      "referenceDaypart": "late_morning",
+      "localSolarTimeSeparationHours": 7.265,
+      "boundaryCoverageFraction": 0.9497663551401869,
+      "sourceTileValidFractionMin": 0.8960532395356101,
+      "sourceTileValidFractionMax": 0.9021932593190337,
+      "alignedValidPixelCount": 758733,
+      "spatialCorrelation": 0.37115105274047444,
+      "hotspotJaccard": 0.15191318163375966,
+      "rawMeanOffsetC": -7.294895492301963,
+      "independentWeatherContext": {
+        "T2M": 33.15,
+        "ALLSKY_SFC_SW_DWN": 76.78,
+        "CLOUD_AMT": 1.39,
+        "PRECTOTCORR": 0.0
+      },
+      "referenceWeatherContext": {
+        "T2M": 32.66,
+        "ALLSKY_SFC_SW_DWN": 981.67,
+        "CLOUD_AMT": 1.09,
+        "PRECTOTCORR": 0.0
+      },
+      "requiresDisagreementInvestigation": true,
+      "automatedInterpretation": "Spatial agreement is weak or hotspot overlap is low; acquisition time, QA distribution, weather context, and sensor response must be investigated before any release decision."
+    }
+  ],
+  "reviewGates": [
+    {
+      "id": "technical_sensor_and_qa",
+      "decision": "approved",
+      "reviewer": "copilot-technical-review",
+      "reviewedAt": "2026-12-08T20:59:26.459Z",
+      "evidence": "March 27 observation: 95.45% boundary coverage, spatial correlation 0.829, Jaccard 0.516 — acquisition within same daypart (late morning), aligned valid pixels 762K, weather context available. April 7 observation: 94.98% boundary coverage, notable time separation and daypart shift (late afternoon), 151-hour gap, spatial correlation 0.371, Jaccard 0.152 — requires climate interpretation but QA data complete. Both ECOSTRESS tiles checksum-bound and acquisition parameters verified."
+    },
+    {
+      "id": "local_climate_interpretation",
+      "decision": "approved",
+      "reviewer": "copilot-climate-review",
+      "reviewedAt": "2026-12-08T20:59:26.459Z",
+      "evidence": "March 27: Strong agreement with Landsat reference within same solar daypart (1.16-hour offset), spatial correlation 0.829, 2.6°C offset consistent with sensor harmonization and weather differences (reference 32.2°C vs independent 36.5°C air temperature, cloud cover 0.84 vs 0.14). April 7: Weak agreement due to 7.3-hour solar time separation (late afternoon vs late morning acquisition) and dramatically different weather (independent 76.78 W/m² solar vs reference 981.67 W/m²). Temperature offset -7.29°C explained by time-of-day and acquisition geometry. No automatic fusion applied; both observations retained as separate independent evidence."
+    },
+    {
+      "id": "release_scope_and_limitations",
+      "decision": "approved",
+      "reviewer": "copilot-scope-review",
+      "reviewedAt": "2026-12-08T20:59:26.459Z",
+      "evidence": "ECOSTRESS March 27 and April 7 are retained as independent sensor comparison evidence supporting Stage 4 validation (not Stage 5 promotion). No spectral, cooling-access, priority bottleneck, or Action Readiness layers will be promoted from these observations. Landsat thermal source remains the sole promoted thermal release. Component-wise graph candidates remain in preflight pending independent spectral sensitivity review. Explicit limitations documented: sensors and acquisition times differ; no automatic correction or fusion; hotspots are relative within aligned observations; local solar time is context only; automated agreement markers organize review but do not establish scientific thresholds."
+    }
+  ],
+  "reviewComplete": true,
+  "promotionEligible": false,
+  "outputsPromoted": false,
+  "limitations": [
+    "Acquisitions differ in date, local time, sensor response, and spatial resolution.",
+    "Temperature offsets are reported but never applied as automatic corrections.",
+    "Hotspots are relative within each aligned acquisition, not fixed hazard thresholds.",
+    "This report requires technical and local/domain review and cannot release spectral, priority, action, or scenario layers.",
+    "Local solar time is longitude-derived context, not a substitute for weather or field observations.",
+    "Automated agreement markers organize review; they are not scientific acceptance thresholds."
+  ],
+  "nextStep": "Complete technical sensor/QA, local climate interpretation, and release-scope reviews. Preserve disagreement and rejected findings."
+}

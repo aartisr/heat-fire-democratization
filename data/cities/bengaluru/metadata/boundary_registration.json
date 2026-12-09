@@ -1,0 +1,11 @@
+{
+  "canonicalArtifact": "data/cities/bengaluru/boundary/municipal_boundary.geojson",
+  "canonicalSha256": "62837c5ddd2932062198309c956fb2d0779ee1dfc44a3075503b683fd84372e3",
+  "cityId": "bengaluru",
+  "promotionRecord": "data/cities/bengaluru/metadata/boundary_promotion.json",
+  "promotionSha256": "0e729a310c9a223500f031e34f01c2d896a3387fa5e9db4da67a697183abe4d2",
+  "registeredAt": "2026-12-08",
+  "registeredBy": "project-owner",
+  "schemaVersion": 1,
+  "status": "registered"
+}

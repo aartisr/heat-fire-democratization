@@ -1,0 +1,21 @@
+{
+  "acquisitionMethod": "Internet Archive replay of the exact OpenCity resource page captured 2026-01-14",
+  "archiveCdxDigest": "OQB2MP6Z3R4EF5G6NQHS6LQGXZY76PBP",
+  "archiveReplayUrl": "https://web.archive.org/web/20260114064819id_/https://data.opencity.in/dataset/greater-bengaluru-authority-corporations-delimitation-2025/resource/a8a9de49-7455-44bc-80dc-e6640014ac19",
+  "archiveTimestamp": "20260114064819",
+  "artifact": "data/cities/bengaluru/sources/gba-boundary-opencity-resource-metadata.html",
+  "bytes": 21064,
+  "cityId": "bengaluru",
+  "immutable": true,
+  "mediaType": "text/html",
+  "promotionStatus": "quarantined",
+  "publisher": "OpenCity Urban Data Portal",
+  "retrievedAt": "2026-12-08",
+  "reuseEvidenceUrl": "https://data.opencity.in/dataset/3faa72e4-688f-4896-bfbb-0ee5a848bbd6/resource/a8a9de49-7455-44bc-80dc-e6640014ac19",
+  "reuseTerms": "Archived resource metadata page; page labels the KML Other (Public Domain)",
+  "schemaVersion": 1,
+  "sha256": "9923d4f152f8823587d1d3f15164fe3257b687acdc00c5c3350123846766844c",
+  "sourceId": "gba-boundary-opencity-resource-metadata",
+  "sourceRole": "reuse_terms_evidence",
+  "sourceUrl": "https://data.opencity.in/dataset/3faa72e4-688f-4896-bfbb-0ee5a848bbd6/resource/a8a9de49-7455-44bc-80dc-e6640014ac19"
+}

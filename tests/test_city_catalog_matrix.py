@@ -14,6 +14,8 @@ from core.cities import city_release_stage, get_city_profile, is_bundled_city, n
 from core.city_experience import resolve_city_experience
 from core.city_maps import city_map_payload
 from core.city_onboarding_contract import validate_city_onboarding
+from core.city_jurisdiction import jurisdiction_contract
+from core.city_source_research import validate_source_research
 
 
 ROOT = Path(__file__).parents[1]
@@ -50,6 +52,46 @@ def test_every_catalog_city_satisfies_the_single_release_contract():
         elif report["status"] == "ready":
             assert report["releaseStage"] == "validated_review"
             assert report["candidateEvidence"] or report["evidenceScope"] == "coverage_constrained_review"
+
+
+def test_every_configured_jurisdiction_gate_is_generic_and_well_formed():
+    configured = []
+    for city_id in CITY_IDS:
+        result = jurisdiction_contract(ROOT, city_id)
+        if result is None:
+            continue
+        configured.append(city_id)
+        assert result["status"] in {"ready", "missing"}
+        assert result["errors"] == []
+    assert "bengaluru" in configured
+
+
+def test_bengaluru_source_research_is_valid_but_cannot_promote_evidence():
+    report = validate_source_research(ROOT, "bengaluru")
+
+    assert report["status"] == "research_in_progress"
+    assert report["candidateCount"] == 6
+    assert report["errors"] == []
+    payload = json.loads((ROOT / "data/cities/bengaluru/metadata/source_research.json").read_text())
+    assert payload["promotionAllowed"] is False
+    assert not any(candidate["registrationEligible"] for candidate in payload["candidates"])
+
+
+def test_source_research_contract_rejects_cross_city_and_implicit_promotion(tmp_path):
+    ledger = tmp_path / "data/cities/bengaluru/metadata/source_research.json"
+    ledger.parent.mkdir(parents=True)
+    ledger.write_text(json.dumps({
+        "schemaVersion": 1,
+        "cityId": "boston",
+        "promotionAllowed": True,
+        "candidates": [],
+    }))
+
+    report = validate_source_research(tmp_path, "bengaluru")
+
+    assert report["status"] == "blocked"
+    assert any("cityId" in error for error in report["errors"])
+    assert any("promotionAllowed" in error for error in report["errors"])
 
 
 @pytest.mark.parametrize("city_id", CITY_IDS)
@@ -126,3 +168,17 @@ def test_all_city_onboarding_contracts_are_machine_readable():
         assert payload["status"] in {"ready", "upload_first", "blocked"}
         assert isinstance(payload["checks"], list)
         assert isinstance(payload["capabilities"], dict)
+
+
+def test_bengaluru_api_keeps_unverified_baseline_unavailable():
+    async def request_catalog():
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            return await client.get("/api/v1/cities")
+
+    response = asyncio.run(request_catalog())
+    assert response.status_code == 200
+    bengaluru = next(city for city in response.json()["cities"] if city["id"] == "bengaluru")
+    assert bengaluru["baselineTempC"] is None
+    assert bengaluru["bundled"] is False
+    assert bengaluru["releaseStage"] == "thermal_only"

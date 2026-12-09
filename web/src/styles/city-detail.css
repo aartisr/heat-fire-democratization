@@ -44,6 +44,9 @@
 .atlas-preview-card strong { font-size: 14px; }
 .premium-atlas-shell-card { background: radial-gradient(720px 220px at 100% 0%, rgba(15, 118, 110, 0.10), transparent 62%), linear-gradient(180deg, rgba(255,255,255,0.95), rgba(245,250,251,0.88)); }
 .premium-atlas-shell-card .atlas-shell-copy h2 { max-width: 14ch; }
+.map-boundary-only-note { display: grid; gap: 7px; padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); border-radius: 16px; background: color-mix(in srgb, var(--accent) 7%, var(--panel)); }
+.map-boundary-only-note strong { color: var(--ink); font-size: 17px; }
+.map-boundary-only-note p { max-width: 72ch; margin: 0; color: var(--muted); line-height: 1.5; }
 
 .city-guided-brief { display: grid; gap: 12px; padding: clamp(16px, 1.8vw, 22px); overflow: hidden; border-color: color-mix(in srgb, var(--accent) 22%, var(--line)); background: linear-gradient(145deg, color-mix(in srgb, var(--panel) 96%, white), color-mix(in srgb, var(--accent) 6%, var(--surface))); }
 .city-guided-brief-heading { display: flex; align-items: start; justify-content: space-between; gap: 18px; }

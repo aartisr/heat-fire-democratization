@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import type { FilterSpecification, GeoJSONSource, Map as MapLibreMap, MapGeoJSONFeature, MapMouseEvent, Popup as MapLibrePopup } from "maplibre-gl";
 
 import { disableCityLiveThermal, enableCityLiveThermal, refreshCityLiveThermal } from "../lib/api";
+import { deriveCityMapDefaultExperience } from "../lib/city-map-defaults";
 import { loadMapLibre } from "../lib/load-maplibre";
 import type { CityMapData, CityMapOverlay, GeoJsonFeature, GeoJsonFeatureCollection, PlanningMode, ScenarioAction, ScenarioRecord } from "../lib/types";
 import { useAppShellLayout } from "../router";
@@ -1287,6 +1288,7 @@ function suggestedScenarioBudget(entry: OverlayEntry) {
 }
 
 export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps) {
+  const initialExperience = deriveCityMapDefaultExperience(data);
   const mapDebugEnabled = typeof window !== "undefined" && (
     window.localStorage.getItem("uhd.map.debug") === "1"
     || new URLSearchParams(window.location.search).get("mapDebug") === "1"
@@ -1302,7 +1304,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
   const previousSelectedKeyRef = useRef<string | null>(null);
   const previousLiveSceneCapturedAtRef = useRef<string | null>(null);
   const [mapReady, setMapReady] = useState(false);
-  const [showThermalSurface, setShowThermalSurface] = useState(false);
+  const [showThermalSurface, setShowThermalSurface] = useState(initialExperience.showThermalSurface);
   // A review-only city may have an observed-derived candidate surface without
   // having a promoted thermal source. Make that evidence discoverable by
   // default, while the surrounding copy continues to distinguish it from a
@@ -1313,8 +1315,8 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
   );
   const [showThermalCorridors, setShowThermalCorridors] = useState(false);
   const [showSpatialPatterns, setShowSpatialPatterns] = useState(false);
-  const [showHeat, setShowHeat] = useState(true);
-  const [showCooling, setShowCooling] = useState(true);
+  const [showHeat, setShowHeat] = useState(initialExperience.showHeat);
+  const [showCooling, setShowCooling] = useState(initialExperience.showCooling);
   const [showFiedlerPartition, setShowFiedlerPartition] = useState(false);
   const [renderHeatGeojson, setRenderHeatGeojson] = useState<GeoJsonFeatureCollection | null>(data.heatGeojson);
   const [renderObservedHeatGeojson, setRenderObservedHeatGeojson] = useState<GeoJsonFeatureCollection | null>(data.observedHeatGeojson ?? null);
@@ -1324,10 +1326,10 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
   const [showStudyArea, setShowStudyArea] = useState(true);
   const [showBoundary, setShowBoundary] = useState(true);
   const [severityFilter, setSeverityFilter] = useState<SeverityFilter>("all");
-  const [activeControlTab, setActiveControlTab] = useState<ControlDeckTab>("spectral");
+  const [activeControlTab, setActiveControlTab] = useState<ControlDeckTab>(initialExperience.controlTab);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [selectedThermalSourceId, setSelectedThermalSourceId] = useState<string>(data.thermalSources[0]?.id ?? "none");
-  const [thermalOpacity, setThermalOpacity] = useState(0.18);
+  const [thermalOpacity, setThermalOpacity] = useState(initialExperience.thermalOpacity);
   const [heatOpacity, setHeatOpacity] = useState(0.58);
   const [coolingOpacity, setCoolingOpacity] = useState(0.42);
   const [heatSinkOpacity, setHeatSinkOpacity] = useState(0.75);
@@ -1335,14 +1337,14 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
   const [scenarioPlanningMode, setScenarioPlanningMode] = useState<PlanningMode>("best_under_budget");
   const [selectedScenarioId, setSelectedScenarioId] = useState<string | null>(null);
   const [showScenarioInterventions, setShowScenarioInterventions] = useState(false);
-  const [showActionReadiness, setShowActionReadiness] = useState(false);
+  const [showActionReadiness, setShowActionReadiness] = useState(initialExperience.showActionReadiness);
   const [liveThermalBusy, setLiveThermalBusy] = useState<"enable" | "disable" | "refresh" | null>(null);
   const [sidebarTrayOpen, setSidebarTrayOpen] = useState(false);
   const [fullPageLayerTrayOpen, setFullPageLayerTrayOpen] = useState(false);
   const [liveScenePulse, setLiveScenePulse] = useState(false);
   const [fullPageMap, setFullPageMap] = useState(false);
   const [renderActionReadinessGeojson, setRenderActionReadinessGeojson] = useState<GeoJsonFeatureCollection | null>(data.actionReadinessGeojson ?? null);
-  const [mapLens, setMapLens] = useState<MapLens>("priority");
+  const [mapLens, setMapLens] = useState<MapLens>(initialExperience.lens);
   const [openMethodGuide, setOpenMethodGuide] = useState<MethodGuideKey | null>(null);
   const fullPageMapRef = useRef(false);
 
@@ -1358,14 +1360,17 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
 
   // Layer visibility is city-scoped. Without this reset, switching cities can
   // preserve an action-readiness or thermal toggle from the previous city
-  // while the lens label remains Priority view, making unrelated layers look
-  // like one broken composite. Start every city from the same readable view.
+  // while the lens label describes another layer. Select the first useful
+  // experience from the evidence that this city has actually released.
   useEffect(() => {
-    setMapLens("priority");
-    setShowHeat(true);
-    setShowCooling(true);
-    setShowActionReadiness(false);
-    setShowThermalSurface(false);
+    const nextExperience = deriveCityMapDefaultExperience(data);
+    setMapLens(nextExperience.lens);
+    setActiveControlTab(nextExperience.controlTab);
+    setShowHeat(nextExperience.showHeat);
+    setShowCooling(nextExperience.showCooling);
+    setShowActionReadiness(nextExperience.showActionReadiness);
+    setShowThermalSurface(nextExperience.showThermalSurface);
+    setThermalOpacity(nextExperience.thermalOpacity);
     setShowThermalCorridors(false);
     setShowSpatialPatterns(false);
     setShowFiedlerPartition(false);
@@ -1575,6 +1580,24 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
   const coolingVisibleCount = visibleEntries.filter((entry) => entry.layer === "cooling").length;
   const activeThermalSource = data.thermalSources.find((source) => source.id === selectedThermalSourceId) ?? data.thermalSources[0] ?? null;
   const hasPromotedThermalSource = data.thermalSources.some(isPromotedThermalSource);
+  const hasPriorityStudyLayers = Boolean(data.heatGeojson?.features.length || data.accessGeojson?.features.length);
+  const hasEvidenceStudyLayers = Boolean(hasPromotedThermalSource || data.observedHeatGeojson?.features.length);
+  const hasActionStudyLayers = Boolean(data.actionReadinessGeojson?.features.length || cityScenarios.length);
+  const thermalOnlyExperience = hasPromotedThermalSource && !hasPriorityStudyLayers;
+  const hasReleasedStudyLayers = Boolean(
+    data.heatGeojson?.features.length
+    || data.accessGeojson?.features.length
+    || data.actionReadinessGeojson?.features.length
+    || data.fiedlerPartitionGeojson?.features.length
+    || hasPromotedThermalSource,
+  );
+  const atlasTitle = hasPriorityStudyLayers
+    ? `${data.cityName} spectral atlas`
+    : hasPromotedThermalSource
+      ? `${data.cityName} observed thermal atlas`
+      : hasReleasedStudyLayers
+        ? `${data.cityName} evidence atlas`
+        : `${data.cityName} study boundary`;
   const activeThermalTheme = activeThermalSource ? thermalSourceTheme(activeThermalSource.id) : null;
   const liveRefreshIntervalSec = data.liveThermalAdapter.refreshIntervalSec ?? 900;
   const liveRefreshIntervalMinutes = Math.max(1, Math.round(liveRefreshIntervalSec / 60));
@@ -1638,13 +1661,15 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
       <div className={`map-legend map-layer-rail${fullPageMap ? " map-layer-rail-fullpage" : ""}`}>
         <div className="map-layer-rail-header">
           <div>
-            <h3 className="map-layer-rail-title">{fullPageMap ? "Choose what you see" : "Spectral analysis rail"}</h3>
+            <h3 className="map-layer-rail-title">{fullPageMap ? "Choose what you see" : thermalOnlyExperience ? "Observed thermal evidence" : "Spectral analysis rail"}</h3>
             <p className="map-layer-rail-subtitle">
-              {fullPageMap
+              {thermalOnlyExperience
+                ? "Explore the released observed thermal surface. Priority and action lenses remain unavailable until their required analytical evidence is registered."
+                : fullPageMap
                 ? "Turn on the evidence you need. Start with Spectral for the prioritization result; use the other tabs when you want its thermal context, geographic context, or possible actions."
                 : "Start with the derived analysis layers, which are ranked by rigorous spectral math, then use the bundled thermal studies as supporting context for why those bottlenecks and cooling gaps appear."}
             </p>
-            {!fullPageMap ? (
+            {!fullPageMap && !thermalOnlyExperience ? (
               <p className="map-layer-summary">
                 The primary claim here is the spectral interpretation and prioritization logic. Bundled thermal sources shown here are real repository artifacts, but they support the mathematics rather than replacing it.
               </p>
@@ -1656,6 +1681,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
           <button
             type="button"
             className={activeControlTab === "spectral" ? "active" : ""}
+            disabled={!hasPriorityStudyLayers}
             onClick={() => setActiveControlTab("spectral")}
           >
             Spectral
@@ -1677,6 +1703,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
           <button
             type="button"
             className={activeControlTab === "actions" ? "active" : ""}
+            disabled={!hasActionStudyLayers}
             onClick={() => setActiveControlTab("actions")}
           >
             Actions
@@ -1791,7 +1818,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
 
           {activeControlTab === "thermal" ? (
             <div className="map-layer-section">
-              <div className="map-layer-section-title">Supporting thermal evidence</div>
+              <div className="map-layer-section-title">{thermalOnlyExperience ? "Released observed thermal evidence" : "Supporting thermal evidence"}</div>
               <div className="map-property-list">
                 <div className="map-property-row">
                   <span>Source mode</span>
@@ -1877,7 +1904,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
               </div>
               <label className="map-switch">
                 <input type="checkbox" checked={showThermalSurface} onChange={() => setShowThermalSurface((value) => !value)} />
-                <span>{hasPromotedThermalSource ? "Full-city thermal surface" : "Observed candidate surface"}</span>
+                <span>{hasPromotedThermalSource ? "Released observed thermal surface" : "Observed candidate surface"}</span>
               </label>
               <label className="map-switch">
                 <input type="checkbox" checked={showThermalCorridors} onChange={() => setShowThermalCorridors((value) => !value)} />
@@ -1889,7 +1916,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
               </div>
               {activeThermalSource ? (
                 <p className="map-layer-summary">
-                  {activeThermalSource.sourceName} by {activeThermalSource.provider}. Resolution {activeThermalSource.resolutionM}m. This source helps explain the spatial heat pattern behind the derived spectral outputs. Corridor threshold {safeToFixed(activeThermalSource.thresholdTempC, 1)}°C at the top {Math.round((1 - activeThermalSource.corridorQuantile) * 100)}% hottest cells.
+                  {activeThermalSource.sourceName} by {activeThermalSource.provider}. Resolution {activeThermalSource.resolutionM}m. {thermalOnlyExperience ? "This released observation shows the measured surface pattern within its registered scene footprint." : "This source helps explain the spatial heat pattern behind the derived spectral outputs."} Corridor threshold {safeToFixed(activeThermalSource.thresholdTempC, 1)}°C at the top {Math.round((1 - activeThermalSource.corridorQuantile) * 100)}% hottest cells.
                 </p>
               ) : (
                 <p className="map-layer-summary">No promoted thermal source is available; any displayed corridor is derived within the registered observed candidate components.</p>
@@ -2309,7 +2336,9 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
             <strong>{data.cityName} study footprint</strong>
           </div>
           <p>
-            The subtle amber outline shows the extent of the current study outputs loaded for Cheeger bottlenecks and low cooling access in this city package.
+            {thermalOnlyExperience
+              ? "The subtle amber outline shows the registered extent used to orient this released thermal observation."
+              : "The subtle amber outline shows the extent of the current study outputs loaded for Cheeger bottlenecks and low cooling access in this city package."}
           </p>
           <div className="map-property-list">
             <div className="map-property-row">
@@ -2321,7 +2350,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
       </div>
 
       <div className="map-legend">
-        <h3>Supporting thermal source</h3>
+        <h3>{thermalOnlyExperience ? "Released observed thermal source" : "Supporting thermal source"}</h3>
         {activeThermalSource ? (
           <div className="map-focus-card">
             <div className="map-insight-head">
@@ -3881,7 +3910,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
       {fullPageMap ? (
         <div className="map-fullpage-header">
           <div className="map-fullpage-header-content">
-            <h2>{data.cityName} spectral atlas</h2>
+            <h2>{atlasTitle}</h2>
             <span className="map-fullpage-hint">The map stays clear by default. Press Esc to close controls, then again to exit.</span>
           </div>
           <div className="map-fullpage-header-actions">
@@ -3960,17 +3989,17 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
             </button>
           </div>
           <div className="map-lens-chooser" role="group" aria-label="Choose a map view">
-            <button type="button" className={`map-lens-card${mapLens === "priority" ? " is-active" : ""}`} onClick={() => chooseMapLens("priority")} aria-pressed={mapLens === "priority"}>
+            <button type="button" disabled={!hasPriorityStudyLayers} className={`map-lens-card${mapLens === "priority" ? " is-active" : ""}`} onClick={() => chooseMapLens("priority")} aria-pressed={mapLens === "priority"}>
               <i className="layer-swatch layer-swatch-cheeger" aria-hidden="true" />
               <span><strong>Where is help needed?</strong><small>Priority + cooling gaps</small></span>
               <b>→</b>
             </button>
-            <button type="button" className={`map-lens-card${mapLens === "evidence" ? " is-active" : ""}`} onClick={() => chooseMapLens("evidence")} aria-pressed={mapLens === "evidence"}>
+            <button type="button" disabled={!hasEvidenceStudyLayers} className={`map-lens-card${mapLens === "evidence" ? " is-active" : ""}`} onClick={() => chooseMapLens("evidence")} aria-pressed={mapLens === "evidence"}>
               <i className="layer-swatch layer-swatch-thermal" aria-hidden="true" />
               <span><strong>What does the satellite see?</strong><small>Observed surface heat only</small></span>
               <b>→</b>
             </button>
-            <button type="button" className={`map-lens-card${mapLens === "action" ? " is-active" : ""}`} onClick={() => chooseMapLens("action")} aria-pressed={mapLens === "action"}>
+            <button type="button" disabled={!hasActionStudyLayers} className={`map-lens-card${mapLens === "action" ? " is-active" : ""}`} onClick={() => chooseMapLens("action")} aria-pressed={mapLens === "action"}>
               <i className="layer-swatch layer-swatch-intervention" aria-hidden="true" />
               <span><strong>What could improve it?</strong><small>Action-readiness areas + next checks</small></span>
               <b>→</b>
@@ -4024,12 +4053,12 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
       ) : null}
       <div className="map-header">
         <div>
-          <h2>{data.cityName} spectral atlas</h2>
+          <h2>{atlasTitle}</h2>
           <p>{data.narrative}</p>
         </div>
         <div className="map-pill-cluster">
-          <div className="map-pill">{data.artifactPaths.length} real artifacts</div>
-          <div className={`map-pill live-thermal-pill ${liveThermalStatusTone(data.liveThermalAdapter.status)} ${liveScenePulse ? "is-live" : ""}`}>
+          <div className="map-pill">{hasReleasedStudyLayers ? `${data.artifactPaths.length} verified artifact${data.artifactPaths.length === 1 ? "" : "s"}` : "Verified boundary"}</div>
+          {hasReleasedStudyLayers ? <div className={`map-pill live-thermal-pill ${liveThermalStatusTone(data.liveThermalAdapter.status)} ${liveScenePulse ? "is-live" : ""}`}>
             <strong>{`${liveThermalStatusLabel(data.liveThermalAdapter.status)}${liveSceneWorking ? " · Live is working" : data.liveThermalAdapter.usingBackupData ? " · Cached fallback" : ""}`}</strong>
             <span>
               {data.liveThermalAdapter.latestSceneCapturedAt
@@ -4038,7 +4067,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
                   ? `Last adapter refresh ${formatLiveTimestamp(data.liveThermalAdapter.lastUpdated)}`
                   : "Showing bundled study layers until a live adapter is configured"}
             </span>
-          </div>
+          </div> : null}
           {showScenarioInterventions ? (
             <div className="map-live-placement-note">
               <span className="map-live-placement-dot" aria-hidden="true" />
@@ -4064,7 +4093,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
             {truthLabel(data.truthMode.interpretationStatus)}
           </div>
           <div className="truth-copy">
-            <strong>{data.truthMode.headline} The emphasis is on inspectable spectral mathematics alongside sensor imagery and local interpretation.</strong>
+            <strong>{data.truthMode.headline}{hasReleasedStudyLayers ? " The emphasis is on inspectable spectral mathematics alongside sensor imagery and local interpretation." : " This boundary provides study orientation only; no local heat or priority finding is implied."}</strong>
             <p>{data.truthMode.caution}</p>
           </div>
         </div>
@@ -4072,6 +4101,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
 
       <div className={`map-layout ${shellCollapsed ? "map-layout-shell-collapsed" : ""}${fullPageMap ? " map-layout-fullpage" : ""}`}>
         <div className={`map-main-column ${shellCollapsed ? "map-main-column-shell-collapsed" : ""}${fullPageMap ? " map-main-column-fullpage" : ""}`}>
+          {hasReleasedStudyLayers ? <>
           <section className="map-mobile-launchpad" aria-label="Explore the city map">
             <div>
               <p className="map-mobile-launchpad-kicker">Explore the map</p>
@@ -4079,17 +4109,17 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
               <p>The map opens first. Details appear only when you ask for them.</p>
             </div>
             <div className="map-mobile-lens-actions">
-              <button type="button" className="map-mobile-lens is-priority" onClick={() => openFocusedMap("priority")}>
+              <button type="button" disabled={!hasPriorityStudyLayers} className="map-mobile-lens is-priority" onClick={() => openFocusedMap("priority")}>
                 <span aria-hidden="true">1</span>
                 <strong>Where is help needed?</strong>
                 <small>Heat priorities and cooling gaps</small>
               </button>
-              <button type="button" className="map-mobile-lens is-evidence" onClick={() => openFocusedMap("evidence")}>
+              <button type="button" disabled={!hasEvidenceStudyLayers} className="map-mobile-lens is-evidence" onClick={() => openFocusedMap("evidence")}>
                 <span aria-hidden="true">2</span>
                 <strong>What does the satellite see?</strong>
                 <small>Observed surface heat only</small>
               </button>
-              <button type="button" className="map-mobile-lens is-action" onClick={() => openFocusedMap("action")}>
+              <button type="button" disabled={!hasActionStudyLayers} className="map-mobile-lens is-action" onClick={() => openFocusedMap("action")}>
                 <span aria-hidden="true">3</span>
                 <strong>What could improve it?</strong>
                 <small>Priorities with possible actions</small>
@@ -4103,9 +4133,9 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
                 <strong>What do you need to understand first?</strong>
               </div>
               <div className="map-question-choices" role="group" aria-label="Atlas views">
-                <button type="button" className={mapLens === "priority" ? "active" : ""} onClick={() => chooseMapLens("priority")} aria-pressed={mapLens === "priority"}>Where is help needed?</button>
-                <button type="button" className={mapLens === "evidence" ? "active" : ""} onClick={() => chooseMapLens("evidence")} aria-pressed={mapLens === "evidence"}>What does the evidence show?</button>
-                <button type="button" className={mapLens === "action" ? "active" : ""} onClick={() => chooseMapLens("action")} aria-pressed={mapLens === "action"}>What could improve it?</button>
+                <button type="button" disabled={!hasPriorityStudyLayers} className={mapLens === "priority" ? "active" : ""} onClick={() => chooseMapLens("priority")} aria-pressed={mapLens === "priority"}>Where is help needed?</button>
+                <button type="button" disabled={!hasEvidenceStudyLayers} className={mapLens === "evidence" ? "active" : ""} onClick={() => chooseMapLens("evidence")} aria-pressed={mapLens === "evidence"}>What does the evidence show?</button>
+                <button type="button" disabled={!hasActionStudyLayers} className={mapLens === "action" ? "active" : ""} onClick={() => chooseMapLens("action")} aria-pressed={mapLens === "action"}>What could improve it?</button>
               </div>
               <button
                 type="button"
@@ -4204,6 +4234,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
               </div>
             </details>
           </div>
+          </> : null}
 
           <div className={`map-stage map-stage-geographic ${liveScenePulse ? "live-update-flash" : ""}${fullPageMap ? " map-stage-fullpage" : ""}`}>
             <div
@@ -4212,11 +4243,11 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
               data-map-ready={mapReady}
               data-study-layers-ready={mapReady && safeHasLayer(mapRef.current, "heat-fill") && safeHasLayer(mapRef.current, "cooling-fill")}
             />
-            <aside className="map-unit-guide" aria-label="How to read the map grid">
+            {hasReleasedStudyLayers ? <aside className="map-unit-guide" aria-label="How to read the map grid">
               <strong>{mapUnitGuide.title}</strong>
               <span>{mapUnitGuide.detail}</span>
               <small>{mapUnitGuide.note}</small>
-            </aside>
+            </aside> : null}
             {mapLens === "action" ? (
               <aside className="map-action-brief" aria-label="How to use action readiness">
                 <span className="eyebrow">Derived planning screen</span>
@@ -4235,9 +4266,9 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
             ) : null}
           </div>
 
-          <div className="map-analysis-dock">
+          {hasReleasedStudyLayers ? <div className="map-analysis-dock">
             <section className="map-legend map-selection-panel">
-              <h3>Selected polygon</h3>
+              <h3>{thermalOnlyExperience ? "Observed thermal surface" : "Selected polygon"}</h3>
               {selectedEntry ? (
                 <div className="map-focus-card">
                   <div className="eyebrow">{selectedEntry.layerLabel}</div>
@@ -4296,14 +4327,14 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
                   ) : null}
                 </div>
               ) : (
-                <p className="muted">Turn on at least one layer to inspect polygons.</p>
+                <p className="muted">{thermalOnlyExperience ? "Move over a colored cell to inspect its observed land-surface temperature." : "Turn on at least one layer to inspect polygons."}</p>
               )}
             </section>
 
             <section className="map-legend map-next-step-panel">
               <span className="eyebrow">Start here</span>
-              <h3>One place to inspect first</h3>
-              <p className="map-layer-summary">A model-derived starting point for local investigation—not an observed temperature, prediction, or funding recommendation.</p>
+              <h3>{thermalOnlyExperience ? "Read the observation in context" : "One place to inspect first"}</h3>
+              <p className="map-layer-summary">{thermalOnlyExperience ? "Colors show an observed daytime land-surface-temperature scene. They do not represent air temperature, personal exposure, or a seasonal average." : "A model-derived starting point for local investigation—not an observed temperature, prediction, or funding recommendation."}</p>
               {highestRankedEntry ? (
                 <article className="map-highest-rank-callout">
                   <div>
@@ -4316,6 +4347,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
               ) : null}
             </section>
 
+            {!thermalOnlyExperience ? <>
             <details className="map-legend map-insight-disclosure">
               <summary><span>Explore the priority queue</span><small>{researchQueue.length} ranked locations</small></summary>
               <p className="map-layer-summary">Compare the derived bottlenecks only when you need a broader investigation queue.</p>
@@ -4373,10 +4405,29 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
                 </div>
               ))}
             </details>
-          </div>
+            </> : activeThermalSource ? (
+              <section className="map-legend map-next-step-panel">
+                <span className="eyebrow">Released source</span>
+                <h3>{activeThermalSource.sourceName}</h3>
+                <div className="metric-list compact">
+                  <div><span>Observed scene</span><strong>{formatLiveTimestamp(activeThermalSource.capturedAt)}</strong></div>
+                  <div><span>Display cells</span><strong>{thermalCellCount.toLocaleString()}</strong></div>
+                  <div><span>Mean surface temperature</span><strong>{safeToFixed(activeThermalSource.meanTempC, 1)}°C</strong></div>
+                  <div><span>Observed range</span><strong>{safeToFixed(activeThermalSource.minTempC, 1)}–{safeToFixed(activeThermalSource.maxTempC, 1)}°C</strong></div>
+                </div>
+                <p className="map-layer-summary">The display is a bounded representative rendering of the registered raster. Source values, QA exclusions, provenance, and limitations remain attached to the release.</p>
+              </section>
+            ) : null}
+          </div> : (
+            <section className="map-boundary-only-note" aria-label="Boundary map status">
+              <span className="eyebrow">Verified scope only</span>
+              <strong>This map shows the registered study boundary.</strong>
+              <p>Local heat, cooling-access, priority, and intervention layers stay hidden until their evidence and release gates pass.</p>
+            </section>
+          )}
         </div>
 
-        {!shellCollapsed && !fullPageMap ? (
+        {hasReleasedStudyLayers && !shellCollapsed && !fullPageMap ? (
           <details className="map-sidebar map-sidebar-desktop-drawer">
             <summary className="map-sidebar-tray-summary">
               <div className="map-sidebar-tray-copy">
@@ -4390,7 +4441,7 @@ export function CityHeatMap({ data, scenarios, onMapRefresh }: CityHeatMapProps)
         ) : null}
       </div>
 
-      {shellCollapsed && !fullPageMap ? (
+      {hasReleasedStudyLayers && shellCollapsed && !fullPageMap ? (
         <details
           className="map-sidebar map-sidebar-collapsed-drawer"
           open={sidebarTrayOpen}

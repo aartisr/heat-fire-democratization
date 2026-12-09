@@ -23,7 +23,7 @@ def test_makefile_exposes_reusable_componentwise_overlay_target():
 
 
 def test_candidate_validator_enforces_scope_and_promotion_gate():
-    source = (ROOT / "scripts/validate_componentwise_overlay_candidates.py").read_text(encoding="utf-8")
+    source = (ROOT / "core/componentwise_overlay_validation.py").read_text(encoding="utf-8")
     assert "outputsPromoted" in source
     assert "citywide" in source
     assert "componentId" in source

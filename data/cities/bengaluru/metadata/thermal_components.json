@@ -1,0 +1,29 @@
+{
+  "status": "diagnostic",
+  "arrayPath": "data/cities/bengaluru/thermal/candidates/landsat-2026-04-01/lc08_l2sp_144051_20260401_02_t1_lst_celsius.npy",
+  "shape": [
+    1142,
+    1195
+  ],
+  "connectivity": 8,
+  "validPixelCount": 800012,
+  "componentCount": 1,
+  "largestComponentFractionOfValidPixels": 1.0,
+  "components": [
+    {
+      "label": 1,
+      "pixelCount": 800012,
+      "fractionOfValidPixels": 1.0,
+      "rowBounds": [
+        5,
+        1132
+      ],
+      "columnBounds": [
+        3,
+        1187
+      ]
+    }
+  ],
+  "spectralOutputsPromoted": false,
+  "interpretation": "Component structure describes QA-valid coverage only; it does not justify bridging gaps or computing cross-component spectral metrics."
+}

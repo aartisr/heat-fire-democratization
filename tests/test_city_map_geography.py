@@ -63,9 +63,9 @@ def test_boston_thermal_display_is_city_clipped_and_detail_preserving(boston_pay
     surface = sources[0]["surfaceGeojson"]["features"]
     # Sampling is based on the clipped city footprint, not the full satellite
     # swath. This prevents the observed layer from collapsing into a handful
-    # of oversized cells while keeping the expensive LISA diagnostic gated.
+    # of oversized cells while keeping the optional LISA diagnostic bounded.
     assert len(surface) > 1_000
-    assert boston_payload["advancedLayers"] == []
+    assert all(len(layer["geojson"]["features"]) <= 1_200 for layer in boston_payload["advancedLayers"])
 
 
 def test_nyc_uses_the_generic_derived_action_readiness_contract(nyc_payload: dict) -> None:

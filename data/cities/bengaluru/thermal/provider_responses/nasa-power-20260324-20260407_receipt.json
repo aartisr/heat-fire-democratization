@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "cityId": "bengaluru",
+  "provider": "NASA POWER",
+  "sourceUrl": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M%2CALLSKY_SFC_SW_DWN%2CCLOUD_AMT%2CPRECTOTCORR&community=RE&longitude=77.602432&latitude=12.975708&start=20260324&end=20260407&format=JSON&time-standard=UTC",
+  "fetchedAt": "2026-12-08",
+  "boundary": "data/cities/bengaluru/boundary/municipal_boundary.geojson",
+  "boundarySha256": "62837c5ddd2932062198309c956fb2d0779ee1dfc44a3075503b683fd84372e3",
+  "response": "data/cities/bengaluru/thermal/provider_responses/nasa-power-20260324-20260407.json",
+  "responseSha256": "3e7e2766732587f4c08ada1852311ba1a3ddfe93c8b934375d5f4ab6fb7933cd",
+  "parameters": [
+    "T2M",
+    "ALLSKY_SFC_SW_DWN",
+    "CLOUD_AMT",
+    "PRECTOTCORR"
+  ],
+  "timeStandard": "UTC",
+  "truthStatus": "modeled_hourly_context_not_surface_temperature_validation",
+  "outputsPromoted": false
+}

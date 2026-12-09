@@ -13,7 +13,7 @@ import { capturePageView } from "./lib/analytics";
 import { defaultSeo, setPageSeo } from "./lib/seo";
 import { GuidedJourney } from "./components/guided-journey";
 import { PWAInstallButton } from "./components/pwa-controls";
-import { CitySwitcher } from "./components/city-switcher";
+import { CityContextActions } from "./components/city-context-actions";
 const HomePage = lazy(() => import("./routes/home").then((module) => ({ default: module.HomePage })));
 const CitiesPage = lazy(() => import("./routes/cities").then((module) => ({ default: module.CitiesPage })));
 const CityDetailPage = lazy(() => import("./routes/city-detail").then((module) => ({ default: module.CityDetailPage })));
@@ -540,23 +540,7 @@ function RootLayout() {
             </div>
             <div className="app-main-toolbar-actions">
               {cityIdFromPath ? (
-                <>
-                  <CitySwitcher currentCityId={cityIdFromPath} />
-                  <Link
-                    to="/scenarios"
-                    preload="intent"
-                    search={{
-                      cityId: cityIdFromPath,
-                      budgetUsd: undefined,
-                      focus: undefined,
-                      sourceLayer: undefined,
-                      selectedLabel: undefined,
-                    }}
-                    className="button-link secondary"
-                  >
-                    Open scenarios for this city
-                  </Link>
-                </>
+                <CityContextActions cityId={cityIdFromPath} />
               ) : null}
               {pathname === "/scenarios" ? (
                 <>

@@ -36,8 +36,11 @@ def main() -> int:
         payload = json.load(response)
     features = sorted(payload.get("features", []), key=lambda item: item.get("properties", {}).get("eo:cloud_cover", 999))
     output = {
+        "schemaVersion": 1,
         "type": "FeatureCollection",
         "cityId": args.city_id,
+        "truthStatus": "provider_metadata_not_observations",
+        "outputsPromoted": False,
         "provider": "Microsoft Planetary Computer mirror of USGS/NASA Landsat Collection 2",
         "collection": "landsat-c2-l2",
         "query": query,

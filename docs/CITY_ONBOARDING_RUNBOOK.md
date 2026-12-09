@@ -8,6 +8,20 @@ The goal is not merely to make a city appear in a dropdown. The goal is to add
 an auditable local evidence package without allowing missing data to become
 silently borrowed data.
 
+## Fast activation lane
+
+Do not make users wait for a full scientific package before a city workspace
+becomes useful. With identity, legal scope, and boundary GeoJSON supplied, run:
+
+```bash
+make validate-city-fast-path ONBOARD_CITY=<city-id>
+```
+
+An `activated` result means the city-scoped boundary workspace is available
+inside the 30-minute SLO. It does not approve thermal, spectral, Action
+Readiness, scenario, or full-study claims. Continue the evidence and review
+steps below as asynchronous, resumable stages.
+
 ## 1. Understand the readiness states
 
 Every city must remain in one of these states:
@@ -77,6 +91,8 @@ Add or update:
 - `description`
 - `requiresUploadedBoundary`
 - `boundaryCandidates` if a repository boundary already exists
+- optional `onboarding.jurisdictionOptions` when multiple legal geographies
+  could plausibly be confused
 
 Do not create a second city registry in application code. Python and TypeScript
 load this catalog so all services resolve the same identity.
@@ -94,6 +110,19 @@ Acceptance criteria:
 - bounds are `[minLongitude, minLatitude, maxLongitude, maxLatitude]`;
 - the default CRS is explicit;
 - a new city is `requiresUploadedBoundary: true` until its boundary passes validation.
+- every jurisdiction option has a stable id, type, label, and explanation.
+
+Do not use a district, metropolitan area, legacy boundary, corporation, or
+ward as an alias for another legal geography. Configure the choices and
+require an explicit selection instead.
+
+Record the reviewed choice through the catalog-bound transaction. It replaces
+only an unresolved `selection_required` record and refuses to overwrite a final
+choice:
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/select_city_jurisdiction.py --help
+```
 
 ## 4. Verify identity and no-fallback behavior
 
@@ -146,6 +175,63 @@ Boundary acceptance checks:
 - intended islands, boroughs, and narrow connections are preserved;
 - downstream cells can be clipped to the declared study area.
 
+Keep machine-readable candidates quarantined and inspect them before review:
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/inspect_city_boundary_candidate.py \
+  --city-id <city-id> --input <candidate.kml-or-geojson>
+```
+
+Before inspection, capture externally acquired bytes exactly once. Preserve
+the publisher URL and a separate HTTPS page that evidences reuse terms. Supply
+an independently obtained expected checksum whenever the publisher provides
+one. The command refuses overwrite and emits a validated receipt:
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/capture_city_source.py --help
+```
+
+Then create `metadata/boundary_promotion.json`. Do not mark it `approved`
+until source and derived hashes, the exact jurisdiction, authoritative
+cross-check, license/reuse terms, CRS/transformation, topology/bounds/area, and
+the three required reviews are complete. Validate without mutation:
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/validate_city_boundary_promotion.py \
+  --city-id <city-id>
+```
+
+For a locally preserved source, use the generic review-package builder rather
+than manually synchronizing hashes and paths. It requires a ready jurisdiction
+decision and an independently documented expected area. It creates a valid
+`review_required` package with all decisions pending; it does not promote it.
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/prepare_city_boundary_review.py --help
+```
+
+Prefer `--source-receipt` after capture. This binds review provenance to the
+captured artifact rather than asking a maintainer to repeat URLs and hashes.
+Record each independent decision once; decisions cannot be overwritten:
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/record_city_boundary_review.py --help
+PYTHONPATH=. .venv/bin/python scripts/finalize_city_boundary_promotion.py \
+  --city-id <city-id>
+```
+
+After the three reviews are independently recorded as approved and the
+promotion validator passes, register the package transactionally:
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/promote_city_boundary.py \
+  --city-id <city-id> --registered-at YYYY-MM-DD --registered-by <reviewer>
+```
+
+Registration refuses overwrites. Runtime discovery additionally requires the
+checksum-bound registration marker, so a stray or modified
+`municipal_boundary.geojson` cannot activate a city.
+
 After the boundary is ready, register it as a city artifact and rerun:
 
 ```bash
@@ -153,6 +239,132 @@ make validate-city-onboarding ONBOARD_CITY=new-york-city
 ```
 
 The expected intermediate state may still be `upload_first`. That is correct.
+
+Before fetching thermal scenes, create
+`metadata/thermal_acquisition_plan.json`. Keep it `blocked_by_boundary` until
+the boundary is promotion-eligible. When it moves to `research`, set a locally
+reviewed date window and use a registered product adapter. Scene inventories
+must remain non-promoted, city-scoped, and hashed; rank candidates by QA-valid
+coverage inside the boundary rather than portal cloud-cover metadata.
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/validate_city_thermal_acquisition_plan.py \
+  --city-id <city-id>
+```
+
+When that plan reaches `research`, build the non-executing provider requests.
+This step records exactly what would be sent to USGS STAC and NASA CMR; it does
+not download, select, or promote a scene.
+
+Activate the research state through the reviewed-window transaction rather
+than editing `dateWindow` directly:
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/activate_city_thermal_research.py --help
+```
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/build_city_thermal_inventory_requests.py \
+  --city-id <city-id> \
+  --output data/cities/<city-id>/thermal/inventory_requests.json
+```
+
+After inspecting those requests, fetch and register provider metadata through
+the bounded transaction:
+
+```bash
+PYTHONPATH=. .venv/bin/python scripts/fetch_city_thermal_inventory.py \
+  --city-id <city-id> --fetched-at YYYY-MM-DD
+```
+
+This command refuses unexpected candidates, endpoints, response shapes,
+oversized responses, overwrites, and partial registration. It writes exact
+provider responses and hashes, but does not promote any scene as an observed
+thermal surface.
+
+For ECOSTRESS independent-sensor validation, generate and validate a
+checksum-bound selection, then download and process each observation time in a
+separate directory. The commands resolve the registered inventory through the
+city catalog; do not copy granule IDs into an ad hoc city script.
+
+```bash
+make plan-city-ecostress-acquisition CITY=<city-id> \
+  OUTPUT=data/cities/<city-id>/metadata/ecostress_acquisition_selection.json
+make validate-city-ecostress-acquisition CITY=<city-id> \
+  SELECTION=data/cities/<city-id>/metadata/ecostress_acquisition_selection.json
+make download-city-ecostress-assets CITY=<city-id> \
+  SELECTION=data/cities/<city-id>/metadata/ecostress_acquisition_selection.json \
+  OVERPASS_INDEX=0 OUTPUT=data/cities/<city-id>/thermal/ecostress-<date>
+make process-city-ecostress-candidate CITY=<city-id> \
+  RAW=data/cities/<city-id>/thermal/ecostress-<date>/raw \
+  MANIFEST=data/cities/<city-id>/thermal/ecostress-<date>/download_manifest.json \
+  OUTPUT=data/cities/<city-id>/thermal/ecostress-<date>/processed
+```
+
+Repeat the final two commands for each selected overpass. Never combine
+different observation times in one candidate. Only after actual boundary
+coverage and QA are measured should candidates enter sensor-alignment and
+accountable review.
+
+Capture interpretation context for the complete comparison window, then build
+the shared review dossier. This context is explanatory only; never use it to
+calibrate, fuse, or automatically approve a sensor.
+
+```bash
+make fetch-city-thermal-weather-context CITY=<city-id> \
+  START=YYYYMMDD END=YYYYMMDD FETCHED_AT=<ISO-8601> \
+  OUTPUT=data/cities/<city-id>/thermal/provider_responses/nasa-power-YYYYMMDD-YYYYMMDD.json
+make prepare-city-independent-sensor-review CITY=<city-id>
+make validate-city-independent-sensor-review CITY=<city-id>
+```
+
+The review must be completed by accountable reviewers in this order or in
+parallel, without collapsing their responsibilities:
+
+1. `technical_sensor_and_qa` — confirm sensor products, QA masking, coverage,
+   alignment, and the preserved disagreements;
+2. `local_climate_interpretation` — assess acquisition time, weather context,
+   seasonality, and locally meaningful omissions;
+3. `release_scope_and_limitations` — approve or reject the exact claims and
+   limitations proposed for release.
+
+Record a decision only when a named reviewer and its evidence exist:
+
+```bash
+make record-city-independent-sensor-review CITY=<city-id> \
+  REVIEW_TYPE=<gate> DECISION=<approved|rejected> REVIEWER=<name> \
+  REVIEWED_AT=YYYY-MM-DD EVIDENCE=<reference>
+```
+
+An approved dossier remains non-promoting. Continue to the explicit release
+gate only after revalidation; rejected or unresolved disagreement remains in
+the audit record.
+
+Generate the deterministic reviewer packet rather than asking reviewers to
+reconstruct evidence from raw JSON. It is a convenience artifact, not a
+decision record:
+
+```bash
+make build-city-independent-sensor-review-packet CITY=<city-id>
+make validate-city-independent-sensor-review-packet CITY=<city-id>
+```
+
+After candidate overlays, sensitivity, and geometry persistence exist, prepare
+the next-stage handoff without changing the active map:
+
+```bash
+make build-city-scoped-spectral-preflight CITY=<city-id> \
+  CANDIDATE_METADATA=<overlay_candidate_metadata.json> \
+  SENSITIVITY_REPORT=<componentwise_graph_sensitivity.json> \
+  PERSISTENCE_REPORT=<componentwise_partition_persistence.json> \
+  OUTPUT=data/cities/<city-id>/metadata/scoped_spectral_preflight.json
+make validate-city-scoped-spectral-preflight CITY=<city-id> \
+  REPORT=data/cities/<city-id>/metadata/scoped_spectral_preflight.json
+```
+
+Treat `blocked_preconditions` as a successful, truthful preflight when its
+machine checks pass and its accountable blockers are unresolved. Do not bypass
+those blockers by copying candidate paths into the active manifest.
 
 ## 6. Build the evidence inventory
 

@@ -10204,6 +10204,19 @@ body.map-fullpage-lock .sidebar-restore {
   gap: 8px;
 }
 
+.city-capability-note {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--line) 82%, var(--accent));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--panel) 94%, var(--surface));
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 750;
+}
+
 .toolbar-focus-toggle.active {
   border-color: rgba(15, 118, 110, 0.34);
   background: linear-gradient(135deg, rgba(15, 118, 110, 0.16), rgba(37, 99, 235, 0.1));

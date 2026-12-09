@@ -102,9 +102,15 @@ type GraphBase = {
   cells: ParsedCell[];
   edges: Array<{ i: number; j: number; baseWeight: number; crossSeam: boolean; distM: number }>;
   maxAbsFiedler: number;
+  fullCellCount: number;
+  samplingNote: string;
 };
 
 const cachedGraphBases = new Map<string, GraphBase>();
+// Match the Python/serverless contract. Sending or synchronously processing
+// tens of thousands of polygons blocks the browser and Node event loop; the
+// full registered overlay remains available through the map manifest.
+export const MAX_INTERACTIVE_GRAPH_CELLS = 1800;
 
 function getCityArtifactPath(cityKey: string, patterns: string[]): string | null {
   if (patterns.includes("graph") && patterns.includes("cooling")) {
@@ -138,6 +144,14 @@ function getCityGraphBase(cityKey: string): GraphBase | null {
   const accessFc = loadJsonFeatureCollection(accessPath);
   const bottleneckFc = bottleneckPath ? loadJsonFeatureCollection(bottleneckPath) : null;
   if (!accessFc?.features.length) return null;
+  const fullCellCount = accessFc.features.length;
+  const stride = fullCellCount > MAX_INTERACTIVE_GRAPH_CELLS
+    ? Math.ceil(fullCellCount / MAX_INTERACTIVE_GRAPH_CELLS)
+    : 1;
+  const accessFeatures = stride > 1 ? accessFc.features.filter((_, index) => index % stride === 0) : accessFc.features;
+  const samplingNote = stride > 1
+    ? `Interactive heat-sink graph sampled every ${stride}th registered cell (${accessFeatures.length} of ${fullCellCount}) for bounded response time.`
+    : "Interactive heat-sink graph uses all registered cells.";
 
   const bottleneckByCell = new Map<string, Record<string, unknown>>();
   for (const feature of bottleneckFc?.features ?? []) {
@@ -147,7 +161,7 @@ function getCityGraphBase(cityKey: string): GraphBase | null {
   }
 
   const cells: ParsedCell[] = [];
-  for (const feature of accessFc?.features ?? []) {
+  for (const feature of accessFeatures) {
     const centroid = polygonCentroid(feature.geometry);
     if (!centroid) continue;
     const props = feature.properties ?? {};
@@ -246,6 +260,8 @@ function getCityGraphBase(cityKey: string): GraphBase | null {
     cells,
     edges: [...edgeMap.values()],
     maxAbsFiedler,
+    fullCellCount,
+    samplingNote,
   };
   cachedGraphBases.set(cityKey, base);
   return base;
@@ -548,6 +564,7 @@ export function buildHeatSinkAnalysis(params: HeatSinkAnalysisParams = {}) {
     rankedZones,
     methodology: [
       `Constructed a ${n}-node spatial adjacency graph (${base.edges.length} edges) from ${profile.name}'s registered cooling-access cells and Cheeger seam attributes.`,
+      base.samplingNote,
       `Simulated discrete heat-kernel diffusion u(t) = exp(-t * L_sym) u(0) over tau=${tau.toFixed(2)} across normalized graph Laplacian weights.`,
       `Scored each cell by combining heat-kernel diffusion reach, Fiedler boundary leverage (omega_F=${fiedlerWeight.toFixed(2)}), and cooling-resistance gap.`,
     ],

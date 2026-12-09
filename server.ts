@@ -38,6 +38,8 @@ import {
   saveCityDataUpload,
   setDataRegistration,
   upsertCity,
+  validateBoundaryGeojson,
+  validateJurisdictionSelection,
 } from "./server/cityData.ts";
 import {
   buildMitigationLabBaseline,
@@ -181,19 +183,32 @@ export function createApp() {
       res.status(422).json({ detail: "City name is required." });
       return;
     }
-    const cityKey = normalizeCityKey(rawName);
+    const cityKey = normalizeCityKey(typeof body.cityId === "string" ? body.cityId : rawName);
     const region = typeof body.region === "string" && body.region.trim() ? body.region.trim() : "Custom";
     const population = typeof body.population === "string" && body.population.trim() ? body.population.trim() : "User supplied";
-    const boundarySource = typeof body.boundarySource === "string" ? body.boundarySource : "demo";
+    const boundarySource = typeof body.boundarySource === "string" ? body.boundarySource : "upload";
     const notes = typeof body.notes === "string" ? body.notes.trim() : "";
+    const existing = getCityProfile(cityKey);
+    if (boundarySource !== "upload" && boundarySource !== "catalog") {
+      res.status(400).json({ detail: "Boundary source must be an uploaded GeoJSON or a registered catalog boundary." });
+      return;
+    }
+    const jurisdictionId = typeof body.jurisdictionId === "string" ? body.jurisdictionId : null;
+    const jurisdictionType = typeof body.jurisdictionType === "string" ? body.jurisdictionType : null;
+    const jurisdiction = validateJurisdictionSelection(existing, jurisdictionId, jurisdictionType);
+    if (jurisdiction.required && !jurisdiction.ready) {
+      res.status(400).json({ detail: jurisdiction.detail });
+      return;
+    }
 
     const registeredBoundary = findCityArtifact(cityKey, ["boundary"]);
     let boundaryAvailable = isArtifactAvailable(registeredBoundary);
     if (boundarySource === "upload" && typeof body.boundary_geojson_text === "string" && body.boundary_geojson_text.trim()) {
       try {
         const parsed = JSON.parse(body.boundary_geojson_text) as Record<string, unknown>;
-        if (!parsed || (parsed.type !== "FeatureCollection" && parsed.type !== "Feature")) {
-          res.status(422).json({ detail: "Uploaded GeoJSON must be a Feature or FeatureCollection." });
+        const validationError = parsed && typeof parsed === "object" ? validateBoundaryGeojson(existing, parsed) : "Uploaded boundary must be a GeoJSON object.";
+        if (validationError) {
+          res.status(422).json({ detail: validationError });
           return;
         }
         saveUploadedBoundary(cityKey, parsed);
@@ -203,16 +218,26 @@ export function createApp() {
         return;
       }
     }
+    if (boundarySource === "upload" && !boundaryAvailable) {
+      res.status(400).json({ detail: "Upload a valid GeoJSON boundary before saving this city." });
+      return;
+    }
+    if (boundarySource === "catalog" && !boundaryAvailable) {
+      res.status(400).json({ detail: "This city has no registered catalog boundary; upload a validated GeoJSON boundary instead." });
+      return;
+    }
 
-    const existing = getCityProfile(cityKey);
     const updated = {
       ...existing,
       id: cityKey,
       name: rawName,
       region,
       population,
-      status: (boundaryAvailable ? "Ready" : "Needs boundary") as "Ready" | "Needs boundary" | "Research",
+      status: (existing.bundled ? "Ready" : boundaryAvailable ? "Research" : "Needs boundary") as "Ready" | "Needs boundary" | "Research",
       description: notes || existing.description,
+      baselineTempC: existing.baselineTempC,
+      jurisdictionId,
+      jurisdictionType,
     };
     upsertCity(updated);
 

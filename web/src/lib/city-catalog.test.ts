@@ -11,13 +11,20 @@ describe("canonical city catalog", () => {
       "chicago",
       "los-angeles",
       "houston",
+      "bengaluru",
       "custom",
     ]);
+    expect(CITY_CATALOG.find((city) => city.id === "bengaluru")).toMatchObject({
+      status: "Needs boundary",
+      bundled: false,
+      baselineTempC: null,
+    });
   });
 
   it("uses the same canonical key rules for aliases and missing values", () => {
     expect(normalizeCatalogCityKey("NYC")).toBe("new-york-city");
     expect(normalizeCityKey("Los Angeles")).toBe("los-angeles");
+    expect(normalizeCityKey("Bangalore")).toBe("bengaluru");
     expect(normalizeCityKey()).toBe("custom");
     expect(normalizeCityKey("   ")).toBe("custom");
   });

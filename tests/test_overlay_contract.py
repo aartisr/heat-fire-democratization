@@ -58,6 +58,7 @@ def test_render_contract_is_shared_and_bounds_only_the_initial_api_payload():
     contract = json.loads((ROOT / "data" / "render_contract.json").read_text())
     assert contract["schemaVersion"] == 1
     assert contract["maxApiOverlayFeatures"] > 0
+    assert 0 < contract["maxThermalDisplayCells"] <= 5_000
     assert "lazy-loaded" in contract["description"]
 
     python_source = (ROOT / "core" / "city_maps.py").read_text()

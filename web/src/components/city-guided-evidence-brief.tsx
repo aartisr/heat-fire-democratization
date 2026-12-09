@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import type { CitySpectral } from "../lib/types";
+import type { CityCapabilityPresentation } from "../lib/city-capability-presentation";
 import { captureAnalyticsEvent } from "../lib/analytics";
 
 type GuidedStep = {
@@ -15,7 +16,7 @@ type GuidedStep = {
 
 type CityGuidedEvidenceBriefProps = {
   cityName: string;
-  bundled: boolean;
+  presentation: CityCapabilityPresentation;
   readinessLabel?: string;
   spectral: CitySpectral | undefined;
   scenarioSearch: {
@@ -28,14 +29,14 @@ type CityGuidedEvidenceBriefProps = {
   onOpenAtlas: () => void;
 };
 
-function buildSteps(cityName: string, bundled: boolean, readinessLabel: string | undefined, spectral: CitySpectral | undefined): GuidedStep[] {
-  const hasStudySignal = bundled && Boolean(spectral);
-  const unavailableEvidenceDescription = bundled
-    ? `${cityName} has a bundled city profile, but a local study signal is not available in this view yet. The page can describe current readiness without presenting an unsupported local finding.`
-    : `${cityName} is an upload-first city. Its page can describe readiness and guide local inputs, but it does not present a local heat finding until evidence is registered and validated.`;
-  const unavailableEvidenceMeaning = bundled
-    ? `The next useful step is to inspect the stated readiness conditions${readinessLabel ? ` (${readinessLabel})` : ""}, rather than infer a result from partial data.`
-    : "The useful next step is to register a boundary and the documented local inputs—not to infer a result from the city profile alone.";
+function buildSteps(cityName: string, presentation: CityCapabilityPresentation, readinessLabel: string | undefined, spectral: CitySpectral | undefined): GuidedStep[] {
+  const hasStudySignal = presentation.hasReleasedEvidence && Boolean(spectral);
+  const unavailableEvidenceDescription = presentation.hasBoundary
+    ? `${cityName} has a verified study boundary${presentation.state === "candidate_review" ? " and candidate evidence under review" : ""}. The boundary can orient the study, but it is not presented as a local heat finding.`
+    : `${cityName} does not yet have a verified study boundary. Local heat findings remain unavailable until the shared onboarding gates pass.`;
+  const unavailableEvidenceMeaning = presentation.hasBoundary
+    ? `Open the boundary map for orientation and inspect the readiness conditions${readinessLabel ? ` (${readinessLabel})` : ""}.`
+    : "Register the governing study area and documented local inputs before drawing a city conclusion.";
   const priorityCount = spectral?.cheegerFeatureCount ?? 0;
   const coolingCount = spectral?.coolingZoneCount ?? 0;
 
@@ -81,12 +82,12 @@ function buildSteps(cityName: string, bundled: boolean, readinessLabel: string |
   ];
 }
 
-export function CityGuidedEvidenceBrief({ cityName, bundled, readinessLabel, spectral, scenarioSearch, onOpenAtlas }: CityGuidedEvidenceBriefProps) {
-  const steps = buildSteps(cityName, bundled, readinessLabel, spectral);
+export function CityGuidedEvidenceBrief({ cityName, presentation, readinessLabel, spectral, scenarioSearch, onOpenAtlas }: CityGuidedEvidenceBriefProps) {
+  const steps = buildSteps(cityName, presentation, readinessLabel, spectral);
   const [activeId, setActiveId] = useState<GuidedStep["id"]>("context");
   const activeStep = steps.find((step) => step.id === activeId) ?? steps[0];
   const activeIndex = steps.findIndex((step) => step.id === activeStep.id);
-  const hasStudySignal = bundled && Boolean(spectral);
+  const hasStudySignal = presentation.hasReleasedEvidence && Boolean(spectral);
 
   useEffect(() => {
     captureAnalyticsEvent("city_guided_brief_step_viewed", { step: activeId });
@@ -97,7 +98,7 @@ export function CityGuidedEvidenceBrief({ cityName, bundled, readinessLabel, spe
       <div className="city-guided-brief-heading">
         <div>
           <div className="eyebrow">Guided city brief</div>
-          <h2 id="city-guided-brief-title">Start with the evidence.</h2>
+          <h2 id="city-guided-brief-title">{presentation.hasReleasedEvidence ? "Start with the evidence." : presentation.hasBoundary ? "Start with what is verified." : "Start with the study area."}</h2>
         </div>
         <span className="city-guided-brief-progress">Step {activeIndex + 1} of {steps.length}</span>
       </div>
@@ -143,8 +144,8 @@ export function CityGuidedEvidenceBrief({ cityName, bundled, readinessLabel, spe
             Continue reading
           </button>
         ) : null}
-        {hasStudySignal ? <button type="button" className="button-link" onClick={onOpenAtlas}>Inspect the Atlas</button> : null}
-        <Link to="/scenarios" search={scenarioSearch} className="button-link secondary">{hasStudySignal ? "Open what-if scenarios" : "Review planning options"}</Link>
+        {presentation.canOpenAtlas ? <button type="button" className="button-link" onClick={onOpenAtlas}>{presentation.atlasActionLabel ?? "Open the Atlas"}</button> : null}
+        {presentation.canPlanScenarios ? <Link to="/scenarios" search={scenarioSearch} className="button-link secondary">Open what-if scenarios</Link> : null}
       </div>
     </article>
   );

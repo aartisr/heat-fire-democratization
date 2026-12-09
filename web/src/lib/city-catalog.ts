@@ -7,12 +7,14 @@ type CatalogRecord = {
   name: string;
   region: string;
   population: string;
-  baselineTempC: number;
+  baselineTempC: number | null;
   canopyCoverage: string;
   planningCostMultiplier: number;
   aliases?: string[];
   description: string;
   bundled: boolean;
+  onboarding?: CityProfile["onboarding"];
+  expectedBounds?: [number, number, number, number] | null;
 };
 
 const records = (rawCatalog.cities as CatalogRecord[]).filter((record) => record && typeof record.id === "string");
@@ -29,6 +31,8 @@ export const CITY_CATALOG: readonly CityProfile[] = records.map((record) => ({
   canopyCoverage: record.canopyCoverage,
   planningCostMultiplier: record.planningCostMultiplier,
   description: record.description,
+  onboarding: record.onboarding ?? null,
+  expectedBounds: record.expectedBounds ?? null,
 }));
 
 const aliases = new Map<string, string>([

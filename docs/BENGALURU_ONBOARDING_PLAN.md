@@ -1,20 +1,25 @@
 # Bengaluru onboarding plan
 
+Implementation progress is tracked separately in
+[`BENGALURU_ONBOARDING_PROGRESS.md`](BENGALURU_ONBOARDING_PROGRESS.md).
+
 ## Purpose and current status
 
 This plan defines a reusable, evidence-gated path for onboarding Bengaluru,
 capital city of Karnataka, through the same architecture used by Boston, New
 York City, Chicago, Los Angeles, Houston, and London.
 
-Bengaluru is currently **not registered in the city catalog** and must remain
-upload-first until an authoritative boundary and local evidence package are
-validated. No Bengaluru boundary, thermal surface, spectral overlay,
-cooling-access layer, or action-readiness result should be inferred from
-another city or from a generic Karnataka, Bengaluru Urban district, or metro
-outline.
+Bengaluru has a **thermal-only release**: its reviewed Greater Bengaluru Area
+boundary and one checksum-bound Landsat land-surface-temperature observation
+are registered and visible. Independent ECOSTRESS comparison and component-
+scoped spectral/action candidates remain review evidence only. No spectral,
+cooling-access, or Action Readiness candidate is active, and no result should
+be inferred from another city or from a generic Karnataka, Bengaluru Urban
+district, or metro outline.
 
-The first release decision is jurisdictional. Bengaluru's current governance
-model includes the Greater Bengaluru Authority and multiple city corporations;
+The first release decision is jurisdictional. As verified against Government
+of Karnataka sources on 2026-12-08, Bengaluru's current governance model
+includes the Greater Bengaluru Authority and five city corporations;
 the legacy BBMP boundary must not be silently treated as the current Greater
 Bengaluru study boundary. The initial package should target **Greater
 Bengaluru Area** only if an authoritative, versioned government boundary is
@@ -32,14 +37,30 @@ The desired result is a package that is:
 - visible through the same UI from upload through release; and
 - honest about coverage, component structure, uncertainty, and review status.
 
+## Delivery tracker
+
+| Stage | State | Repository outcome | Exit gate |
+| --- | --- | --- | --- |
+| 0. Identity and safe discovery | Implemented | Canonical `bengaluru` catalog record, aliases, nullable unverified baseline, and upload-first UI/API state | Catalog, alias, onboarding, and no-fallback tests pass |
+| 1. Jurisdiction decision | Implemented and approved | Greater Bengaluru Area is selected through the shared fail-closed jurisdiction contract and tied to authoritative references | Completed |
+| 2. Boundary provenance | Implemented and registered | Source receipts, legal cross-checks, geometry QA, three approvals, atomic promotion, canonical checksum registration, and Python/Node runtime parity pass | Completed |
+| 3. Thermal evidence | Thermal-only release | Reviewed Landsat observation is promoted; temporal Landsat replication passed; two ECOSTRESS observations remain independent review evidence | Completed for thermal inspection; mandatory limits remain |
+| 4. Derived review layers | Candidate handoff prepared | Component-wise thermal, cooling, Fiedler, Cheeger, and Action Readiness candidates pass machine validation but remain non-promoted | Independent review and accountable sensitivity/scope decisions pass |
+| 5. Promotion | Blocked preconditions | Checksum-bound scoped spectral preflight identifies every artifact and remaining decision without editing the active manifest | Independent review, sensitivity interpretation, scoped release review, deployment parity, and explicit release transaction pass |
+
+The stage states are contract outcomes, not percentages. A later stage cannot
+activate merely because files exist; its predecessor gates and the shared
+onboarding validators must pass.
+
 ## Design principles
 
 ### Canonical identity before data
 
-Use the stable canonical ID `bengaluru`. Suggested aliases are `bangalore`,
-`bengaluru-urban`, and `bengaluru-india`. Do not use `bbmp` as an alias for a
+Use the stable canonical ID `bengaluru`. Registered aliases are `bangalore`
+and `bengaluru-india`. Do not use `bengaluru-urban` or `bbmp` as aliases for a
 Greater Bengaluru package; BBMP and Greater Bengaluru are not interchangeable
-scopes.
+scopes, and Bengaluru Urban names a district rather than the canonical city
+workspace.
 
 ### One source of truth
 
@@ -206,7 +227,13 @@ paths:
   "id": "bengaluru",
   "name": "Bengaluru",
   "region": "Karnataka, India",
-  "aliases": ["bangalore", "bengaluru-urban", "bengaluru-india"],
+  "population": "Not registered",
+  "baselineTempC": null,
+  "canopyCoverage": "Not registered",
+  "planningCostMultiplier": 1.0,
+  "defaultCrs": "EPSG:4326",
+  "expectedBounds": null,
+  "aliases": ["bangalore", "bengaluru-india"],
   "boundaryCandidates": [],
   "requiresUploadedBoundary": true,
   "bundled": false
@@ -286,6 +313,21 @@ branch should be added to the renderer, upload API, readiness algorithm, lazy
 loader, or truth-status components.
 
 ## Bengaluru data validation plan
+
+### Authoritative references consulted
+
+The jurisdiction model in this plan was checked on 2026-12-08 against the
+following Government of Karnataka sources. These references establish the
+governance distinction; they do not by themselves supply a reusable GIS
+boundary or grant a data license.
+
+- [Greater Bengaluru Authority and five city corporations](https://bengaluruwest.karnataka.gov.in/about-gba)
+- [Official city-corporation delimitation map portal](https://www.bbmp.gov.in/maps/)
+- [Greater Bengaluru Governance Bill, 2024](https://site.bbmp.gov.in/PDF/7441.pdf)
+
+Before Stage 2, the maintainer must locate the applicable final notification
+and a lawfully reusable machine-readable boundary, then record both in the
+jurisdiction decision and provenance manifests.
 
 ### Administrative boundary
 
@@ -409,51 +451,60 @@ security/path tests, asset checks, and `git diff --check`.
 
 ## Implementation sequence
 
-1. Add generic Bengaluru contract fixtures while keeping the city upload-first.
-2. Confirm canonical ID and target jurisdiction semantics.
+1. **Implemented:** add Bengaluru identity, aliases, scaffolding, and generic
+   no-fallback contract tests while keeping the city upload-first.
+2. **In progress:** confirm target jurisdiction semantics and complete the
+   scope decision record.
 3. Obtain and preserve the authoritative boundary for the selected scope.
 4. Add source provenance, CRS transformation, checksum, geometry QA, and the
    promoted WGS84 boundary copy.
 5. Add Bengaluru catalog and artifact entries only for real validated files.
 6. Add `map_layers.json` only after every declared path exists and validates.
-7. Register source-backed thermal metadata and reproducible processed inputs.
-8. Generate component-wise spectral and cooling candidates without synthetic
+7. **Implemented:** register source-backed thermal metadata and reproducible
+   processed inputs through the checksum-bound thermal promotion contract.
+8. **Implemented as non-promoted candidates:** generate component-wise spectral and cooling candidates without synthetic
    gap filling.
-9. Add Fiedler partition and separate Cheeger seam artifacts when produced.
-10. Add or derive action readiness from aligned inputs.
+9. **Implemented as non-promoted candidates:** add a Fiedler partition and a
+   separate Cheeger seam artifact.
+10. **Implemented as a non-promoted candidate:** derive Action Readiness from
+    aligned thermal and cooling inputs.
 11. Run Python, Node, UI, security, and clean-checkout deployment contracts.
 12. Mark Bengaluru **Validated for scoped review** when scoped gates pass.
-13. Promote to **Ready for full study** or **Promoted citywide analysis** only
+13. **In progress:** complete independent-source and accountable domain review;
+    same-product temporal replication and geometry persistence now pass.
+14. Promote to **Ready for full study** or **Promoted citywide analysis** only
     after sensitivity, independent evidence, domain review, and approved
     aggregation/gap-treatment gates pass.
 
 ## Maintainer acceptance checklist
 
-- [ ] Canonical ID is `bengaluru` and target scope is explicitly recorded.
-- [ ] Greater Bengaluru, city corporation, BBMP legacy, district, metro, and
+- [x] Canonical ID is `bengaluru`; Greater Bengaluru Area is selected in the
+  jurisdiction decision record.
+- [x] Greater Bengaluru, city corporation, BBMP legacy, district, metro, and
   ward boundaries are not confused.
-- [ ] Authoritative source, legal/dataset reference, URL, date, license, CRS,
+- [x] Authoritative source, legal/dataset reference, URL, date, license, CRS,
   transformation, checksum, and jurisdiction are recorded.
-- [ ] Boundary geometry passes structural, bounds, CRS, and coordinate checks.
-- [ ] Catalog and artifact catalog contain only real validated paths.
-- [ ] Canonical `map_layers.json` exists and all paths remain inside the
+- [x] Boundary geometry passes structural, bounds, CRS, and coordinate checks.
+- [x] Catalog and runtime registration contain only real validated paths.
+- [x] Canonical `map_layers.json` exists and all paths remain inside the
   Bengaluru city root.
-- [ ] Thermal metadata records source, dates, units, resolution, QA,
+- [x] Candidate thermal metadata records source, dates, units, resolution, QA,
   processing, coverage, and limitations.
-- [ ] Every active GeoJSON is non-empty, valid, stable-ID, clipped, and role
+- [x] Every active candidate GeoJSON is non-empty, valid, stable-ID, clipped, and role
   contract compliant.
-- [ ] Components, coverage gaps, and unavailable pixels are reported.
-- [ ] No synthetic cells or virtual edges were added.
-- [ ] Action readiness is explicit or deterministically derived from aligned
+- [x] Components, coverage gaps, and unavailable pixels are reported.
+- [x] No synthetic cells or virtual edges were added.
+- [x] Candidate Action Readiness is explicit and deterministically derived from aligned
   inputs.
-- [ ] Candidate and promoted artifacts are separate and truth-labelled.
-- [ ] Python and Node contracts agree on scope, paths, counts, and status.
+- [x] Candidate and promoted artifacts are separate and truth-labelled.
+- [x] Python and Node contracts agree on boundary scope, paths, and thermal
+  acquisition status.
 - [ ] UI upload state survives refresh and restart as designed.
 - [ ] Bounded and lazy-loaded layers expose accurate counts.
 - [ ] Security/path containment tests pass.
 - [ ] Clean-checkout build includes every manifest asset.
-- [ ] Status language is encouraging but scope-limited.
-- [ ] Sensitivity, independent evidence, domain review, and promotion approval
+- [x] Status language is encouraging but scope-limited.
+- [ ] Independent-sensor evidence, domain review, and promotion approval
   are recorded before any citywide conclusion is shown.
 
 ## Definition of done
