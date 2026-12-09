@@ -1053,6 +1053,11 @@ def _bundled_map_cached(
     review_only = bool(manifest.get("reviewOnly")) if isinstance(manifest, dict) else False
     release_status = str(manifest.get("releaseStatus", "review-only")) if isinstance(manifest, dict) else "review-only"
     manifest_layers = manifest.get("layers", {}) if isinstance(manifest, dict) else {}
+    # Older manifests used a list of layer descriptors. The shared runtime
+    # contract is now a keyed object; treat the legacy form as absent here and
+    # fall back to the registered experience artifacts.
+    if not isinstance(manifest_layers, dict):
+        manifest_layers = {}
     manifest_path = lambda key, fallback: (repo_root / str(manifest_layers[key])) if isinstance(manifest_layers.get(key), str) else fallback
     boundary_path = manifest_path("boundary", artifact_path(repo_root, spectral_bundle.boundary_artifact_id)) if isinstance(manifest, dict) else artifact_path(repo_root, spectral_bundle.boundary_artifact_id)
     bottleneck_path = manifest_path("cheeger", artifact_path(repo_root, spectral_bundle.bottleneck_artifact_id)) if isinstance(manifest, dict) else artifact_path(repo_root, spectral_bundle.bottleneck_artifact_id)

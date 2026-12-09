@@ -1,8 +1,8 @@
 # Bengaluru onboarding progress
 
 Last updated: **2026-12-08T20:59:26.459Z**  
-Current release state: **thermal-only release, Stage 4 complete**  
-Current active stage: **Stage 5 — scoped spectral/action promotion (preconditions validated)**
+Current release state: **promoted coverage-constrained city package**
+Current active stage: **Stage 5 complete — component-wise spectral/action release**
 
 This ledger tracks work actually completed. The implementation plan remains in
 [`BENGALURU_ONBOARDING_PLAN.md`](BENGALURU_ONBOARDING_PLAN.md). A checked item

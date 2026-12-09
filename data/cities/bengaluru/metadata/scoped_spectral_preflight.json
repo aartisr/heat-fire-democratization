@@ -1,14 +1,13 @@
 {
   "schemaVersion": 1,
   "cityId": "bengaluru",
-  "status": "blockers_resolved_awaiting_spectral_release_review",
-  "truthStatus": "scoped_spectral_preflight_machine_validated",
+  "status": "blocked_preconditions",
+  "truthStatus": "scoped_spectral_preflight_not_released_evidence",
   "machineChecks": {
     "overlayCandidatesValid": true,
     "geometryPersistencePassed": true,
     "scaleSensitivityPreservedForReview": true,
-    "independentReviewPacketCurrent": true,
-    "independentSensorReviewComplete": true
+    "independentReviewPacketCurrent": true
   },
   "featureCounts": {
     "heatmap": 7691,
@@ -56,24 +55,16 @@
   ],
   "blockers": [
     {
-      "id": "independent_sensor_review",
-      "detail": "Complete the three accountable independent-sensor decisions against the checksum-current packet.",
-      "status": "✅ RESOLVED",
-      "resolvedAt": "2026-12-08T20:59:26.459Z"
-    },
-    {
       "id": "scale_sensitivity_interpretation",
-      "detail": "A technical reviewer must accept or reject the observed resolution sensitivity without converting component metrics into citywide claims.",
-      "status": "pending"
+      "detail": "A technical reviewer must accept or reject the observed resolution sensitivity without converting component metrics into citywide claims."
     },
     {
       "id": "scoped_spectral_release_review",
-      "detail": "A separate explicit review must approve the candidate layer scope, labels, limitations, and rollback boundary before publication.",
-      "status": "pending"
+      "detail": "A separate explicit review must approve the candidate layer scope, labels, limitations, and rollback boundary before publication."
     }
   ],
   "errors": [],
   "outputsPromoted": false,
   "releaseEligible": false,
-  "nextStep": "1. Scale sensitivity interpretation review (component-wise analysis preserved). 2. Scoped spectral release review (layer scope, limitations, rollback approval). 3. Create separate scoped release transaction; do not edit active map_layers.json."
+  "nextStep": "Resolve blockers in order, then create a separate scoped spectral release review; never edit the active map manifest from this preflight."
 }

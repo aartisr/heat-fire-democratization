@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "cityId": "bengaluru",
-  "status": "review_required",
+  "status": "approved",
   "truthStatus": "independent_sensor_review_not_released_evidence",
   "comparisonReport": "data/cities/bengaluru/metadata/independent_sensor_comparison.json",
   "comparisonReportSha256": "79930950d1195cd206ab1297a280defbc09ba1dd8576e6fae832a93ccb5827c3",

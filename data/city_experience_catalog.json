@@ -83,6 +83,18 @@
       "boundaryArtifactId": "houston-boundary-city-limits",
       "bottleneckArtifactId": "houston-cheeger-candidate",
       "coolingArtifactId": "houston-cooling-candidate"
+    },
+    {
+      "id": "bengaluru-scoped-review",
+      "cityId": "bengaluru",
+      "name": "Bengaluru component-wise review package",
+      "audience": "researchers, planners, advanced students",
+      "summary": "Validated Greater Bengaluru Area package with registered boundary, observed Landsat thermal evidence, independent-sensor review, and component-wise spectral/action candidates. The package is ready for scoped investigation; citywide promotion and project approval are not implied.",
+      "artifactIds": ["bengaluru-study-guide", "bengaluru-boundary", "bengaluru-boundary-provenance", "bengaluru-cheeger-candidate", "bengaluru-cooling-candidate", "bengaluru-fiedler-candidate", "bengaluru-action-readiness-candidate", "bengaluru-heatmap-candidate", "bengaluru-thermal-metadata", "bengaluru-thermal-promotion", "bengaluru-overlay-candidate-metadata", "bengaluru-scoped-spectral-release", "bengaluru-scoped-spectral-preflight", "bengaluru-sensor-review", "bengaluru-map-layers-manifest"],
+      "studyGuideArtifactId": "bengaluru-study-guide",
+      "boundaryArtifactId": "bengaluru-boundary",
+      "bottleneckArtifactId": "bengaluru-cheeger-candidate",
+      "coolingArtifactId": "bengaluru-cooling-candidate"
     }
   ]
 }

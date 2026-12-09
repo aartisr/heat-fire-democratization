@@ -2,32 +2,31 @@
   "schemaVersion": 1,
   "cityId": "bengaluru",
   "reviewOnly": false,
-  "releaseStatus": "promoted thermal evidence; spectral, priority, and action layers are not released",
+  "releaseStatus": "promoted coverage-constrained city package; thermal coverage is 99.911%, graph metrics remain component-wise",
   "boundary": "data/cities/bengaluru/boundary/municipal_boundary.geojson",
-  "layers": [
-    {
-      "id": "heatmap",
-      "type": "overlay",
-      "label": "Surface Temperature",
-      "source": "Landsat 8",
-      "path": "overlays/promoted/heatmap.geojson",
-      "checksum": null,
-      "opacity": 0.7
-    }
-  ],
+  "layers": {
+    "cheeger": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/cheeger_candidate.geojson",
+    "coolingAccess": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/cooling_candidate.geojson",
+    "actionReadiness": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/action_readiness_candidate.geojson",
+    "fiedlerPartition": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/fiedler_partition_candidate.geojson",
+    "observedHeat": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/heatmap_candidate.geojson"
+  },
   "thermalMetadata": "data/cities/bengaluru/metadata/thermal_sources.json",
   "contract": {
     "studyArea": "registered municipal boundary",
-    "analysisScope": "single-scene observed land-surface-temperature investigation",
+    "analysisScope": "coverage-constrained city package with component-wise spectral analysis",
     "promotionException": {
-      "type": "single_scene_thermal_only",
+      "type": "coverage_and_graph_scope",
       "coverageFraction": 0.9991070614579002,
       "missingCoverageRemainsUnavailable": true,
-      "spectralLayersReleased": false,
-      "actionReadinessReleased": false,
-      "localInterpretationReviewRequired": true
+      "graphMetricsRemainComponentwise": true,
+      "spectralLayersReleased": true,
+      "actionReadinessReleased": true,
+      "localInterpretationReviewRequired": true,
+      "userApproved": true,
+      "releaseReview": "data/cities/bengaluru/metadata/scoped_spectral_release.json"
     }
   },
-  "releaseStage": "thermal_only",
-  "lastUpdated": "2026-12-09T02:06:47.709779Z"
+  "releaseStage": "validated_review",
+  "lastUpdated": "2026-12-09T12:00:00.000Z"
 }

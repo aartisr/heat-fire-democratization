@@ -1,12 +1,11 @@
 # Bengaluru city package
 
-Status: **boundary registered; thermal candidate under review**.
+Status: **promoted coverage-constrained city package**.
 
 This directory is the evidence-controlled onboarding workspace for Bengaluru.
-It now contains a reviewed, registered Greater Bengaluru Area boundary and a
-checksum-bound thermal scene-metadata inventory. It still contains no promoted
-thermal surface, spectral overlay, cooling-access layer, or action-readiness
-output.
+It contains a reviewed, registered Greater Bengaluru Area boundary, a promoted
+observed Landsat thermal source, and active component-wise spectral, cooling,
+Fiedler, and action-readiness layers.
 
 Before adding data, complete `metadata/jurisdiction_decision.json`. Bengaluru
 is governed through the Greater Bengaluru Authority and five city
@@ -18,11 +17,10 @@ Rules:
 - preserve source files and provenance before transforming them;
 - register only files that exist and pass the shared validators;
 - never copy another city's evidence into this package;
-- do not create `metadata/map_layers.json` until its declared assets exist;
-- keep candidate outputs review-only until the promotion gates pass; and
+- keep the active manifest and release record checksum-bound; and
 - leave unknown measurements unavailable rather than substituting defaults.
 
-Current gates:
+Release limits:
 
 - `metadata/boundary_promotion.json` records three accountable approvals, and
   `metadata/boundary_registration.json` checksum-binds the canonical boundary;
@@ -32,8 +30,12 @@ Current gates:
   NASA ECOSTRESS candidates with exact raw-response hashes; and
 - `thermal/qa/landsat_boundary_qa.json` ranks nine readable scenes after
   QA_PIXEL and QA_RADSAT exclusions; and
-- `thermal/candidates/landsat-2026-04-01/` contains the validated, explicitly
-  non-promoted candidate. It is not yet a map layer or city heat claim.
+- the promoted thermal footprint covers 99.911% of the registered boundary;
+  missing pixels remain unavailable;
+- graph metrics remain component-wise and must not be reported as citywide
+  aggregate values; and
+- action-readiness remains an evidence-linked planning signal, not an approved
+  project site or impact forecast.
 
 See `docs/BENGALURU_ONBOARDING_PLAN.md`,
 `docs/BENGALURU_ONBOARDING_PROGRESS.md`, and `guides/study_guide.md`.

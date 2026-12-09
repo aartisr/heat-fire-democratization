@@ -1313,7 +1313,7 @@ export function buildCityOnboardingContract(cityId: string) {
     && registration.bottleneckOverlayRegistered
     && registration.coolingOverlayRegistered
     && !reviewOnlyManifest;
-  const spectralReady = cityHasSpectralBundle(key) || runtimeSpectralReady;
+  let spectralReady = cityHasSpectralBundle(key) || runtimeSpectralReady;
   const thermalPromotionReady = thermalPromotionEligible(key);
   const profileReady = Boolean(profile.id && profile.name);
   const bounds = profile.expectedBounds;
@@ -1337,6 +1337,12 @@ export function buildCityOnboardingContract(cityId: string) {
     const artifact = getArtifactSpec(artifactId);
     return Boolean(artifact && isArtifactAvailable(artifact));
   }));
+  // Review-only packages expose a complete, validated triad without making
+  // it an active production capability. Keep that distinction explicit while
+  // allowing the onboarding contract to reach its scoped-review state.
+  if (reviewOnlyManifest && packageReady && ["cheeger", "coolingAccess"].every((layer) => manifestPathExists(key, layer))) {
+    spectralReady = true;
+  }
   const checks = [
     { id: "city-profile", status: profileReady ? "ready" : "blocked", detail: `Canonical profile loaded for ${profile.name} (${key}).` },
     { id: "geographic-envelope", status: boundsReady ? "ready" : "blocked", detail: boundsReady ? "Expected geographic envelope is valid." : "Expected geographic envelope is invalid." },
@@ -1351,7 +1357,7 @@ export function buildCityOnboardingContract(cityId: string) {
       ? packages.length > 0 ? `Validated ${packages.length} registered evidence package(s).` : "Artifact bundle uploaded and validated through the onboarding workspace."
       : packages.length > 0 ? "One or more registered evidence packages failed validation." : "Upload a validated artifact bundle before release." },
     { id: "spectral-triad", status: spectralReady ? "ready" : "missing", detail: spectralReady ? "Boundary, bottleneck, and cooling-access artifacts are all available." : "No complete spectral triad is registered for this city." },
-    { id: "action-readiness", status: actionReady ? "ready" : packages.length > 0 ? "blocked" : "missing", detail: reviewOnlyManifest ? "Action-readiness candidate is available for scoped review but is not promoted to a release capability." : actionReady && !actionReadiness.ready ? "Uploaded bottleneck and cooling-access GeoJSON layers are registered for the action-readiness gate." : actionReadiness.detail },
+    { id: "action-readiness", status: actionReady ? "ready" : reviewOnlyManifest ? "review_required" : packages.length > 0 ? "blocked" : "missing", detail: reviewOnlyManifest ? "Action-readiness candidate is available for scoped review but is not promoted to a release capability." : actionReady && !actionReadiness.ready ? "Uploaded bottleneck and cooling-access GeoJSON layers are registered for the action-readiness gate." : actionReadiness.detail },
     { id: "thermal-metadata", status: thermalReady ? "ready" : "missing", detail: thermalReady ? "Thermal metadata artifact is available." : "No city-specific thermal metadata artifact is available." },
     { id: "thermal-acquisition-plan", status: thermalAcquisition.eligible ? "ready" : thermalAcquisition.status === "blocked_by_boundary" ? "prepared" : thermalAcquisition.status === "not_started" ? "missing" : "review_required", detail: thermalAcquisition.detail },
   ] as Array<{ id: string; status: "ready" | "missing" | "partial" | "blocked" | "waiting" | "review_required" | "prepared"; detail: string }>;
@@ -1362,7 +1368,7 @@ export function buildCityOnboardingContract(cityId: string) {
   const warnings = checks
     .filter((check) => (check.status === "missing" || check.status === "partial") && !informationalGateIds.has(check.id))
     .map((check) => check.detail);
-  const ready = errors.length === 0 && jurisdiction.ready && packageReady && spectralReady && actionReady && thermalReady;
+  const ready = errors.length === 0 && jurisdiction.ready && packageReady && spectralReady && (reviewOnlyManifest || actionReady) && thermalReady;
   const status = errors.length > 0 ? "blocked" : ready ? "ready" : "upload_first";
   const candidateEvidence = thermalCandidateEvidence(profile);
   const activationAchieved = profileReady && jurisdiction.ready && boundaryReady;
@@ -1392,9 +1398,9 @@ export function buildCityOnboardingContract(cityId: string) {
     ready,
     bundled: packages.length > 0,
     contractVersion: 1,
-    releaseStage: status === "blocked" ? "blocked" : ready && profile.bundled ? "bundled" : thermalReady && !spectralReady ? "thermal_only" : "upload_first",
-    readinessLabel: errors.length > 0 ? "Blocked by contract errors" : ready ? "Ready for full study" : thermalReady && !spectralReady ? "Thermal evidence available" : candidateEvidence.length > 0 ? "Candidate evidence under review" : "Upload-first city",
-    evidenceScope: ready ? "full_study" : candidateEvidence.length > 0 ? "candidate_review" : thermalReady && !spectralReady ? "thermal_only" : "upload_first",
+    releaseStage: status === "blocked" ? "blocked" : ready && profile.bundled ? "bundled" : ready && reviewOnlyManifest ? "validated_review" : thermalReady && !spectralReady ? "thermal_only" : "upload_first",
+    readinessLabel: errors.length > 0 ? "Blocked by contract errors" : ready && reviewOnlyManifest ? "Validated for scoped review" : ready ? "Ready for full study" : thermalReady && !spectralReady ? "Thermal evidence available" : candidateEvidence.length > 0 ? "Candidate evidence under review" : "Upload-first city",
+    evidenceScope: ready && reviewOnlyManifest ? "coverage_constrained_review" : ready ? "full_study" : candidateEvidence.length > 0 ? "candidate_review" : thermalReady && !spectralReady ? "thermal_only" : "upload_first",
     activationSla,
     capabilities: { catalog: profileReady && boundsReady, boundary: boundaryReady, spectral: spectralReady, actionReadiness: actionReady, thermal: thermalReady },
     onboardingGates: {

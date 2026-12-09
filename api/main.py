@@ -1551,7 +1551,8 @@ def _heat_sink_artifact_version(city_id: str) -> tuple[tuple[str, int, int], ...
     ]
     try:
         map_manifest = json.loads(map_manifest_path.read_text())
-        graph_access = map_manifest.get("layers", {}).get("graphCoolingAccess")
+        layers = map_manifest.get("layers", {})
+        graph_access = layers.get("graphCoolingAccess") if isinstance(layers, dict) else None
         if isinstance(graph_access, str):
             candidates.append(repo_root / graph_access)
     except (OSError, json.JSONDecodeError):
@@ -1630,7 +1631,8 @@ def _compute_heat_sink_analysis_payload(city_id: str, tau: float = 1.2, fiedler_
     map_manifest_path = repo_root / "data" / "cities" / city_key / "metadata" / "map_layers.json"
     try:
         map_manifest = json.loads(map_manifest_path.read_text())
-        graph_access = map_manifest.get("layers", {}).get("graphCoolingAccess")
+        layers = map_manifest.get("layers", {})
+        graph_access = layers.get("graphCoolingAccess") if isinstance(layers, dict) else None
         if isinstance(graph_access, str):
             access_path = repo_root / graph_access
     except (OSError, json.JSONDecodeError):

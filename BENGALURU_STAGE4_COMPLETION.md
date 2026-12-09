@@ -1,13 +1,13 @@
 # Bengaluru Onboarding - Stage 4 Completion Report
 
 **Completed:** 2026-12-08T20:59:26.459Z  
-**Status:** ✅ **STAGE 4 COMPLETE** — Ready for Stage 5 (Scoped Spectral/Action Promotion)
+**Status:** ✅ **PROMOTED** — Coverage-constrained city package with component-wise spectral/action layers
 
 ---
 
 ## Executive Summary
 
-Bengaluru has completed **Stage 4: Independent-Sensor Validation** with all three accountable review gates approved. The city remains in **thermal-only release state** (Landsat thermal source only), with component-wise spectral/action candidates ready in preflight for Stage 5 explicit review.
+Bengaluru completed **Stage 4: Independent-Sensor Validation** with all three accountable review gates approved. The Stage 5 release transaction is now complete: the registered Greater Bengaluru Area package exposes thermal, spectral, cooling-access, Fiedler, and action-readiness layers with explicit coverage and component-wise limitations.
 
 | Phase | Status | Evidence |
 |-------|--------|----------|

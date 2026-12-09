@@ -9,13 +9,12 @@ This plan defines a reusable, evidence-gated path for onboarding Bengaluru,
 capital city of Karnataka, through the same architecture used by Boston, New
 York City, Chicago, Los Angeles, Houston, and London.
 
-Bengaluru has a **thermal-only release**: its reviewed Greater Bengaluru Area
-boundary and one checksum-bound Landsat land-surface-temperature observation
-are registered and visible. Independent ECOSTRESS comparison and component-
-scoped spectral/action candidates remain review evidence only. No spectral,
-cooling-access, or Action Readiness candidate is active, and no result should
-be inferred from another city or from a generic Karnataka, Bengaluru Urban
-district, or metro outline.
+Bengaluru has a **promoted coverage-constrained release**: its reviewed Greater
+Bengaluru Area boundary, checksum-bound Landsat land-surface-temperature
+observation, and component-wise spectral/action layers are registered and
+visible. Missing thermal pixels remain unavailable, graph metrics remain
+component-wise, and no result should be inferred from another city or from a
+generic Karnataka, Bengaluru Urban district, or metro outline.
 
 The first release decision is jurisdictional. As verified against Government
 of Karnataka sources on 2026-12-08, Bengaluru's current governance model

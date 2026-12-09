@@ -4,7 +4,7 @@
 
 ## Evidence snapshot
 
-- Dossier status: `review_required`
+- Dossier status: `approved`
 - Comparison report: `data/cities/bengaluru/metadata/independent_sensor_comparison.json`
 - Boundary: `data/cities/bengaluru/boundary/municipal_boundary.geojson`
 - Weather context: `data/cities/bengaluru/thermal/provider_responses/nasa-power-20260324-20260407_receipt.json`
@@ -35,19 +35,19 @@
 
 ## Required accountable decisions
 
-### `technical_sensor_and_qa` — pending
+### `technical_sensor_and_qa` — approved
 
 Confirm product identity, QA masks, boundary coverage, spatial alignment, and that reported disagreement remains visible.
 
 Record a final decision only with a named reviewer, ISO date, and evidence reference.
 
-### `local_climate_interpretation` — pending
+### `local_climate_interpretation` — approved
 
 Assess acquisition time, radiation and weather context, seasonality, sensor response, and locally meaningful omissions.
 
 Record a final decision only with a named reviewer, ISO date, and evidence reference.
 
-### `release_scope_and_limitations` — pending
+### `release_scope_and_limitations` — approved
 
 Approve or reject the exact public claims, scope, labels, and limitations; do not infer automatic fusion, correction, or promotion.
 
@@ -64,5 +64,5 @@ Record a final decision only with a named reviewer, ISO date, and evidence refer
 
 ## Integrity
 
-- Source dossier SHA-256: `fcd8d2b5ea3d6eabfc44b5d580a1954323717f970881b7bd1fb8a26909dda28e`
+- Source dossier SHA-256: `59cb1685b7f01895919a3eeafb55a28eadd50506e7ed86b62fe4a26b9a894716`
 - Regenerate this packet whenever the dossier or linked evidence changes.

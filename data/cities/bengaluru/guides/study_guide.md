@@ -2,18 +2,16 @@
 
 ## Current capability
 
-Bengaluru is discoverable but has no registered local evidence. The supported
-workflow is to choose the intended jurisdiction, register an authoritative
-boundary with provenance, and then add source-backed evidence by role.
+Bengaluru is promoted for study within the registered Greater Bengaluru Area.
+The package includes observed Landsat thermal evidence and active
+component-wise spectral, cooling-access, Fiedler, and action-readiness layers.
 
 ## Required order
 
-1. Complete the jurisdiction decision record.
-2. Preserve the authoritative source and its license or reuse terms.
-3. Record source CRS, transform a copy to WGS84, and validate geometry.
-4. Register thermal evidence with dates, units, QA, and coverage.
-5. Generate spectral and cooling candidates reproducibly.
-6. Review scope, sensitivity, gaps, and components before promotion.
+1. Confirm the Greater Bengaluru Area jurisdiction and boundary provenance.
+2. Read the thermal coverage and QA limitations.
+3. Interpret spectral metrics component-wise; do not create citywide rankings.
+4. Treat action-readiness as an investigation signal requiring local review.
 
 ## Interpretation limits
 

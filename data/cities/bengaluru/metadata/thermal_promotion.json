@@ -22,7 +22,7 @@
   "thermalSources": "data/cities/bengaluru/metadata/thermal_sources.json",
   "thermalSourcesSha256": "fc2d1f66d64cea35d5ce41f8d5610e211753dd97df06fa25ce2232d562349159",
   "mapManifest": "data/cities/bengaluru/metadata/map_layers.json",
-  "mapManifestSha256": "372baaf7895f0d1852c61c59c25c9917e59f60ee49ddf3319e02c99b4099a50b",
+  "mapManifestSha256": "fa01cf7a68624d7bb68b03687ce131939f4c5a13105521192110825ae2e26c6c",
   "limitations": [
     "Land-surface temperature is not near-surface air temperature or personal exposure.",
     "Cloud, shadow, snow, fill, and related QA pixels were excluded using QA_PIXEL bits.",

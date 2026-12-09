@@ -90,10 +90,10 @@
       "canopyCoverage": "Not registered",
       "planningCostMultiplier": 1.0,
       "defaultCrs": "EPSG:4326",
-      "boundaryCandidates": [],
-      "expectedBounds": null,
+      "boundaryCandidates": ["data/cities/bengaluru/boundary/municipal_boundary.geojson"],
+      "expectedBounds": [77.4600506989484, 12.8336251406244, 77.7843613442316, 13.1426598294128],
       "aliases": ["bangalore", "bengaluru-india"],
-      "description": "Upload-first Bengaluru workspace. Select and document the governing jurisdiction before registering a boundary or local evidence; no thermal baseline or analysis package is currently registered.",
+      "description": "Promoted Greater Bengaluru Area package with observed Landsat thermal evidence and component-wise spectral/action layers. Coverage gaps remain unavailable and graph metrics remain component-wise.",
       "onboarding": {
         "jurisdictionRequired": true,
         "scopeNotice": "Choose the legal jurisdiction represented by the boundary. Greater Bengaluru, its city corporations, Bengaluru Urban district, the metropolitan area, legacy BBMP limits, and wards are not interchangeable.",
@@ -107,8 +107,8 @@
           {"id": "named-ward", "type": "ward", "label": "Named ward or bounded pilot", "description": "Record the ward or pilot name, version, and parent corporation in the notes and provenance."}
         ]
       },
-      "requiresUploadedBoundary": true,
-      "bundled": false
+      "requiresUploadedBoundary": false,
+      "bundled": true
     },
     {
       "id": "custom",

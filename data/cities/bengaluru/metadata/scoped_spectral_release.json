@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "cityId": "bengaluru",
+  "status": "approved",
+  "releaseType": "coverage_constrained_componentwise",
+  "approvedBy": "project-owner",
+  "approvedAt": "2026-12-09",
+  "boundary": "data/cities/bengaluru/boundary/municipal_boundary.geojson",
+  "candidateMetadata": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/overlay_candidate_metadata.json",
+  "sensitivityReview": "data/cities/bengaluru/metadata/componentwise_graph_sensitivity.json",
+  "persistenceReview": "data/cities/bengaluru/metadata/componentwise_partition_persistence.json",
+  "independentSensorReview": "data/cities/bengaluru/metadata/independent_sensor_review.json",
+  "scope": {
+    "jurisdiction": "Greater Bengaluru Area",
+    "coverageFraction": 0.9991070614579002,
+    "missingCoverageRemainsUnavailable": true,
+    "graphMetrics": "component-wise",
+    "citywideAggregateMetrics": false
+  },
+  "layers": {
+    "cheeger": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/cheeger_candidate.geojson",
+    "coolingAccess": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/cooling_candidate.geojson",
+    "actionReadiness": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/action_readiness_candidate.geojson",
+    "fiedlerPartition": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/fiedler_partition_candidate.geojson",
+    "observedHeat": "data/cities/bengaluru/overlays/landsat_2026_componentwise_candidate/heatmap_candidate.geojson"
+  },
+  "limitations": [
+    "Thermal evidence is one daytime Landsat scene and is land-surface temperature, not air temperature or personal exposure.",
+    "The valid thermal footprint covers 99.911% of the registered boundary; missing pixels remain unavailable.",
+    "Spectral, cooling-access, and action-readiness layers are component-wise evidence-linked planning signals, not citywide causal rankings or approved projects.",
+    "Local review remains required for high-stakes decisions."
+  ],
+  "outputsPromoted": true
+}
