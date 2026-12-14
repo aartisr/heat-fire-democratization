@@ -1,0 +1,172 @@
+{
+  "city": "nyc",
+  "product": "ECO_L2T_LSTE.002",
+  "sensor": "ECOSTRESS",
+  "resolutionM": 70,
+  "unit": "degrees Celsius",
+  "coverage": "2325/2327 tracts with QA-cleared pixels",
+  "scenes": [
+    {
+      "granule": "ECOv002_L2T_LSTE_39147_008_18TWL_20250601T223419_0713_01",
+      "acquiredAt": "20250601T223419",
+      "validPixelCount": 0,
+      "epsg": 32618,
+      "resolutionM": 70,
+      "lstScale": 1,
+      "lstOffsetK": -273.15,
+      "masks": [
+        "cloud=0",
+        "water=0",
+        "QC mandatory bits=00",
+        "QC data-quality bits=00",
+        "LST_err<=2.5K"
+      ]
+    },
+    {
+      "granule": "ECOv002_L2T_LSTE_39147_009_18TWL_20250601T223511_0713_01",
+      "acquiredAt": "20250601T223511",
+      "validPixelCount": 22,
+      "epsg": 32618,
+      "resolutionM": 70,
+      "lstScale": 1,
+      "lstOffsetK": -273.15,
+      "masks": [
+        "cloud=0",
+        "water=0",
+        "QC mandatory bits=00",
+        "QC data-quality bits=00",
+        "LST_err<=2.5K"
+      ]
+    },
+    {
+      "granule": "ECOv002_L2T_LSTE_39147_009_18TXL_20250601T223511_0713_01",
+      "acquiredAt": "20250601T223511",
+      "validPixelCount": 0,
+      "epsg": 32618,
+      "resolutionM": 70,
+      "lstScale": 1,
+      "lstOffsetK": -273.15,
+      "masks": [
+        "cloud=0",
+        "water=0",
+        "QC mandatory bits=00",
+        "QC data-quality bits=00",
+        "LST_err<=2.5K"
+      ]
+    },
+    {
+      "granule": "ECOv002_L2T_LSTE_39190_007_18TWK_20250604T151659_0713_01",
+      "acquiredAt": "20250604T151659",
+      "validPixelCount": 36605,
+      "epsg": 32618,
+      "resolutionM": 70,
+      "lstScale": 1,
+      "lstOffsetK": -273.15,
+      "masks": [
+        "cloud=0",
+        "water=0",
+        "QC mandatory bits=00",
+        "QC data-quality bits=00",
+        "LST_err<=2.5K"
+      ]
+    },
+    {
+      "granule": "ECOv002_L2T_LSTE_39190_007_18TWL_20250604T151659_0713_01",
+      "acquiredAt": "20250604T151659",
+      "validPixelCount": 74282,
+      "epsg": 32618,
+      "resolutionM": 70,
+      "lstScale": 1,
+      "lstOffsetK": -273.15,
+      "masks": [
+        "cloud=0",
+        "water=0",
+        "QC mandatory bits=00",
+        "QC data-quality bits=00",
+        "LST_err<=2.5K"
+      ]
+    },
+    {
+      "granule": "ECOv002_L2T_LSTE_39190_007_18TXK_20250604T151659_0713_01",
+      "acquiredAt": "20250604T151659",
+      "validPixelCount": 0,
+      "epsg": 32618,
+      "resolutionM": 70,
+      "lstScale": 1,
+      "lstOffsetK": -273.15,
+      "masks": [
+        "cloud=0",
+        "water=0",
+        "QC mandatory bits=00",
+        "QC data-quality bits=00",
+        "LST_err<=2.5K"
+      ]
+    },
+    {
+      "granule": "ECOv002_L2T_LSTE_39190_007_18TXL_20250604T151659_0713_01",
+      "acquiredAt": "20250604T151659",
+      "validPixelCount": 16487,
+      "epsg": 32618,
+      "resolutionM": 70,
+      "lstScale": 1,
+      "lstOffsetK": -273.15,
+      "masks": [
+        "cloud=0",
+        "water=0",
+        "QC mandatory bits=00",
+        "QC data-quality bits=00",
+        "LST_err<=2.5K"
+      ]
+    },
+    {
+      "granule": "ECOv002_L2T_LSTE_39190_008_18TXL_20250604T151751_0713_01",
+      "acquiredAt": "20250604T151751",
+      "validPixelCount": 0,
+      "epsg": 32618,
+      "resolutionM": 70,
+      "lstScale": 1,
+      "lstOffsetK": -273.15,
+      "masks": [
+        "cloud=0",
+        "water=0",
+        "QC mandatory bits=00",
+        "QC data-quality bits=00",
+        "LST_err<=2.5K"
+      ]
+    },
+    {
+      "granule": "ECOv002_L2T_LSTE_39194_009_18TWK_20250604T214630_0713_01",
+      "acquiredAt": "20250604T214630",
+      "validPixelCount": 55241,
+      "epsg": 32618,
+      "resolutionM": 70,
+      "lstScale": 1,
+      "lstOffsetK": -273.15,
+      "masks": [
+        "cloud=0",
+        "water=0",
+        "QC mandatory bits=00",
+        "QC data-quality bits=00",
+        "LST_err<=2.5K"
+      ]
+    },
+    {
+      "granule": "ECOv002_L2T_LSTE_39194_009_18TWL_20250604T214630_0713_01",
+      "acquiredAt": "20250604T214630",
+      "validPixelCount": 144417,
+      "epsg": 32618,
+      "resolutionM": 70,
+      "lstScale": 1,
+      "lstOffsetK": -273.15,
+      "masks": [
+        "cloud=0",
+        "water=0",
+        "QC mandatory bits=00",
+        "QC data-quality bits=00",
+        "LST_err<=2.5K"
+      ]
+    }
+  ],
+  "source": "NASA LP DAAC ECOSTRESS Collection 2 Version 2",
+  "doi": "10.5067/ECOSTRESS/ECO_L2T_LSTE.002"
+}

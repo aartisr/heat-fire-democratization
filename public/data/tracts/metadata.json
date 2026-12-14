@@ -1,0 +1,16 @@
+{
+  "source": "U.S. Census Bureau TIGERweb",
+  "layer": "Census Tracts",
+  "vintage": "January 1, 2026",
+  "crs": "EPSG:4326",
+  "enrichment": {
+    "source": "U.S. Census Bureau 2024 Planning Database",
+    "acsPeriod": "2018-2022 ACS 5-year estimates",
+    "index": "Screening-only socioeconomic equity index; not a heat measurement"
+  },
+  "assets": {
+    "phoenix": { "tractCount": 419, "countyFilter": "04/013" },
+    "nyc": { "tractCount": 2327, "countyFilter": "36/005,047,061,081,085" },
+    "la": { "tractCount": 1264, "countyFilter": "06/037" }
+  }
+}

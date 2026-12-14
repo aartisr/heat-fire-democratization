@@ -1,0 +1,32 @@
+{
+  "city": "la",
+  "scenes": [
+    {
+      "itemId": "LC08_L2SP_041036_20251005_02_T1",
+      "acquiredAt": "2025-10-05T18:28:34.608713Z",
+      "platform": "landsat-8",
+      "cloudCoverPct": 0.09,
+      "epsg": 32611,
+      "band": "ST_B10",
+      "scale": 0.00341802,
+      "offset": 149,
+      "qaBand": "QA_PIXEL",
+      "qaMask": "bits 0-5 clear"
+    },
+    {
+      "itemId": "LC09_L2SP_040036_20251006_02_T1",
+      "acquiredAt": "2025-10-06T18:22:27.989735Z",
+      "platform": "landsat-9",
+      "cloudCoverPct": 0.07,
+      "epsg": 32611,
+      "band": "ST_B10",
+      "scale": 0.00341802,
+      "offset": 149,
+      "qaBand": "QA_PIXEL",
+      "qaMask": "bits 0-5 clear"
+    }
+  ],
+  "units": "degrees Celsius",
+  "coverage": "1264/1264 tracts with valid pixels after QA_PIXEL masking",
+  "source": "Microsoft Planetary Computer / USGS-NASA Landsat Collection 2 Level-2"
+}

@@ -687,7 +687,7 @@ export function GeoMap({
     map.addControl(
       new AttributionControl({
         compact: true,
-        customAttribution: 'Civic GeoJSON · Landsat-9 · ACS',
+        customAttribution: 'Civic GeoJSON · Landsat 8/9 Collection 2 · NASA ECOSTRESS · ACS',
       }),
       'bottom-right',
     );

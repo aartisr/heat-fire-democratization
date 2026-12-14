@@ -78,8 +78,8 @@ function getTractElevationMeters(
 
 class ThermalPolygonLayerPlugin implements MapLayerPlugin {
   readonly id = 'thermal-polygons';
-  readonly label = 'Surface Heat & Vulnerability';
-  readonly description = 'Landsat-9 surface temperature anomaly by census tract';
+  readonly label = 'Planning Proxy: Heat & Vulnerability';
+  readonly description = 'Demonstration planning polygons from the application domain model';
   readonly defaultVisible = true;
   readonly legendSummary = 'Cool canopy (-2°C) to severe UHI (+5°C)';
 

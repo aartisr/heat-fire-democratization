@@ -8,6 +8,43 @@ The project is intentionally more than a visual demo. It is a transparent, typed
 
 > Rubric reference: [GENIUS Olympiad disciplines and rubrics](https://geniusolympiad.org/disciplines.html#item-1-10)
 
+## Judge evidence matrix
+
+The current official Coding rubric evaluates Presentation Skills, Knowledge of
+Coding, Development & Methodology, Code Efficiency, End Product Quality and
+Performance, Novelty & Innovation, and Overall impression. The current Science
+rubric evaluates Presentation, Poster Organization, Background Knowledge,
+Environmental Relevance, Scientific Process and Data Management, Solution and
+Innovation, and Overall Expression. The project is strongest as a Coding
+submission with a scientifically grounded environmental application; it must
+not present a software prototype as peer-reviewed scientific validation.
+
+| Rubric demand | Demonstrable evidence | Release gate |
+| --- | --- | --- |
+| Presentation | `/methods` → `/explorer` → `/simulator` → `/equity-grid` → `/reports` | A judge can follow the complete evidence-to-action loop in five minutes |
+| Coding knowledge | Shared Zod contracts, typed Hono client, React Query/Zustand separation, pure domain modules | `npm run lint` passes |
+| Development methodology | Ports/adapters, plugin registries, city asset catalog, onboarding guide, deterministic tests | `npm run quality` passes |
+| Efficiency | Lazy routes, virtualized grid, separated map vendor chunks, cancellable city asset loading | Build completes and map assets are scoped by city |
+| End-product quality | Responsive UI, fallback map layers, retry states, tooltips, keyboard/focus behavior, source labels | Manual desktop/mobile/reduced-motion checklist complete |
+| Novelty | One inspectable workflow joining thermal evidence, equity screening, interventions, and community feedback | Every novel claim is paired with a concrete demo path |
+| Scientific process | Source ledger, QA masks, independent sensor comparison, explicit limitations, reproducible processing scripts | No measured/causal claim is presented without source and status |
+| Environmental relevance | Heat adaptation, canopy, cooling access, energy, and wildfire-planning context | Environmental benefit and trade-offs are stated in plain language |
+
+The matrix is intentionally evidence-based. “Exceeding” a rubric means making
+the work easy to inspect and defend; it does not mean claiming that a prototype
+has established causal effects or operational emergency reliability.
+
+## Quality command
+
+Run the full repository gate before a judging build:
+
+```bash
+npm run quality
+```
+
+This runs the test suite, strict TypeScript checking, the production build, and
+patch hygiene checks in one repeatable command.
+
 ## Executive case for excellence
 
 Urban Heat Commons is designed to exceed the rubric baseline in six ways:

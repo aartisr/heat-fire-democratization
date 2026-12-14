@@ -72,6 +72,11 @@ export const useAtlasStore = create<AtlasStoreState>((set) => ({
   selectedTractId: null,
   hoveredTractId: null,
   visibleLayerIds: {
+    'city-boundary': true,
+    'census-tracts': true,
+    'landsat-thermal': true,
+    'ecostress-thermal': true,
+    'thermal-comparison': true,
     'thermal-polygons': true,
     'heat-density': false,
     'canopy-columns': true,

@@ -1,10 +1,79 @@
-import type { FeatureCollection } from 'geojson';
+import type { FeatureCollection, Geometry } from 'geojson';
 import type {
   CitizenReport,
   CivicCartographyFeature,
+  CityProfile,
   NeighborhoodTract,
   SensorNode,
 } from '../../shared/schemas/heat.ts';
+
+type Coordinate = [number, number];
+
+function cross(o: Coordinate, a: Coordinate, b: Coordinate): number {
+  return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+}
+
+function convexHull(points: Coordinate[]): Coordinate[] {
+  const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const unique = sorted.filter(
+    (point, index) =>
+      index === 0 || point[0] !== sorted[index - 1][0] || point[1] !== sorted[index - 1][1],
+  );
+  if (unique.length <= 2) return unique;
+
+  const lower: Coordinate[] = [];
+  for (const point of unique) {
+    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0) {
+      lower.pop();
+    }
+    lower.push(point);
+  }
+
+  const upper: Coordinate[] = [];
+  for (const point of [...unique].reverse()) {
+    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0) {
+      upper.pop();
+    }
+    upper.push(point);
+  }
+
+  return [...lower.slice(0, -1), ...upper.slice(0, -1)];
+}
+
+/**
+ * Returns a city boundary from an authoritative polygon when available, or
+ * derives a stable coverage boundary from the current tract geometries.
+ * The fallback is deliberately data-driven so onboarding a new city requires
+ * no renderer changes; replacing it with an official boundary is additive.
+ */
+export function buildCityBoundaryGeoJson(
+  city: CityProfile,
+  tracts: NeighborhoodTract[],
+  authoritativeGeometry?: Geometry,
+): FeatureCollection {
+  const geometry = authoritativeGeometry ?? city.boundary?.geometry ?? (() => {
+    const points = tracts.flatMap((tract) => tract.polygon.flat());
+    const hull = convexHull(points);
+    return hull.length >= 3
+      ? { type: 'Polygon' as const, coordinates: [[...hull, hull[0]]] }
+      : null;
+  })();
+
+  return {
+    type: 'FeatureCollection',
+    features: geometry
+      ? [{
+          type: 'Feature',
+          properties: {
+            cityId: city.id,
+            cityName: city.name,
+            sourceLabel: city.boundary?.sourceLabel ?? 'Derived from mapped tract coverage',
+          },
+          geometry,
+        }]
+      : [],
+  };
+}
 
 export function buildGridGeoJson(center: [number, number]): FeatureCollection {
   const [cLng, cLat] = center;

@@ -74,6 +74,11 @@ export function InteractiveMapLegend({
   const temperatureUnit = useAtlasStore((s) => s.temperatureUnit);
 
   const heatActive = visibleLayerIds['thermal-polygons'] ?? true;
+  const boundaryActive = visibleLayerIds['city-boundary'] ?? true;
+  const censusTractsActive = visibleLayerIds['census-tracts'] ?? true;
+  const landsatThermalActive = visibleLayerIds['landsat-thermal'] ?? true;
+  const ecostressThermalActive = visibleLayerIds['ecostress-thermal'] ?? true;
+  const thermalComparisonActive = visibleLayerIds['thermal-comparison'] ?? true;
   const plumeActive = visibleLayerIds['heat-density'] ?? false;
   const canopyActive = visibleLayerIds['canopy-columns'] ?? true;
   const sensorActive = visibleLayerIds['sensor-grid'] ?? true;
@@ -159,12 +164,151 @@ export function InteractiveMapLegend({
 
           <CollapsibleContent>
             <CardContent className="space-y-3.5 px-3.5 py-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="inline-block h-2.5 w-2.5 rounded-full border-2 border-blue-700 bg-blue-100/40" aria-hidden="true" />
+                  <span className="text-xs font-semibold text-slate-900">
+                    City boundary
+                  </span>
+                  <Tooltip>
+                    <TooltipTrigger
+                      aria-label="City boundary data source"
+                      className="inline-flex cursor-help items-center text-slate-400 hover:text-slate-700"
+                    >
+                      <Info className="h-3 w-3" />
+                    </TooltipTrigger>
+                    <TooltipContent side="right">
+                      Official boundary geometry from the U.S. Census Bureau
+                      TIGERweb Incorporated Places layer (2026 vintage). If
+                      unavailable, the app uses a transparent, deterministic
+                      coverage boundary derived from mapped tracts.
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+                <Switch
+                  size="sm"
+                  checked={boundaryActive}
+                  onCheckedChange={(checked) =>
+                    toggleLayer('city-boundary', checked)
+                  }
+                  aria-label="Toggle city boundary"
+                />
+              </div>
+
+              <Separator />
+
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="inline-block h-2.5 w-2.5 rounded-xs border border-slate-400 bg-slate-200/50" aria-hidden="true" />
+                  <span className="text-xs font-semibold text-slate-900">
+                    ACS social vulnerability screen
+                  </span>
+                  <Tooltip>
+                    <TooltipTrigger
+                      aria-label="Census tract coverage details"
+                      className="inline-flex cursor-help items-center text-slate-400 hover:text-slate-700"
+                    >
+                      <Info className="h-3 w-3" />
+                    </TooltipTrigger>
+                    <TooltipContent side="right">
+                      A relative screening score from Census ACS indicators. It
+                      is not a temperature, a diagnosis, or a prediction of
+                      who will be harmed.
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+                <Switch
+                  size="sm"
+                  checked={censusTractsActive}
+                  onCheckedChange={(checked) =>
+                    toggleLayer('census-tracts', checked)
+                  }
+                  aria-label="Toggle Census tract coverage"
+                />
+              </div>
+
+              <div className="rounded-md border border-violet-100 bg-violet-50/70 p-2.5 text-[11px] leading-4 text-slate-700">
+                <div className="font-semibold text-violet-950">How to read this layer</div>
+                <p className="mt-1">
+                  Purple means more socioeconomic factors that can make heat
+                  harder to withstand relative to other tracts in this city.
+                  Blue means fewer of those factors. It does not mean the air
+                  or ground is cooler.
+                </p>
+                <div className="mt-2 h-1.5 rounded-full bg-gradient-to-r from-sky-200 via-sky-300 to-violet-700" />
+                <div className="mt-1 flex justify-between text-[10px] text-slate-500">
+                  <span>Lower relative screen</span>
+                  <span>Higher relative screen</span>
+                </div>
+              </div>
+
+              <Separator />
+
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="inline-block h-2.5 w-2.5 rounded-xs border border-orange-500 bg-orange-400/70" aria-hidden="true" />
+                  <span className="text-xs font-semibold text-slate-900">Landsat thermal evidence</span>
+                  <Tooltip>
+                    <TooltipTrigger aria-label="Landsat thermal evidence details" className="inline-flex cursor-help items-center text-slate-400 hover:text-slate-700">
+                      <Info className="h-3 w-3" />
+                    </TooltipTrigger>
+                    <TooltipContent side="right">
+                      Cloud-screened Landsat Collection 2 Level-2 ST_B10 land-surface temperature joined to official Census tracts. Scene IDs and coverage are in the evidence ledger.
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+                <Switch size="sm" checked={landsatThermalActive} onCheckedChange={(checked) => toggleLayer('landsat-thermal', checked)} aria-label="Toggle Landsat thermal evidence" />
+              </div>
+
+              <Separator />
+
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="inline-block h-2.5 w-2.5 rounded-xs border border-red-700 bg-red-500/70" aria-hidden="true" />
+                  <span className="text-xs font-semibold text-slate-900">ECOSTRESS comparison</span>
+                  <Tooltip>
+                    <TooltipTrigger aria-label="ECOSTRESS validation details" className="inline-flex cursor-help items-center text-slate-400 hover:text-slate-700">
+                      <Info className="h-3 w-3" />
+                    </TooltipTrigger>
+                    <TooltipContent side="right">
+                      Independent NASA ECOSTRESS Collection 2 surface-temperature observations at approximately 70 m, quality-filtered by cloud, water, QC, and error masks. Dates differ from Landsat, so this is comparison evidence—not same-day validation.
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+                <Switch size="sm" checked={ecostressThermalActive} onCheckedChange={(checked) => toggleLayer('ecostress-thermal', checked)} aria-label="Toggle ECOSTRESS validation" />
+              </div>
+
+              <Separator />
+
+              <div className="rounded-md border border-teal-100 bg-teal-50/70 p-2.5 text-[11px] leading-4 text-slate-700">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="inline-block h-2.5 w-2.5 rounded-xs border border-teal-700 bg-teal-500/70" aria-hidden="true" />
+                    <span className="text-xs font-semibold text-slate-900">Cross-sensor comparison</span>
+                  </div>
+                  <Switch size="sm" checked={thermalComparisonActive} onCheckedChange={(checked) => toggleLayer('thermal-comparison', checked)} aria-label="Toggle cross-sensor comparison" />
+                </div>
+                <p className="mt-1">
+                  Compares ECOSTRESS minus Landsat for each tract. Teal means
+                  within 2°C, amber means 2–5°C apart, and red means more than
+                  5°C apart. Because the dates differ, amber/red usually signal
+                  seasonal or surface-condition change—not a sensor failure.
+                </p>
+                <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] font-medium">
+                  <span className="text-teal-700">● ≤2°C consistent</span>
+                  <span className="text-amber-700">● 2–5°C seasonal</span>
+                  <span className="text-red-700">● &gt;5°C changed</span>
+                </div>
+              </div>
+
+              <Separator />
+
               {/* 1. Heat Index & Surface Thermal */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs font-semibold text-slate-900">
-                      Heat Index &amp; Surface Temp
+                      Planning proxy: heat &amp; vulnerability
                     </span>
                     <Tooltip>
                       <TooltipTrigger
@@ -174,8 +318,9 @@ export function InteractiveMapLegend({
                         <Info className="h-3 w-3" />
                       </TooltipTrigger>
                       <TooltipContent side="right">
-                        Landsat-9 surface temperature combined with ACS equity
-                        vulnerability index (0–100).
+                        Demonstration planning polygons from the app’s domain
+                        model. Use the separate Landsat thermal evidence layer
+                        for satellite-derived surface temperature.
                       </TooltipContent>
                     </Tooltip>
                   </div>

@@ -4,7 +4,7 @@ import type { CityId, PluginDescriptor } from '../../shared/schemas/heat.ts';
 
 class LandsatThermalPlugin implements DataSourcePlugin {
   readonly id = 'landsat-tirs';
-  readonly name = 'Landsat-9 TIRS Surface Thermal';
+  readonly name = 'Landsat 8/9 Collection 2 TIRS Surface Thermal';
   readonly category = 'thermal' as const;
   readonly cadence = '16-day orbital pass';
   readonly attribution = 'USGS / NASA Earthdata';

@@ -1,6 +1,12 @@
 import { MapboxOverlay } from '@deck.gl/mapbox';
-import { ChevronDown, ChevronUp, Flame, LocateFixed } from 'lucide-react';
-import type { FeatureCollection } from 'geojson';
+import {
+  ChevronDown,
+  ChevronUp,
+  Expand,
+  Flame,
+  LocateFixed,
+  Minimize,
+} from 'lucide-react';
 import {
   AttributionControl,
   Map as MapLibreMap,
@@ -11,11 +17,13 @@ import {
   type MapMouseEvent,
 } from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAtlasStore } from '../../entities/city/model/use-atlas-store.ts';
+import { useCityMapEvidence } from '../../entities/city/api/use-city-map-evidence.ts';
 import { InteractiveMapLegend } from '../../features/layer-control/InteractiveMapLegend.tsx';
 import { getWildfireEventsForCity } from '../../shared/data/wildfire-events.ts';
 import { MapOrientationControl } from '../../components/map/MapControl.tsx';
+import { geometryBounds } from '../../shared/lib/geo.ts';
 import {
   defaultMapLayerRegistry,
   type MapHoverPayload,
@@ -36,6 +44,7 @@ import type {
 } from '../../shared/schemas/heat.ts';
 import {
   buildCartographyGeoJson,
+  buildCityBoundaryGeoJson,
   buildFallbackReportsGeoJson,
   buildFallbackSensorsGeoJson,
   buildFallbackTractsGeoJson,
@@ -66,7 +75,7 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const overlayRef = useRef<MapboxOverlay | null>(null);
-  const lastCityRef = useRef<string | null>(null);
+  const lastFitKeyRef = useRef<string | null>(null);
 
   const [mapReady, setMapReady] = useState(false);
   const [useNativeFallback, setUseNativeFallback] = useState(false);
@@ -74,12 +83,25 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
     null,
   );
   const [wildfirePanelOpen, setWildfirePanelOpen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [wildfireScreenPositions, setWildfireScreenPositions] = useState<
     Record<string, { x: number; y: number }>
   >({});
   const [thermalScreenPositions, setThermalScreenPositions] = useState<
     Record<string, { x: number; y: number }>
   >({});
+  const [officialHover, setOfficialHover] = useState<{
+    x: number;
+    y: number;
+    properties: Record<string, unknown>;
+  } | null>(null);
+  const {
+    boundary: authoritativeBoundary,
+    tracts: officialTracts,
+    landsat: landsatThermal,
+    ecostress: ecostressThermal,
+    thermalComparison,
+  } = useCityMapEvidence(city.id);
 
   const selectedTractId = useAtlasStore((s) => s.selectedTractId);
   const hoveredTractId = useAtlasStore((s) => s.hoveredTractId);
@@ -91,12 +113,71 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
   const temperatureUnit = useAtlasStore((s) => s.temperatureUnit);
   const pickPinOnMapMode = useAtlasStore((s) => s.pickPinOnMapMode);
 
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsFullscreen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isFullscreen]);
+
   const selectTract = useAtlasStore((s) => s.selectTract);
   const setHoveredTract = useAtlasStore((s) => s.setHoveredTract);
   const setDraftPinCoords = useAtlasStore((s) => s.setDraftPinCoords);
   const setPickPinOnMapMode = useAtlasStore((s) => s.setPickPinOnMapMode);
 
   const effectiveVisibility = visibleOverride ?? visibleLayerIds;
+
+  const fitCityToBounds = useCallback((duration = 650) => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+
+    const boundary = buildCityBoundaryGeoJson(city, tracts, authoritativeBoundary)
+      .features[0]?.geometry;
+    if (!boundary) return;
+
+    const bounds = geometryBounds(boundary);
+    if (!bounds) return;
+    const mapWidth = containerRef.current?.clientWidth ?? 1024;
+    const leftPadding = showInteractiveLegend
+      ? Math.min(360, Math.max(24, mapWidth * 0.34))
+      : 32;
+
+    map.stop();
+    map.fitBounds(bounds, {
+      padding: { top: 52, right: 32, bottom: 48, left: leftPadding },
+      maxZoom: 13,
+      duration,
+      essential: true,
+    });
+    map.once('moveend', () => {
+      if (!mapRef.current) return;
+      map.easeTo({
+        pitch: mapExtrusion3D ? city.pitch : 0,
+        bearing: mapExtrusion3D ? city.bearing : 0,
+        duration: 220,
+        essential: true,
+      });
+    });
+  }, [authoritativeBoundary, city, mapExtrusion3D, mapReady, showInteractiveLegend, tracts]);
+
+  useEffect(() => {
+    if (!mapReady) return;
+    const frame = requestAnimationFrame(() => {
+      mapRef.current?.resize();
+      fitCityToBounds(350);
+    });
+    return () => cancelAnimationFrame(frame);
+    // The camera should refit only for an actual focus-mode transition, not
+    // whenever a thermal dataset or hover state changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isFullscreen, mapReady]);
   const wildfires = useMemo(() => getWildfireEventsForCity(city.id), [city.id]);
   const thermalWisps = useMemo(
     () =>
@@ -183,6 +264,26 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
           'civic-grid': {
             type: 'geojson',
             data: buildGridGeoJson(city.center),
+          },
+          'city-boundary': {
+            type: 'geojson',
+            data: buildCityBoundaryGeoJson(city, tracts, authoritativeBoundary),
+          },
+          'census-tracts': {
+            type: 'geojson',
+            data: officialTracts,
+          },
+          'landsat-thermal': {
+            type: 'geojson',
+            data: landsatThermal,
+          },
+          'ecostress-thermal': {
+            type: 'geojson',
+            data: ecostressThermal,
+          },
+          'thermal-comparison': {
+            type: 'geojson',
+            data: thermalComparison,
           },
           'civic-water': {
             type: 'geojson',
@@ -271,6 +372,138 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
             },
           },
           {
+            id: 'city-boundary-fill',
+            type: 'fill',
+            source: 'city-boundary',
+            layout: { visibility: 'visible' },
+            paint: {
+              'fill-color': '#2563EB',
+              'fill-opacity': 0.035,
+            },
+          },
+          {
+            id: 'census-tracts-fill',
+            type: 'fill',
+            source: 'census-tracts',
+            layout: { visibility: 'visible' },
+            paint: {
+              'fill-color': [
+                'interpolate',
+                ['linear'],
+                ['coalesce', ['get', 'equityIndex'], 0],
+                0,
+                '#E0F2FE',
+                20,
+                '#BAE6FD',
+                40,
+                '#C4B5FD',
+                60,
+                '#7C3AED',
+              ],
+              'fill-opacity': 0.34,
+            },
+          },
+          {
+            id: 'census-tracts-line',
+            type: 'line',
+            source: 'census-tracts',
+            layout: { visibility: 'visible' },
+            paint: {
+              'line-color': '#94A3B8',
+              'line-width': 0.8,
+              'line-opacity': 0.55,
+            },
+          },
+          {
+            id: 'landsat-thermal-fill',
+            type: 'fill',
+            source: 'landsat-thermal',
+            layout: { visibility: 'visible' },
+            paint: {
+              'fill-color': [
+                'interpolate',
+                ['linear'],
+                ['coalesce', ['get', 'landsatSurfaceTempC'], 25],
+                20,
+                '#38BDF8',
+                30,
+                '#FDE047',
+                40,
+                '#F97316',
+                50,
+                '#DC2626',
+              ],
+              'fill-opacity': [
+                'case',
+                ['has', 'landsatSurfaceTempC'],
+                0.38,
+                0,
+              ],
+              'fill-outline-color': '#FFFFFF',
+            },
+          },
+          {
+            id: 'ecostress-thermal-fill',
+            type: 'fill',
+            source: 'ecostress-thermal',
+            layout: { visibility: 'visible' },
+            paint: {
+              'fill-color': [
+                'interpolate',
+                ['linear'],
+                ['coalesce', ['get', 'ecostressSurfaceTempC'], 25],
+                20,
+                '#67E8F9',
+                30,
+                '#FDE68A',
+                40,
+                '#FB923C',
+                50,
+                '#B91C1C',
+              ],
+              'fill-opacity': ['case', ['has', 'ecostressSurfaceTempC'], 0.3, 0],
+              'fill-outline-color': '#FFFFFF',
+            },
+          },
+          {
+            id: 'thermal-comparison-fill',
+            type: 'fill',
+            source: 'thermal-comparison',
+            layout: { visibility: 'visible' },
+            paint: {
+              'fill-color': [
+                'match',
+                ['get', 'thermalComparisonStatus'],
+                'spatially-consistent',
+                '#14B8A6',
+                'seasonally-different',
+                '#F59E0B',
+                'strongly-different',
+                '#EF4444',
+                '#CBD5E1',
+              ],
+              'fill-opacity': [
+                'case',
+                ['!=', ['get', 'thermalComparisonStatus'], 'missing'],
+                0.46,
+                0,
+              ],
+              'fill-outline-color': '#FFFFFF',
+            },
+          },
+          {
+            id: 'city-boundary-line',
+            type: 'line',
+            source: 'city-boundary',
+            layout: { visibility: 'visible' },
+            paint: {
+              'line-color': '#1D4ED8',
+              'line-width': 2.5,
+              'line-opacity': 0.9,
+              'line-dasharray': [2.5, 1.5],
+            },
+          },
+          {
             id: 'fallback-tracts-fill',
             type: 'fill',
             source: 'fallback-tracts',
@@ -321,7 +554,8 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
     map.addControl(
       new AttributionControl({
         compact: true,
-        customAttribution: 'Civic GeoJSON · Landsat-9 · ACS',
+        customAttribution:
+          'U.S. Census Bureau TIGERweb Incorporated Places (2026) · Landsat 8/9 Collection 2 · NASA ECOSTRESS · ACS',
       }),
       'bottom-right',
     );
@@ -360,7 +594,6 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
       attachOverlay();
     }
 
-    lastCityRef.current = city.id;
     mapRef.current = map;
 
     const resizeObserver =
@@ -389,6 +622,11 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
     if (!map || !mapReady) return;
 
     const gridSrc = map.getSource('civic-grid') as GeoJSONSource | undefined;
+    const boundarySrc = map.getSource('city-boundary') as GeoJSONSource | undefined;
+    const censusTractsSrc = map.getSource('census-tracts') as GeoJSONSource | undefined;
+    const landsatThermalSrc = map.getSource('landsat-thermal') as GeoJSONSource | undefined;
+    const ecostressThermalSrc = map.getSource('ecostress-thermal') as GeoJSONSource | undefined;
+    const thermalComparisonSrc = map.getSource('thermal-comparison') as GeoJSONSource | undefined;
     const waterSrc = map.getSource('civic-water') as GeoJSONSource | undefined;
     const parksSrc = map.getSource('civic-parks') as GeoJSONSource | undefined;
     const corridorSrc = map.getSource('civic-corridors') as
@@ -396,6 +634,11 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
       | undefined;
 
     gridSrc?.setData(buildGridGeoJson(city.center));
+    boundarySrc?.setData(buildCityBoundaryGeoJson(city, tracts, authoritativeBoundary));
+    censusTractsSrc?.setData(officialTracts);
+    landsatThermalSrc?.setData(landsatThermal);
+    ecostressThermalSrc?.setData(ecostressThermal);
+    thermalComparisonSrc?.setData(thermalComparison);
     waterSrc?.setData(buildCartographyGeoJson(cartography, 'water'));
     parksSrc?.setData(buildCartographyGeoJson(cartography, 'park'));
     corridorSrc?.setData(buildCartographyGeoJson(cartography, 'corridor'));
@@ -420,16 +663,6 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
     fallbackSensorsSrc?.setData(buildFallbackSensorsGeoJson(sensors));
     fallbackReportsSrc?.setData(buildFallbackReportsGeoJson(reports));
 
-    if (lastCityRef.current !== city.id) {
-      lastCityRef.current = city.id;
-      map.stop();
-      map.jumpTo({
-        center: city.center,
-        zoom: city.zoom,
-        pitch: mapExtrusion3D ? city.pitch : 0,
-        bearing: mapExtrusion3D ? city.bearing : 0,
-      });
-    }
   }, [
     mapReady,
     city,
@@ -438,8 +671,24 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
     sensors,
     reports,
     projectedTempByTractId,
+    authoritativeBoundary,
+    officialTracts,
+    landsatThermal,
+    ecostressThermal,
+    thermalComparison,
     mapExtrusion3D,
   ]);
+
+  // Fit once to the fallback coverage and again when the authoritative city
+  // boundary arrives. The second fit prevents a partial tract footprint from
+  // becoming the user's remembered view.
+  useEffect(() => {
+    if (!mapReady) return;
+    const fitKey = `${city.id}:${authoritativeBoundary ? 'official' : 'fallback'}`;
+    if (lastFitKeyRef.current === fitKey) return;
+    lastFitKeyRef.current = fitKey;
+    fitCityToBounds();
+  }, [authoritativeBoundary, city.id, fitCityToBounds, mapReady]);
 
   // Synchronize fallback MapLibre layers visibility if deck.gl fails
   useEffect(() => {
@@ -448,6 +697,60 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
 
     const vis = (enabled: boolean) =>
       useNativeFallback && enabled ? 'visible' : 'none';
+    const boundaryVis = (enabled: boolean) => (enabled ? 'visible' : 'none');
+
+    if (map.getLayer('city-boundary-fill')) {
+      map.setLayoutProperty(
+        'city-boundary-fill',
+        'visibility',
+        boundaryVis(effectiveVisibility['city-boundary'] ?? true),
+      );
+    }
+    if (map.getLayer('city-boundary-line')) {
+      map.setLayoutProperty(
+        'city-boundary-line',
+        'visibility',
+        boundaryVis(effectiveVisibility['city-boundary'] ?? true),
+      );
+    }
+    if (map.getLayer('census-tracts-fill')) {
+      map.setLayoutProperty(
+        'census-tracts-fill',
+        'visibility',
+        boundaryVis(effectiveVisibility['census-tracts'] ?? true),
+      );
+    }
+    if (map.getLayer('census-tracts-line')) {
+      map.setLayoutProperty(
+        'census-tracts-line',
+        'visibility',
+        boundaryVis(effectiveVisibility['census-tracts'] ?? true),
+      );
+    }
+    if (map.getLayer('landsat-thermal-fill')) {
+      map.setLayoutProperty(
+        'landsat-thermal-fill',
+        'visibility',
+        boundaryVis(effectiveVisibility['landsat-thermal'] ?? true),
+      );
+    }
+    if (map.getLayer('ecostress-thermal-fill')) {
+      map.setLayoutProperty(
+        'ecostress-thermal-fill',
+        'visibility',
+        boundaryVis(effectiveVisibility['ecostress-thermal'] ?? true),
+      );
+    }
+    if (map.getLayer('thermal-comparison-fill')) {
+      map.setLayoutProperty(
+        'thermal-comparison-fill',
+        'visibility',
+        boundaryVis(effectiveVisibility['thermal-comparison'] ?? true),
+      );
+    }
+    if (map.getLayer('census-tracts-line') && map.getLayer('landsat-thermal-fill')) {
+      map.moveLayer('census-tracts-line');
+    }
 
     if (map.getLayer('fallback-tracts-fill')) {
       map.setLayoutProperty(
@@ -544,6 +847,43 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
     setPickPinOnMapMode,
   ]);
 
+  // Hovering official Census layers explains the evidence independently of
+  // the synthetic planning polygons rendered by deck.gl.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    const handleMove = (event: MapMouseEvent) => {
+      const layers = [
+        ['thermal-comparison', 'thermal-comparison-fill'],
+        ['ecostress-thermal', 'ecostress-thermal-fill'],
+        ['landsat-thermal', 'landsat-thermal-fill'],
+        ['census-tracts', 'census-tracts-fill'],
+      ]
+        .filter(([id]) => effectiveVisibility[id] !== false)
+        .map(([, layer]) => layer)
+        .filter((layer) => Boolean(map.getLayer(layer)));
+      if (layers.length === 0) {
+        setOfficialHover(null);
+        return;
+      }
+      const features = map.queryRenderedFeatures(event.point, {
+        layers,
+      });
+      const properties = features[0]?.properties as
+        | Record<string, unknown>
+        | undefined;
+      setOfficialHover(
+        properties
+          ? { x: event.point.x, y: event.point.y, properties }
+          : null,
+      );
+    };
+    map.on('mousemove', handleMove);
+    return () => {
+      map.off('mousemove', handleMove);
+    };
+  }, [effectiveVisibility, mapReady]);
+
   // Build and push active deck.gl layers
   const deckLayers = useMemo(() => {
     return defaultMapLayerRegistry.buildActiveLayers(effectiveVisibility, {
@@ -601,10 +941,47 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
     16,
     (containerRef.current?.clientWidth ?? 800) - 280,
   );
+  const officialHoverKind = officialHover
+    ? officialHover.properties.thermalComparisonStatus != null
+      ? 'comparison'
+      : officialHover.properties.ecostressSurfaceTempC != null
+        ? 'ecostress'
+        : officialHover.properties.landsatSurfaceTempC != null
+          ? 'landsat'
+          : 'acs'
+    : null;
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-slate-100">
+    <div
+      className={`${isFullscreen ? 'fixed inset-0 z-[60] h-[100dvh] w-screen' : 'relative h-full w-full'} overflow-hidden bg-slate-100`}
+      data-map-focus-mode={isFullscreen ? 'true' : 'false'}
+    >
       <div ref={containerRef} className="h-full w-full" />
+
+      <button
+        type="button"
+        onClick={() => fitCityToBounds()}
+        aria-label={`Fit ${city.name} boundary in map`}
+        title={`Fit ${city.name} boundary`}
+        className="absolute right-14 top-3 z-30 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200/90 bg-white/95 text-slate-700 shadow-md backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+      >
+        <LocateFixed className="h-4 w-4" aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => setIsFullscreen((value) => !value)}
+        aria-pressed={isFullscreen}
+        aria-label={isFullscreen ? 'Exit map focus mode' : 'Open map focus mode'}
+        title={isFullscreen ? 'Exit map focus mode (Esc)' : 'Open map focus mode'}
+        className="absolute right-3 top-3 z-30 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200/90 bg-white/95 text-slate-700 shadow-md backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+      >
+        {isFullscreen ? (
+          <Minimize className="h-4 w-4" aria-hidden="true" />
+        ) : (
+          <Expand className="h-4 w-4" aria-hidden="true" />
+        )}
+      </button>
 
       {effectiveVisibility['thermal-polygons'] !== false &&
         thermalWisps.map((tract, index) => {
@@ -751,7 +1128,102 @@ export const UrbanHeatMap = memo(function UrbanHeatMap({
         </div>
       )}
 
-      {hoverPayload && !pickPinOnMapMode && (
+      {officialHover && !pickPinOnMapMode && (
+        <div
+          className="pointer-events-none absolute z-20 max-w-[290px] rounded-md border border-violet-200 bg-white/95 px-3 py-2.5 shadow-md backdrop-blur-xs"
+          style={{
+            left: Math.min(officialHover.x + 14, maxHoverLeft),
+            top: Math.max(12, officialHover.y - 12),
+          }}
+        >
+          <div className="text-xs font-semibold text-slate-900">
+            {String(officialHover.properties.NAME ?? 'Census tract')}
+          </div>
+          <div className="mt-0.5 text-[10px] font-medium uppercase tracking-wide text-violet-700">
+            {officialHoverKind === 'comparison'
+              ? 'Cross-sensor comparison'
+              : officialHoverKind === 'ecostress'
+                ? 'ECOSTRESS thermal evidence'
+                : officialHoverKind === 'landsat'
+                  ? 'Landsat thermal evidence'
+                  : 'ACS social vulnerability screen'}
+          </div>
+          <p className="mt-1 text-[11px] leading-4 text-slate-600">
+            {officialHoverKind === 'comparison'
+              ? 'ECOSTRESS minus Landsat. Dates differ, so this is seasonal comparison—not same-day validation.'
+              : officialHoverKind === 'ecostress'
+                ? 'NASA ECOSTRESS land-surface temperature after cloud, water, QC, and error filtering—not air temperature.'
+                : officialHoverKind === 'landsat'
+                  ? 'Landsat land-surface temperature after per-pixel QA filtering—not air temperature.'
+                  : 'Relative socioeconomic screening—not measured temperature.'}
+          </p>
+          <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 border-t border-slate-100 pt-2 text-[11px]">
+            {officialHoverKind === 'acs' && (
+              <>
+                <span className="text-slate-500">Screen score</span>
+                <span className="text-right font-mono font-semibold text-violet-800">
+                  {Number.isFinite(Number(officialHover.properties.equityIndex))
+                    ? `${officialHover.properties.equityIndex}/100`
+                    : 'Unavailable'}
+                </span>
+                <span className="text-slate-500">Median income</span>
+                <span className="text-right font-mono font-semibold text-slate-900">
+                  {Number.isFinite(Number(officialHover.properties.medianIncomeUsd))
+                    ? `$${Number(officialHover.properties.medianIncomeUsd).toLocaleString()}`
+                    : 'Unavailable'}
+                </span>
+                <span className="text-slate-500">No internet</span>
+                <span className="text-right font-mono font-semibold text-slate-900">
+                  {Number.isFinite(Number(officialHover.properties.noInternetPct))
+                    ? `${Number(officialHover.properties.noInternetPct).toFixed(1)}%`
+                    : 'Unavailable'}
+                </span>
+              </>
+            )}
+            {officialHover.properties.landsatSurfaceTempC != null && (
+              <>
+                <span className="text-slate-500">Landsat surface</span>
+                <span className="text-right font-mono font-semibold text-orange-700">
+                  {formatTemp(Number(officialHover.properties.landsatSurfaceTempC), temperatureUnit)}
+                </span>
+              </>
+            )}
+            {officialHover.properties.ecostressSurfaceTempC != null && (
+              <>
+                <span className="text-slate-500">ECOSTRESS surface</span>
+                <span className="text-right font-mono font-semibold text-red-700">
+                  {formatTemp(Number(officialHover.properties.ecostressSurfaceTempC), temperatureUnit)}
+                </span>
+                <span className="text-slate-500">ECOSTRESS error</span>
+                <span className="text-right font-mono font-semibold text-slate-900">
+                  ±{Number(officialHover.properties.ecostressLSTErrorC).toFixed(1)}°
+                </span>
+              </>
+            )}
+            {officialHover.properties.thermalDifferenceC != null && (
+              <>
+                <span className="text-slate-500">ECOSTRESS − Landsat</span>
+                <span className="text-right font-mono font-semibold text-teal-700">
+                  {Number(officialHover.properties.thermalDifferenceC) > 0 ? '+' : ''}
+                  {Number(officialHover.properties.thermalDifferenceC).toFixed(1)}°
+                </span>
+                <span className="text-slate-500">Comparison</span>
+                <span className="text-right font-semibold text-slate-900">
+                  {String(officialHover.properties.thermalComparisonStatus)
+                    .replaceAll('-', ' ')}
+                </span>
+              </>
+            )}
+          </div>
+          <div className="mt-2 border-t border-slate-100 pt-1.5 text-[10px] leading-3.5 text-slate-500">
+            {officialHoverKind === 'acs'
+              ? 'ACS 2018–22 · U.S. Census Bureau Planning Database. For prioritization, not individual prediction.'
+              : 'Official tract geometry · quality-filtered land-surface evidence. Inspect source metadata for acquisition and coverage.'}
+          </div>
+        </div>
+      )}
+
+      {hoverPayload && !officialHover && !pickPinOnMapMode && (
         <div
           className="pointer-events-none absolute z-20 max-w-xs rounded-md border border-slate-200 bg-white/95 px-3 py-2.5 shadow-md backdrop-blur-xs"
           style={{

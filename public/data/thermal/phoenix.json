@@ -1,0 +1,44 @@
+{
+  "city": "phoenix",
+  "scenes": [
+    {
+      "itemId": "LC09_L2SP_037037_20251001_02_T1",
+      "acquiredAt": "2025-10-01T18:04:16.289060Z",
+      "platform": "landsat-9",
+      "cloudCoverPct": 0,
+      "epsg": 32612,
+      "band": "ST_B10",
+      "scale": 0.00341802,
+      "offset": 149,
+      "qaBand": "QA_PIXEL",
+      "qaMask": "bits 0-5 clear"
+    },
+    {
+      "itemId": "LC08_L2SP_036036_20251002_02_T1",
+      "acquiredAt": "2025-10-02T17:57:38.505955Z",
+      "platform": "landsat-8",
+      "cloudCoverPct": 0,
+      "epsg": 32612,
+      "band": "ST_B10",
+      "scale": 0.00341802,
+      "offset": 149,
+      "qaBand": "QA_PIXEL",
+      "qaMask": "bits 0-5 clear"
+    },
+    {
+      "itemId": "LC08_L2SP_036037_20251002_02_T1",
+      "acquiredAt": "2025-10-02T17:58:02.401232Z",
+      "platform": "landsat-8",
+      "cloudCoverPct": 0.01,
+      "epsg": 32612,
+      "band": "ST_B10",
+      "scale": 0.00341802,
+      "offset": 149,
+      "qaBand": "QA_PIXEL",
+      "qaMask": "bits 0-5 clear"
+    }
+  ],
+  "units": "degrees Celsius",
+  "coverage": "419/419 tracts with valid pixels after QA_PIXEL masking",
+  "source": "Microsoft Planetary Computer / USGS-NASA Landsat Collection 2 Level-2"
+}

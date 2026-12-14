@@ -1,0 +1,11 @@
+{
+  "dataset": "Landsat Collection 2 Level-2 ST_B10 tract zonal means",
+  "unit": "degrees Celsius",
+  "cities": ["phoenix", "nyc", "la"],
+  "processing": "Valid ST_B10 pixel-center means within official Census tract geometry; adjacent scenes mosaicked to achieve complete tract coverage.",
+  "ecostress": {
+    "status": "not_downloaded",
+    "reason": "NASA Earthdata authentication is required for official ECOSTRESS L2 downloads",
+    "source": "https://search.earthdata.nasa.gov/"
+  }
+}

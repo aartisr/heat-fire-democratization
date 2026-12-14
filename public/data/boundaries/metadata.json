@@ -1,0 +1,12 @@
+{
+  "source": "U.S. Census Bureau TIGERweb",
+  "layer": "Incorporated Places",
+  "vintage": "January 1, 2026",
+  "crs": "EPSG:4326",
+  "service": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Current/MapServer/28",
+  "assets": {
+    "phoenix": { "geoid": "0455000", "name": "Phoenix city", "state": "04", "place": "55000" },
+    "nyc": { "geoid": "3651000", "name": "New York city", "state": "36", "place": "51000" },
+    "la": { "geoid": "0644000", "name": "Los Angeles city", "state": "06", "place": "44000" }
+  }
+}

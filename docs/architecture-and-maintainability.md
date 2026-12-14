@@ -127,6 +127,13 @@ the provenance and safety language.
 
 ## Completed refactor slices
 
+- City-scoped map evidence now loads through a cancellable reusable hook and a
+  central asset catalog; the map component no longer owns five independent
+  HTTP requests or hard-coded dataset paths.
+- City IDs are validated as data identifiers rather than a closed source-code
+  enum, so onboarding a city is additive and unknown evidence remains explicit.
+- ECOSTRESS search extents are derived from authoritative boundary GeoJSON, so
+  the download workflow does not maintain a second city-boundary dictionary.
 - Emergency alerts now use `useCityAlertsQuery` with centralized polling and
   typed alert contracts.
 - GeoMap hydration now uses shared API functions and `Promise.allSettled`, so a

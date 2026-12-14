@@ -17,7 +17,16 @@ The project runs in three environments without changing application behavior:
 - Submit citizen heat reports and community sensor observations.
 - Expose typed API routes backed by a swappable spatial repository.
 
-The included dataset is deterministic demonstration data. It is not a live emergency-response system and should not replace official weather, fire, medical, or public-safety guidance.
+The repository combines official boundary/tract geometry and documented Landsat/ACS evidence with deterministic demonstration data for planning scenarios. These are labeled separately in the application. It is not a live emergency-response system and should not replace official weather, fire, medical, or public-safety guidance. See [Data, methodology, and honest interpretation](./docs/data-and-methodology.md) for the evidence chain, formulas, limitations, and appropriate use.
+
+For the scientific quality bar, validation gates, uncertainty requirements, causal-claim limits, and reproducibility standards, see [Rigor and validation roadmap](./docs/rigor-and-validation-roadmap.md).
+
+For the repeatable onboarding contract and verification checklist for adding a
+new city, see [Adding a city](./docs/adding-a-city.md).
+
+For a judge-facing evidence matrix covering the current GENIUS Coding and
+Science criteria, see [GENIUS Olympiad rubric alignment](./docs/genius-olympiad-rubric-alignment.md).
+AI-assisted development is disclosed in [AI-use disclosure](./docs/ai-use-disclosure.md).
 
 ## GENIUS Olympiad judging story
 
@@ -69,6 +78,12 @@ The development server hosts the Vite application and forwards `/api/*` to the H
 npm run lint
 npm run build
 NODE_ENV=production npm start
+```
+
+Or run the complete release gate in one command:
+
+```bash
+npm run quality
 ```
 
 The build output is written to `dist/`. The production Node server serves that directory and exposes the same API routes.

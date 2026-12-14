@@ -13,6 +13,7 @@ import {
 } from '../entities/tract/api/use-city-queries.ts';
 import { CityToolbar } from '../features/city-switcher/CityToolbar.tsx';
 import { LayerRegistryPanel } from '../features/layer-control/LayerRegistryPanel.tsx';
+import { EvidenceLedger } from '../features/data-provenance/EvidenceLedger.tsx';
 import { formatTemp } from '../shared/lib/format.ts';
 import { VulnerabilityDataGrid } from '../widgets/equity-grid/VulnerabilityDataGrid.tsx';
 import { UrbanHeatMap } from '../widgets/map-viewport/UrbanHeatMap.tsx';
@@ -187,6 +188,10 @@ export function ExplorerPage() {
               ))}
             </div>
           )}
+
+          <div className="py-4">
+            <EvidenceLedger cityId={activeCityId} />
+          </div>
 
           <div className="py-4">
             <TractInspectorPanel tract={selectedTract} />

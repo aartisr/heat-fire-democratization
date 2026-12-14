@@ -1,0 +1,18 @@
+{
+  "city": "la",
+  "definition": "ECOSTRESS minus Landsat land-surface temperature; seasonal comparison, not same-day validation",
+  "thresholdsC": {
+    "spatiallyConsistent": 2,
+    "seasonallyDifferent": 5
+  },
+  "counts": {
+    "spatially-consistent": 91,
+    "seasonally-different": 181,
+    "strongly-different": 991,
+    "missing": 1
+  },
+  "sources": [
+    "Landsat Collection 2 Level-2 ST_B10",
+    "NASA ECOSTRESS Collection 2 ECO_L2T_LSTE.002"
+  ]
+}

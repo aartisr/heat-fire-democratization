@@ -1,6 +1,16 @@
 import { z } from 'zod';
 
-export const CityIdSchema = z.enum(['phoenix', 'nyc', 'la']);
+/**
+ * City IDs are data identifiers, not a source-code enum. A valid city is
+ * resolved against the repository/catalog at the boundary where it is used.
+ * This keeps onboarding additive: a new city does not require a schema edit.
+ */
+export const CityIdSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(64)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'City ID must be kebab-case');
 export type CityId = z.infer<typeof CityIdSchema>;
 
 export const EquityPriorityTierSchema = z.enum([
@@ -10,6 +20,21 @@ export const EquityPriorityTierSchema = z.enum([
   'nominal',
 ]);
 export type EquityPriorityTier = z.infer<typeof EquityPriorityTierSchema>;
+
+export const CityBoundarySchema = z.object({
+  geometry: z.union([
+    z.object({
+      type: z.literal('Polygon'),
+      coordinates: z.array(z.array(z.tuple([z.number(), z.number()])).min(4)).min(1),
+    }),
+    z.object({
+      type: z.literal('MultiPolygon'),
+      coordinates: z.array(z.array(z.array(z.tuple([z.number(), z.number()])).min(4)).min(1)).min(1),
+    }),
+  ]),
+  sourceLabel: z.string().min(1),
+});
+export type CityBoundary = z.infer<typeof CityBoundarySchema>;
 
 export const CityProfileSchema = z.object({
   id: CityIdSchema,
@@ -23,6 +48,7 @@ export const CityProfileSchema = z.object({
   baselineMeanTempC: z.number(),
   targetCanopyPct: z.number(),
   equityPriorityThreshold: z.number(),
+  boundary: CityBoundarySchema.optional(),
 });
 export type CityProfile = z.infer<typeof CityProfileSchema>;
 

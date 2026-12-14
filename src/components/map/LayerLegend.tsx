@@ -176,10 +176,10 @@ export function LayerLegend({
                       </PopoverTrigger>
                       <PopoverContent side="right" className="w-72 space-y-2">
                         <div className="font-semibold text-slate-900">
-                          Thermal Data Methodology (Landsat-9 / ACS)
+                          Thermal Data Methodology (Landsat 8/9 Collection 2 / ACS)
                         </div>
                         <p className="text-slate-600 leading-relaxed text-[11px]">
-                          Surface temperature anomalies mapped across census tracts using radiometric calibration of Landsat-9 thermal infrared (TIRS) sensors combined with the American Community Survey (ACS) Heat Vulnerability Index (HVI).
+                          Surface temperature evidence mapped across census tracts from Landsat 8/9 Collection 2 thermal infrared (TIRS) surface-temperature scenes, combined with the American Community Survey (ACS) Heat Vulnerability Index (HVI).
                         </p>
                       </PopoverContent>
                     </Popover>
