@@ -42,10 +42,28 @@ export function createApiApp(
 
   app.use('*', cors());
   app.use('*', async (c, next) => {
-    c.header('Cache-Control', 'no-store, max-age=0');
-    c.header('CDN-Cache-Control', 'no-store');
-    c.header('Vercel-CDN-Cache-Control', 'no-store');
     await next();
+    if (c.req.method === 'GET') {
+      // Read endpoints are public, city-scoped, and deterministic for the
+      // demo. Let Vercel's CDN absorb repeat reads instead of waking a
+      // function for every map panel and background refresh.
+      c.header(
+        'Cache-Control',
+        'public, s-maxage=60, stale-while-revalidate=300',
+      );
+      c.header(
+        'CDN-Cache-Control',
+        'public, s-maxage=60, stale-while-revalidate=300',
+      );
+      c.header(
+        'Vercel-CDN-Cache-Control',
+        'public, s-maxage=60, stale-while-revalidate=300',
+      );
+    } else {
+      c.header('Cache-Control', 'no-store, max-age=0');
+      c.header('CDN-Cache-Control', 'no-store');
+      c.header('Vercel-CDN-Cache-Control', 'no-store');
+    }
   });
 
   app.onError((error, c) => {

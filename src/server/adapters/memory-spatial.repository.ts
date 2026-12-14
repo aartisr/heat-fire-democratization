@@ -28,6 +28,7 @@ export class MemorySpatialRepository implements SpatialRepositoryPort {
   private readonly tracts = [...SEED_TRACTS];
   private readonly sensors = [...SEED_SENSORS];
   private readonly reports = [...SEED_REPORTS];
+  private readonly analyticsCache = new Map<CityId, CityAnalyticsSummary>();
 
   async listCities(): Promise<CityProfile[]> {
     return [...this.cities].sort((a, b) => a.name.localeCompare(b.name));
@@ -66,6 +67,9 @@ export class MemorySpatialRepository implements SpatialRepositoryPort {
   }
 
   async getCityAnalytics(cityId: CityId): Promise<CityAnalyticsSummary> {
+    const cached = this.analyticsCache.get(cityId);
+    if (cached) return cached;
+
     const tracts = await this.listTractsByCity(cityId);
     const sensors = await this.listSensorsByCity(cityId);
     const reports = await this.listReportsByCity(cityId);
@@ -92,7 +96,7 @@ export class MemorySpatialRepository implements SpatialRepositoryPort {
         ),
       }));
 
-    return {
+    const summary: CityAnalyticsSummary = {
       cityId,
       tractCount: tracts.length,
       totalPopulation: tracts.reduce((sum, tract) => sum + tract.population, 0),
@@ -115,6 +119,8 @@ export class MemorySpatialRepository implements SpatialRepositoryPort {
       ),
       thermalHotspots,
     };
+    this.analyticsCache.set(cityId, summary);
+    return summary;
   }
 
   async listSensorsByCity(cityId: CityId): Promise<SensorNode[]> {
@@ -131,6 +137,7 @@ export class MemorySpatialRepository implements SpatialRepositoryPort {
       lastReadingAt: new Date().toISOString(),
     };
     this.sensors.push(sensor);
+    this.analyticsCache.delete(input.cityId);
     return sensor;
   }
 
@@ -147,6 +154,7 @@ export class MemorySpatialRepository implements SpatialRepositoryPort {
       reportedAt: new Date().toISOString(),
     };
     this.reports.push(report);
+    this.analyticsCache.delete(input.cityId);
     return report;
   }
 }

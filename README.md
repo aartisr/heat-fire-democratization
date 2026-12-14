@@ -225,6 +225,21 @@ Before merging a change, verify the affected route manually and confirm that API
 - Keep the domain core free of UI and framework dependencies.
 - Prefer bounded, paginated, or virtualized data views as datasets grow.
 - Use a serverless-safe managed persistence adapter before accepting production traffic on Vercel.
+- Cache public read responses at the Vercel CDN, keep background polling off,
+  and memoize deterministic warm-instance aggregates; writes remain uncached.
+
+### Vercel compute discipline
+
+The Vercel API path is intentionally optimized for low active CPU and low
+invocation pressure. Public GET responses use short CDN caching with stale
+revalidation, map data is served as cacheable static assets, alerts refresh only
+while the page is foregrounded, and deterministic in-memory analytics are
+invalidated only after a sensor or report write. `maxDuration` is capped at ten
+seconds in `vercel.json`; no request performs satellite processing, large file
+transforms, or unbounded loops at runtime. Vercel's current Fluid Compute model
+charges Active CPU for code execution while external I/O is treated separately,
+so this design removes repeated work instead of hiding it behind a longer
+timeout.
 
 ## Contributing
 

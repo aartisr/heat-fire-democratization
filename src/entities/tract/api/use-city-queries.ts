@@ -170,7 +170,8 @@ export function useCityAlertsQuery(cityId: CityId) {
   return useQuery({
     queryKey: ['alerts', cityId] as const,
     queryFn: () => fetchCityAlerts(cityId),
-    refetchInterval: 20 * 1000,
-    staleTime: 10 * 1000,
+    refetchInterval: 60 * 1000,
+    refetchIntervalInBackground: false,
+    staleTime: 45 * 1000,
   });
 }

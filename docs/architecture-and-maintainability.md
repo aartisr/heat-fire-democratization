@@ -124,6 +124,8 @@ the provenance and safety language.
   operational review before connection.
 - The current test command is focused on multihazard behavior; broader domain,
   component, and accessibility coverage is still needed.
+- Vercel read paths use CDN caching, foreground-only alert polling, and
+  invalidated warm-instance analytics memoization to keep Active CPU bounded.
 
 ## Completed refactor slices
 
