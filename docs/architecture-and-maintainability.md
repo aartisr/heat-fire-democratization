@@ -126,6 +126,10 @@ the provenance and safety language.
   component, and accessibility coverage is still needed.
 - Vercel read paths use CDN caching, foreground-only alert polling, and
   invalidated warm-instance analytics memoization to keep Active CPU bounded.
+- TypeScript does not depend on Vite's ambient `vite/client` type registration;
+  the only Vite-specific asset import is covered by the local
+  `src/asset-modules.d.ts` contract, which keeps serverless typechecks robust
+  when the build environment installs dependencies differently.
 
 ## Completed refactor slices
 
