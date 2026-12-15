@@ -16,6 +16,7 @@ import {
   surfaceContextLabel,
 } from '../shared/lib/format.ts';
 import type { ReportSeverity } from '../shared/schemas/heat.ts';
+import { filterReports, filterSensors, type ReportSeverityFilter, type SensorTypeFilter } from './reports-page-model.ts';
 
 export function ReportsPage() {
   const navigate = useNavigate();
@@ -24,12 +25,8 @@ export function ReportsPage() {
   const openReportDialog = useAtlasStore((s) => s.openReportDialog);
   const selectTract = useAtlasStore((s) => s.selectTract);
 
-  const [severityFilter, setSeverityFilter] = useState<'all' | ReportSeverity>(
-    'all',
-  );
-  const [sensorFilter, setSensorFilter] = useState<
-    'all' | 'community_iot' | 'municipal_station'
-  >('all');
+  const [severityFilter, setSeverityFilter] = useState<ReportSeverityFilter>('all');
+  const [sensorFilter, setSensorFilter] = useState<SensorTypeFilter>('all');
 
   const { data: cities = [] } = useCitiesQuery();
   const { data: reports = [], isLoading: reportsLoading } =
@@ -37,21 +34,9 @@ export function ReportsPage() {
   const { data: sensors = [], isLoading: sensorsLoading } =
     useSensorsQuery(activeCityId);
 
-  const filteredReports = useMemo(
-    () =>
-      reports.filter((r) =>
-        severityFilter === 'all' ? true : r.severity === severityFilter,
-      ),
-    [reports, severityFilter],
-  );
+  const filteredReports = useMemo(() => filterReports(reports, severityFilter), [reports, severityFilter]);
 
-  const filteredSensors = useMemo(
-    () =>
-      sensors.filter((s) =>
-        sensorFilter === 'all' ? true : s.sensorType === sensorFilter,
-      ),
-    [sensors, sensorFilter],
-  );
+  const filteredSensors = useMemo(() => filterSensors(sensors, sensorFilter), [sensors, sensorFilter]);
 
   const handleInspectOnMap = (tractId: string) => {
     selectTract(tractId);

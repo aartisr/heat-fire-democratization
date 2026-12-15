@@ -109,7 +109,13 @@ Import the project into Vercel and keep these settings:
 | Output directory | `dist` |
 | Node.js version | `22.x` |
 
-No private registry, repository, token, or organization setting is required by the project. The committed npm lockfile uses the public npm registry.
+Vercel does not need access to the corporate registry: the repository does not
+commit a private registry URL or token, and deployment uses the committed lockfile.
+For local development, authenticate to the corporate registry and run
+`npm run install:local`. This promotes your user-level corporate registry over
+the deployment-safe project setting. Before a
+Vercel deployment, run `npm run prepare:deploy`; the committed `.npmrc` and
+lockfile then resolve through public npm without exposing corporate settings.
 
 ### CLI deployment
 

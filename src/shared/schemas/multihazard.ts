@@ -114,6 +114,20 @@ export const MultihazardSourceStatusSchema = z.object({
   truthStatus: TruthStatusSchema,
   sourceUrl: z.string().url().optional(),
   updatedAt: z.string().datetime().optional(),
+  owner: z.string().min(1),
+  freshness: z.object({
+    cadence: z.string().min(1),
+    maxAgeMinutes: z.number().nonnegative().optional(),
+  }),
+  qualityChecks: z.array(z.string().min(1)),
+  failureMode: z.string().min(1),
+  license: z.string().min(1),
+  operationalApproval: z.object({
+    approved: z.boolean(),
+    reviewer: z.string().min(1),
+    scope: z.string().min(1),
+    reviewedAt: z.string().datetime().optional(),
+  }),
   detail: z.string(),
 });
 export type MultihazardSourceStatus = z.infer<typeof MultihazardSourceStatusSchema>;

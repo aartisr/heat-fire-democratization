@@ -27,7 +27,7 @@ import {
   SYNTHETIC_WIND,
 } from '../shared/data/multihazard-fixtures.ts';
 import { runMultihazardScenario } from '../core/domain/multihazard-model.ts';
-import { assessMultihazardReadiness } from '../core/domain/multihazard-validation.ts';
+import { assessMultihazardReadiness, attachMultihazardSourceReadiness } from '../core/domain/multihazard-validation.ts';
 import { SYNTHETIC_MULTIHAZARD_BUNDLE } from '../shared/data/multihazard-fixtures.ts';
 import type { MultihazardRepositoryPort } from '../core/ports/multihazard-repository.port.ts';
 import { FileMultihazardRepository } from './adapters/file-multihazard.repository.ts';
@@ -213,7 +213,9 @@ export function createApiApp(
       const parsed = CityIdSchema.safeParse(c.req.param('cityId'));
       if (!parsed.success) return c.json({ error: 'Invalid city identifier' }, 400);
       const bundle = (await multihazardRepository.getBundle(parsed.data)) ?? { ...SYNTHETIC_MULTIHAZARD_BUNDLE, cityId: parsed.data };
-      return c.json({ readiness: assessMultihazardReadiness(bundle) });
+      const readiness = assessMultihazardReadiness(bundle);
+      const sources = await multihazardRepository.getSourceStatuses(parsed.data);
+      return c.json({ readiness: attachMultihazardSourceReadiness(readiness, sources) });
     })
     .get('/cities/:cityId/plugins', async (c) => {
       const parsed = CityIdSchema.safeParse(c.req.param('cityId'));

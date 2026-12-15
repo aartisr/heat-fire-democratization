@@ -1,5 +1,6 @@
 import type { NeighborhoodTract, SimulationResult } from '../../shared/schemas/heat.ts';
 import type { NeighborhoodCoolingBarData } from './D3CoolingBarChart.tsx';
+import { formatDeltaTemp, formatTemp, type TemperatureUnit } from '../../shared/lib/format.ts';
 
 export type SortOption = 'cooling-desc' | 'hvi-desc' | 'temp-desc' | 'alpha';
 export type TierFilter = 'all' | 'critical' | 'elevated' | 'moderate' | 'nominal';
@@ -50,4 +51,36 @@ export function filterAndSortNeighborhoodCoolingData(
 export function meanProjectedCanopy(tracts: NeighborhoodTract[], canopyIncreasePct: number): number {
   if (!tracts.length) return 0;
   return Math.min(100, tracts.reduce((sum, tract) => sum + tract.treeCanopyPct + canopyIncreasePct, 0) / tracts.length);
+}
+
+export function buildCoolingSimulationCsvExport(
+  rows: NeighborhoodCoolingBarData[],
+  cityId: string,
+  canopyIncreasePct: number,
+  temperatureUnit: TemperatureUnit,
+): { content: string; filename: string; rowCount: number } {
+  const headers = [
+    'Tract ID', 'Neighborhood', 'District', 'Priority Tier',
+    `Baseline Temp (°${temperatureUnit})`, `Projected Temp (°${temperatureUnit})`,
+    `Cooling Drop (°${temperatureUnit})`, 'Baseline Canopy (%)',
+    'Simulated Canopy (%)', 'HVI Score', 'Population',
+  ];
+  const rowsForCsv = rows.map((row) => [
+    row.tractId,
+    `"${row.name}"`,
+    `"${row.district}"`,
+    row.equityPriorityTier,
+    formatTemp(row.baselineTempC, temperatureUnit).replace('°C', '').replace('°F', ''),
+    formatTemp(row.projectedTempC, temperatureUnit).replace('°C', '').replace('°F', ''),
+    formatDeltaTemp(-row.tempDropC, temperatureUnit).replace('°C', '').replace('°F', ''),
+    row.baselineCanopyPct.toFixed(1),
+    row.projectedCanopyPct.toFixed(1),
+    row.heatVulnerabilityIndex.toFixed(1),
+    row.population,
+  ]);
+  return {
+    content: 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rowsForCsv.map((row) => row.join(','))].join('\n'),
+    filename: `${cityId}_canopy_cooling_simulation_${canopyIncreasePct}pct.csv`,
+    rowCount: rows.length,
+  };
 }

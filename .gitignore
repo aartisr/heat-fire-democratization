@@ -1,7 +1,9 @@
 node_modules/
+.npmrc.local
 build/
 dist/
 coverage/
+test-results/
 .DS_Store
 *.log
 .env*

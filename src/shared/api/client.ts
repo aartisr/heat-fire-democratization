@@ -40,6 +40,12 @@ export class ApiClientError extends Error {
   }
 }
 
+export async function fetchJsonResource<T>(url: string, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw new ApiClientError(`Asset request failed: ${response.status}`, response.status, response.status >= 500);
+  return (await response.json()) as T;
+}
+
 function withSignal(signal?: AbortSignal): RequestSignal | undefined {
   return signal
     ? { init: { signal, cache: 'no-store' } }

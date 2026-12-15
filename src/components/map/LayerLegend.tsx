@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Info, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -13,34 +13,25 @@ import {
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
 import { Separator } from '@/components/ui/separator';
-import { Slider } from '@/components/ui/slider';
-import { Switch } from '@/components/ui/switch';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { LayerLegendSection } from './LayerLegendSection.tsx';
+import {
+  countVisibleGeoLayers,
+  DEFAULT_GEO_LAYER_CONTROLS,
+  hasModifiedGeoLayerControls,
+  updateGeoLayerControls,
+  type GeoLayerControls,
+  type GeoLayerId,
+  type LayerControlState,
+} from './layer-legend-model.ts';
 
-export type GeoLayerId = 'heatIsland' | 'treeCanopy' | 'sensors';
-
-export interface LayerControlState {
-  visible: boolean;
-  opacity: number;
-}
-
-export type GeoLayerControls = Record<GeoLayerId, LayerControlState>;
-
-export const DEFAULT_GEO_LAYER_CONTROLS: GeoLayerControls = {
-  heatIsland: { visible: true, opacity: 0.72 },
-  treeCanopy: { visible: true, opacity: 0.8 },
-  sensors: { visible: true, opacity: 0.92 },
-};
+export type { GeoLayerControls, GeoLayerId, LayerControlState } from './layer-legend-model.ts';
+export { DEFAULT_GEO_LAYER_CONTROLS } from './layer-legend-model.ts';
 
 export interface LayerLegendProps {
   controls?: GeoLayerControls;
@@ -79,13 +70,7 @@ export function LayerLegend({
     layerId: GeoLayerId,
     patch: Partial<LayerControlState>,
   ) => {
-    const next: GeoLayerControls = {
-      ...activeControls,
-      [layerId]: {
-        ...activeControls[layerId],
-        ...patch,
-      },
-    };
+    const next = updateGeoLayerControls(activeControls, layerId, patch);
     if (!controlledControls) {
       setInternalControls(next);
     }
@@ -103,15 +88,8 @@ export function LayerLegend({
     }
   };
 
-  const activeLayerCount = (
-    ['heatIsland', 'treeCanopy', 'sensors'] as const
-  ).filter((id) => activeControls[id].visible).length;
-
-  const isModified = (['heatIsland', 'treeCanopy', 'sensors'] as const).some(
-    (id) =>
-      activeControls[id].visible !== defaultControls[id].visible ||
-      Math.abs(activeControls[id].opacity - defaultControls[id].opacity) > 0.01,
-  );
+  const activeLayerCount = countVisibleGeoLayers(activeControls);
+  const isModified = hasModifiedGeoLayerControls(activeControls, defaultControls);
 
   return (
     <TooltipProvider>
@@ -161,39 +139,15 @@ export function LayerLegend({
           <CollapsibleContent>
             <CardContent className="space-y-3.5 px-3.5 py-3">
               {/* 1. Heat Island Layer */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-semibold text-slate-900">
-                      Heat Island Layer
-                    </span>
-                    <Popover>
-                      <PopoverTrigger
-                        aria-label="Heat Island layer methodology & source origin"
-                        className="inline-flex cursor-pointer items-center text-slate-400 hover:text-slate-700"
-                      >
-                        <Info className="h-3 w-3" />
-                      </PopoverTrigger>
-                      <PopoverContent side="right" className="w-72 space-y-2">
-                        <div className="font-semibold text-slate-900">
-                          Thermal Data Methodology (Landsat 8/9 Collection 2 / ACS)
-                        </div>
-                        <p className="text-slate-600 leading-relaxed text-[11px]">
-                          Surface temperature evidence mapped across census tracts from Landsat 8/9 Collection 2 thermal infrared (TIRS) surface-temperature scenes, combined with the American Community Survey (ACS) Heat Vulnerability Index (HVI).
-                        </p>
-                      </PopoverContent>
-                    </Popover>
-                  </div>
-                  <Switch
-                    size="sm"
-                    checked={activeControls.heatIsland.visible}
-                    onCheckedChange={(checked) =>
-                      updateLayer('heatIsland', { visible: checked })
-                    }
-                    aria-label="Toggle Heat Island layer"
-                  />
-                </div>
-
+              <LayerLegendSection
+                title="Heat Island Layer"
+                infoTitle="Thermal Data Methodology (Landsat 8/9 Collection 2 / ACS)"
+                infoDescription="Surface temperature evidence mapped across census tracts from Landsat 8/9 Collection 2 thermal infrared (TIRS) surface-temperature scenes, combined with the American Community Survey (ACS) Heat Vulnerability Index (HVI)."
+                visible={activeControls.heatIsland.visible}
+                opacity={activeControls.heatIsland.opacity}
+                onVisibleChange={(visible) => updateLayer('heatIsland', { visible })}
+                onOpacityChange={(opacity) => updateLayer('heatIsland', { opacity })}
+              >
                 <div>
                   <div
                     className="h-2 w-full rounded-xs transition-opacity"
@@ -212,64 +166,20 @@ export function LayerLegend({
                   </div>
                 </div>
 
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-slate-600">Layer Opacity</span>
-                    <span className="font-mono tabular-nums font-medium text-slate-900">
-                      {Math.round(activeControls.heatIsland.opacity * 100)}%
-                    </span>
-                  </div>
-                  <Slider
-                    aria-label="Heat Island layer opacity"
-                    min={0}
-                    max={100}
-                    step={5}
-                    disabled={!activeControls.heatIsland.visible}
-                    value={[Math.round(activeControls.heatIsland.opacity * 100)]}
-                    onValueChange={(val) => {
-                      const next = Array.isArray(val) ? val[0] : val;
-                      updateLayer('heatIsland', { opacity: next / 100 });
-                    }}
-                  />
-                </div>
-              </div>
+              </LayerLegendSection>
 
               <Separator />
 
               {/* 2. Tree Canopy Layer */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-semibold text-slate-900">
-                      Tree Canopy Layer
-                    </span>
-                    <Popover>
-                      <PopoverTrigger
-                        aria-label="Tree Canopy layer methodology & source origin"
-                        className="inline-flex cursor-pointer items-center text-slate-400 hover:text-slate-700"
-                      >
-                        <Info className="h-3 w-3" />
-                      </PopoverTrigger>
-                      <PopoverContent side="right" className="w-72 space-y-2">
-                        <div className="font-semibold text-slate-900">
-                          Canopy Shade &amp; Parkland (NAIP / LiDAR)
-                        </div>
-                        <p className="text-slate-600 leading-relaxed text-[11px]">
-                          Derived from USDA National Agriculture Imagery Program (NAIP) high-resolution orthoimagery and airborne LiDAR canopy height models, quantifying fractional vegetative shade and cooling evapotranspiration potential.
-                        </p>
-                      </PopoverContent>
-                    </Popover>
-                  </div>
-                  <Switch
-                    size="sm"
-                    checked={activeControls.treeCanopy.visible}
-                    onCheckedChange={(checked) =>
-                      updateLayer('treeCanopy', { visible: checked })
-                    }
-                    aria-label="Toggle Tree Canopy layer"
-                  />
-                </div>
-
+              <LayerLegendSection
+                title="Tree Canopy Layer"
+                infoTitle="Canopy Shade & Parkland (NAIP / LiDAR)"
+                infoDescription="Derived from USDA National Agriculture Imagery Program (NAIP) high-resolution orthoimagery and airborne LiDAR canopy height models, quantifying fractional vegetative shade and cooling evapotranspiration potential."
+                visible={activeControls.treeCanopy.visible}
+                opacity={activeControls.treeCanopy.opacity}
+                onVisibleChange={(visible) => updateLayer('treeCanopy', { visible })}
+                onOpacityChange={(opacity) => updateLayer('treeCanopy', { opacity })}
+              >
                 <div className="grid grid-cols-3 gap-2 text-[11px] text-slate-700">
                   <div className="flex items-center gap-1.5">
                     <span
@@ -315,64 +225,20 @@ export function LayerLegend({
                   </div>
                 </div>
 
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-slate-600">Layer Opacity</span>
-                    <span className="font-mono tabular-nums font-medium text-slate-900">
-                      {Math.round(activeControls.treeCanopy.opacity * 100)}%
-                    </span>
-                  </div>
-                  <Slider
-                    aria-label="Tree Canopy layer opacity"
-                    min={0}
-                    max={100}
-                    step={5}
-                    disabled={!activeControls.treeCanopy.visible}
-                    value={[Math.round(activeControls.treeCanopy.opacity * 100)]}
-                    onValueChange={(val) => {
-                      const next = Array.isArray(val) ? val[0] : val;
-                      updateLayer('treeCanopy', { opacity: next / 100 });
-                    }}
-                  />
-                </div>
-              </div>
+              </LayerLegendSection>
 
               <Separator />
 
               {/* 3. Sensor Layer */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-semibold text-slate-900">
-                      Sensor Network
-                    </span>
-                    <Popover>
-                      <PopoverTrigger
-                        aria-label="Sensor Network methodology & source origin"
-                        className="inline-flex cursor-pointer items-center text-slate-400 hover:text-slate-700"
-                      >
-                        <Info className="h-3 w-3" />
-                      </PopoverTrigger>
-                      <PopoverContent side="right" className="w-72 space-y-2">
-                        <div className="font-semibold text-slate-900">
-                          Sensor Architecture (LoRaWAN / IoT)
-                        </div>
-                        <p className="text-slate-600 leading-relaxed text-[11px]">
-                          Real-time telemetry streamed from community-deployed LoRaWAN microclimate sensor nodes and municipal weather stations, monitoring ambient air temperature, relative humidity, and urban heat island intensity.
-                        </p>
-                      </PopoverContent>
-                    </Popover>
-                  </div>
-                  <Switch
-                    size="sm"
-                    checked={activeControls.sensors.visible}
-                    onCheckedChange={(checked) =>
-                      updateLayer('sensors', { visible: checked })
-                    }
-                    aria-label="Toggle Sensor Network layer"
-                  />
-                </div>
-
+              <LayerLegendSection
+                title="Sensor Network"
+                infoTitle="Sensor Architecture (LoRaWAN / IoT)"
+                infoDescription="Real-time telemetry streamed from community-deployed LoRaWAN microclimate sensor nodes and municipal weather stations, monitoring ambient air temperature, relative humidity, and urban heat island intensity."
+                visible={activeControls.sensors.visible}
+                opacity={activeControls.sensors.opacity}
+                onVisibleChange={(visible) => updateLayer('sensors', { visible })}
+                onOpacityChange={(opacity) => updateLayer('sensors', { opacity })}
+              >
                 <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-700">
                   <span className="inline-flex items-center gap-1.5">
                     <span
@@ -412,27 +278,7 @@ export function LayerLegend({
                   </span>
                 </div>
 
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-slate-600">Layer Opacity</span>
-                    <span className="font-mono tabular-nums font-medium text-slate-900">
-                      {Math.round(activeControls.sensors.opacity * 100)}%
-                    </span>
-                  </div>
-                  <Slider
-                    aria-label="Sensor Network layer opacity"
-                    min={0}
-                    max={100}
-                    step={5}
-                    disabled={!activeControls.sensors.visible}
-                    value={[Math.round(activeControls.sensors.opacity * 100)]}
-                    onValueChange={(val) => {
-                      const next = Array.isArray(val) ? val[0] : val;
-                      updateLayer('sensors', { opacity: next / 100 });
-                    }}
-                  />
-                </div>
-              </div>
+              </LayerLegendSection>
             </CardContent>
           </CollapsibleContent>
         </Collapsible>

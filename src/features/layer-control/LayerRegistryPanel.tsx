@@ -4,6 +4,7 @@ import { useAtlasStore } from '../../entities/city/model/use-atlas-store.ts';
 import { usePluginsQuery } from '../../entities/tract/api/use-city-queries.ts';
 import { formatTemp, tierLabel, tierTextClass } from '../../shared/lib/format.ts';
 import type { NeighborhoodTract } from '../../shared/schemas/heat.ts';
+import { rankPriorityTracts } from './layer-registry-model.ts';
 
 export function LayerRegistryPanel({
   tracts,
@@ -20,11 +21,10 @@ export function LayerRegistryPanel({
 
   const { data: dataSources } = usePluginsQuery(activeCityId);
 
-  const rankedTracts = useMemo(() => {
-    return [...tracts]
-      .filter((t) => t.heatVulnerabilityIndex >= minHviFilter)
-      .sort((a, b) => b.heatVulnerabilityIndex - a.heatVulnerabilityIndex);
-  }, [tracts, minHviFilter]);
+  const rankedTracts = useMemo(
+    () => rankPriorityTracts(tracts, minHviFilter),
+    [tracts, minHviFilter],
+  );
 
   return (
     <div className="space-y-4">

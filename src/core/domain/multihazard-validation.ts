@@ -1,6 +1,69 @@
-import { MultihazardBundleSchema, type MultihazardBundle, type MultihazardReadiness } from '../../shared/schemas/multihazard.ts';
+import { MultihazardBundleSchema, type MultihazardBundle, type MultihazardReadiness, type MultihazardSourceStatus } from '../../shared/schemas/multihazard.ts';
 
 const HOUR_MS = 60 * 60 * 1000;
+
+export function assessMultihazardSourceReadiness(
+  sources: MultihazardSourceStatus[],
+  now = new Date(),
+): Pick<MultihazardReadiness, 'errors' | 'warnings'> {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  for (const source of sources) {
+    if (!source.owner.trim() || !source.freshness.cadence.trim() || source.qualityChecks.length === 0 || !source.failureMode.trim() || !source.license.trim()) {
+      errors.push(`Source ${source.id} is missing operational readiness metadata.`);
+    }
+    if (source.status === 'missing') {
+      warnings.push(`${source.label} is unavailable for ${source.category}; related outputs must remain explicitly limited.`);
+    }
+    if (source.status === 'configured' && !source.updatedAt) {
+      warnings.push(`${source.label} is configured but has no observed ingestion timestamp.`);
+    }
+    if (source.updatedAt && source.freshness.maxAgeMinutes != null) {
+      const ageMinutes = (now.getTime() - new Date(source.updatedAt).getTime()) / (60 * 1000);
+      if (ageMinutes > source.freshness.maxAgeMinutes) {
+        warnings.push(`${source.label} exceeds its freshness policy (${Math.round(ageMinutes)} minutes old; maximum ${source.freshness.maxAgeMinutes}).`);
+      }
+    }
+    if (source.status === 'stale') {
+      warnings.push(`${source.label} is stale as of ${now.toISOString()}; do not treat it as current.`);
+    }
+    if (source.status === 'synthetic' || source.truthStatus === 'synthetic_fixture') {
+      warnings.push(`${source.label} is synthetic and not suitable for operational decisions.`);
+    }
+    const approval = source.operationalApproval;
+    if (!approval.approved) {
+      warnings.push(`${source.label} has no operational approval; use is limited to reviewed planning contexts.`);
+    } else {
+      if (approval.reviewer.trim().toLowerCase() === 'unassigned' || approval.scope.trim().toLowerCase() === 'none') {
+        errors.push(`${source.label} is marked approved without an accountable reviewer and scope.`);
+      }
+      if (!approval.reviewedAt) {
+        errors.push(`${source.label} is marked approved without a review timestamp.`);
+      }
+    }
+  }
+  return { errors, warnings };
+}
+
+export function attachMultihazardSourceReadiness(
+  readiness: MultihazardReadiness,
+  sources: MultihazardSourceStatus[],
+  now = new Date(),
+): MultihazardReadiness {
+  const sourceReadiness = assessMultihazardSourceReadiness(sources, now);
+  const errors = [...readiness.errors, ...sourceReadiness.errors];
+  const warnings = [...readiness.warnings, ...sourceReadiness.warnings];
+  return {
+    ...readiness,
+    status: errors.length ? 'blocked' : warnings.length ? 'partial' : readiness.status,
+    capability: {
+      ...readiness.capability,
+      operationalUse: false,
+    },
+    errors,
+    warnings,
+  };
+}
 
 export function assessMultihazardReadiness(
   rawBundle: unknown,

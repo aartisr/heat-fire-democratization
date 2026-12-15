@@ -2,6 +2,7 @@ import type { FeatureCollection, Geometry } from 'geojson';
 import { useEffect, useState } from 'react';
 import { cityMapAssetUrls } from '../model/city-data-catalog.ts';
 import type { CityId } from '../../../shared/schemas/heat.ts';
+import { fetchJsonResource } from '../../../shared/api/client.ts';
 
 export interface CityMapEvidence {
   boundary?: Geometry;
@@ -27,12 +28,6 @@ const EMPTY_EVIDENCE: CityMapEvidence = {
   failedAssets: [],
 };
 
-async function fetchJson(url: string, signal: AbortSignal): Promise<unknown> {
-  const response = await fetch(url, { signal });
-  if (!response.ok) throw new Error(`Asset request failed: ${response.status}`);
-  return response.json();
-}
-
 function asFeatureCollection(payload: unknown): FeatureCollection {
   return payload && typeof payload === 'object' &&
     (payload as { type?: unknown }).type === 'FeatureCollection'
@@ -56,7 +51,7 @@ export function useCityMapEvidence(cityId: CityId): CityMapEvidence {
     setEvidence({ ...EMPTY_EVIDENCE, isLoading: true });
 
     const entries = Object.entries(urls) as Array<[keyof typeof urls, string]>;
-    void Promise.allSettled(entries.map(([, url]) => fetchJson(url, controller.signal)))
+    void Promise.allSettled(entries.map(([, url]) => fetchJsonResource<unknown>(url, controller.signal)))
       .then((results) => {
         if (controller.signal.aborted) return;
         const failedAssets: string[] = [];

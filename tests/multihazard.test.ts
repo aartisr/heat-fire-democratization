@@ -5,10 +5,12 @@ import {
   SYNTHETIC_MOBILITY_EDGES,
   SYNTHETIC_REFUGE_SITES,
 } from '../src/shared/data/multihazard-fixtures.ts';
-import { assessMultihazardReadiness } from '../src/core/domain/multihazard-validation.ts';
+import { assessMultihazardReadiness, assessMultihazardSourceReadiness, attachMultihazardSourceReadiness } from '../src/core/domain/multihazard-validation.ts';
+import { getMultihazardSourceStatuses } from '../src/server/data/multihazard-source-catalog.ts';
 import { runMultihazardScenario } from '../src/core/domain/multihazard-model.ts';
 import { analyzeHeatFireResilience } from '../src/core/domain/heat-fire-resilience.ts';
 import type { MultihazardScenarioInput } from '../src/shared/schemas/multihazard.ts';
+import { createApiApp } from '../src/server/app.ts';
 
 const population = [
   { nodeId: 'west', population: 10_000, heatPriority: 0.9, smokeIndex: 0.62, perimeterExposure: 0.85 },
@@ -134,4 +136,71 @@ test('unknown refuge status remains usable for screening but warns reviewers', (
   assert.equal(readiness.capability.screening, true);
   assert.equal(readiness.capability.routeComparison, false);
   assert.ok(readiness.warnings.some((warning) => /unknown operating status/i.test(warning)));
+});
+
+test('source readiness warns when configured feeds have not been ingested', () => {
+  const result = assessMultihazardSourceReadiness(getMultihazardSourceStatuses('phoenix'));
+  assert.equal(result.errors.length, 0);
+  assert.ok(result.warnings.some((warning) => /configured but has no observed/i.test(warning)));
+  assert.ok(result.warnings.some((warning) => /unavailable/i.test(warning)));
+  assert.ok(result.warnings.some((warning) => /operational approval/i.test(warning)));
+});
+
+test('source readiness attachment preserves screening but never grants operational use', () => {
+  const readiness = assessMultihazardReadiness(SYNTHETIC_MULTIHAZARD_BUNDLE);
+  const attached = attachMultihazardSourceReadiness(
+    readiness,
+    getMultihazardSourceStatuses('phoenix'),
+  );
+  assert.equal(attached.capability.screening, readiness.capability.screening);
+  assert.equal(attached.capability.operationalUse, false);
+  assert.equal(attached.status, 'partial');
+});
+
+test('source readiness enforces declared freshness windows from ingestion timestamps', () => {
+  const source = getMultihazardSourceStatuses('phoenix')[0];
+  const result = assessMultihazardSourceReadiness(
+    [{
+      ...source,
+      status: 'connected',
+      updatedAt: '2026-12-14T00:00:00.000Z',
+      freshness: { ...source.freshness, maxAgeMinutes: 60 },
+    }],
+    new Date('2026-12-14T03:00:00.000Z'),
+  );
+  assert.ok(result.warnings.some((warning) => /exceeds its freshness policy/i.test(warning)));
+});
+
+test('source readiness blocks approvals without accountable reviewer and scope', () => {
+  const source = getMultihazardSourceStatuses('phoenix')[0];
+  const result = assessMultihazardSourceReadiness([{
+    ...source,
+    status: 'connected',
+    updatedAt: '2026-12-14T02:00:00.000Z',
+    operationalApproval: {
+      approved: true,
+      reviewer: 'unassigned',
+      scope: 'none',
+      reviewedAt: '2026-12-14T02:30:00.000Z',
+    },
+  }], new Date('2026-12-14T03:00:00.000Z'));
+  assert.ok(result.errors.some((error) => /accountable reviewer and scope/i.test(error)));
+});
+
+test('readiness API exposes screening evidence without claiming operational readiness', async () => {
+  const response = await createApiApp().request('/api/cities/phoenix/multihazard/readiness');
+  assert.equal(response.status, 200);
+
+  const body = await response.json() as {
+    readiness: {
+      status: string;
+      capability: { screening: boolean; operationalUse: boolean };
+      warnings: string[];
+    };
+  };
+
+  assert.equal(body.readiness.capability.screening, true);
+  assert.equal(body.readiness.capability.operationalUse, false);
+  assert.equal(body.readiness.status, 'partial');
+  assert.ok(body.readiness.warnings.some((warning) => /operational approval/i.test(warning)));
 });
