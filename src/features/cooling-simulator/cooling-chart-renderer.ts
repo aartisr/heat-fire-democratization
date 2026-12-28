@@ -1,4 +1,7 @@
 import * as d3 from 'd3';
+// d3 re-exports transition, but its package is marked side-effect-free. Import
+// the module directly so production builds retain its Selection prototype patch.
+import 'd3-transition';
 import {
   buildCoolingChartLayout,
   formatCoolingBarLabel,
